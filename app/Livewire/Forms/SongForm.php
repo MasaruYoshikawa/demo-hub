@@ -2,8 +2,9 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\Song;
 use Livewire\Form;
+use App\Models\Song;
+use Illuminate\Support\Facades\Auth;
 
 class SongForm extends Form
 {
@@ -11,11 +12,13 @@ class SongForm extends Form
 
     public $song_id = '';
     public $song_name = '';
+    public $user_id = '';
 
     public function rules(): array
     {
         return [
 			'song_name' => 'required|string',
+            'user_id' => 'required',
         ];
     }
 
@@ -25,6 +28,8 @@ class SongForm extends Form
         $this->songModel = $songModel;
         $this->song_id = $this->songModel->id;
         $this->song_name = $this->songModel->song_name;
+        $this->user_id = Auth::Id();
+
     }
 
     public function store(): void

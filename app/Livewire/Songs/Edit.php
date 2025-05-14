@@ -38,6 +38,13 @@ class Edit extends Component
 
     }
 
+    public function remove_group(Group $group)
+    {
+
+        DB::table('group_song')->where('group_id', '=', $group->id)->where('song_id', '=', $this->form->songModel->id)->delete();
+    }
+
+
     public function render()
     {
         $song = Song::find($this->form->songModel->id);

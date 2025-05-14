@@ -6,4 +6,12 @@
             <flux:button variant="filled" type="submit">{{ __('ユーザー招待') }}</flux:button>
     </div>
 
+    <div>
+        @if (session()->has('invitaion_message'))
+            <div class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert">
+                <span class="font-medium"> {{ session('invitaion_message') }}</span>
+            </div>
+        @endif
+    </div>
+
 </div>

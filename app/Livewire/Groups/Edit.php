@@ -7,8 +7,11 @@ use App\Models\Group;
 use Livewire\Component;
 use App\Mail\SendToGroup;
 use App\Livewire\Forms\GroupForm;
+use App\Notifications\InviteUser;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 
 class Edit extends Component
 {
@@ -32,15 +35,18 @@ class Edit extends Component
 
         $count = User::where('email', '=', $this->email)->get()->count();
         if($count === 0){
-            return 'メールアドレスがDemo Hubに登録されていません。';
+            session()->flash('invitaion_message', 'メールアドレスがDemo Hubに登録されていません。');
+        }else{
+
+            $user = Auth::user();
+            $group_name = $this->form->groupModel->group_name;
+
+            Notification::route('mail', 'cory20th@gmail.com')->notify(new InviteUser($user,$group_name));
+            session()->flash('invitaion_message', '送信が完了しました。');
+
+            //user add to group as tentative
+
         }
-
-        $subject = 'Demo Hub グループ招待';
-        $body = '';
-
-        Mail::to($this->email)->send(new SendToGroup($body, $subject));
-        return 'sent successfully';
-
 
     }
 
@@ -63,10 +69,10 @@ class Edit extends Component
         $count = Group::where('id', '=', $group_id)->where('owner_user_id', '=', $user_id)->get()->count();
 
         if ($count === 1){
-            return 'オーナーは削除できません。';
+            session()->flash('message', 'グループのオーナーは削除できません。');
+        } else {
+            DB::table('group_user')->where('group_id', '=', $group_id)->where('user_id', '=', $user_id)->delete();
         }
-
-        DB::table('group_user')->where('group_id', '=', $group_id)->where('user_id', '=', $user_id)->delete();
 
         return view('livewire.demo.edit');
 

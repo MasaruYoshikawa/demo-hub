@@ -21,7 +21,7 @@ class Song extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['song_name'];
+    protected $fillable = ['song_name', 'user_id'];
 
 
     // /**
@@ -60,5 +60,11 @@ class Song extends Model
     {
         return $this->belongsToMany(\App\Models\Group::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
+    }
+
 
 }
