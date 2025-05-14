@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Livewire\Forms;
+
+use Livewire\Form;
+use App\Models\Group;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+
+class GroupForm extends Form
+{
+    public ?Group $groupModel;
+
+    public $group_id = '';
+    public $group_name = '';
+    public $owner_user_id = '';
+    public $mailbody = '';
+
+    public function rules(): array
+    {
+        return [
+			'group_name' => 'required|string',
+			'owner_user_id' => 'required',
+        ];
+    }
+
+    public function setGroupModel(Group $groupModel): void
+    {
+        $this->groupModel = $groupModel;
+        $this->group_id = $this->groupModel->id;
+        $this->group_name = $this->groupModel->group_name;
+        $this->owner_user_id = Auth::id();
+        $this->mailbody = $this->groupModel->mailbody;
+
+    }
+
+    public function store(): void
+    {
+
+        $group = $this->groupModel->create($this->validate());
+
+        DB::table('group_user')->insert(['group_id' => $group->id, 'user_id' => $this->owner_user_id]);
+
+        $this->reset();
+    }
+
+    public function update(): void
+    {
+        $this->groupModel->update($this->validate());
+
+        $this->reset();
+    }
+}

@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Livewire\Forms;
+
+use Livewire\Form;
+use App\Models\Demo;
+use App\Models\Song;
+use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Auth;
+
+class DemoForm extends Form
+{
+
+    use WithFileUploads;
+
+    public ?Demo $demoModel;
+    public ?Song $songModel;
+
+    public $demo_name = '';
+    public $song_id = '';
+    public $song_name = '';
+    public $user_id = '';
+
+    public function rules(): array
+    {
+        return [
+			'demo_name' => 'required|string',
+			'song_id' => 'required',
+			'user_id' => 'required',
+        ];
+    }
+
+    public function setDemoModel(Demo $demoModel, int $songid): void
+    {
+        $this->demoModel = $demoModel;
+
+        $this->demo_name = $this->demoModel->demo_name;
+        $this->song_id = $songid;
+        $song = Song::find($songid);
+        $this->song_name = $song->song_name;
+        $this->user_id = Auth::id();
+
+    }
+
+    public function store(): int
+    {
+
+        $id = $this->demoModel->create($this->validate())->id;
+
+        return $id;
+        // $this->reset();
+    }
+
+    public function update(): void
+    {
+        $this->demoModel->update($this->validate());
+
+        $this->reset();
+    }
+}
