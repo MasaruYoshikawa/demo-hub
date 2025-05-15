@@ -3,10 +3,11 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -62,6 +63,11 @@ class User extends Authenticatable
     public function groups()
     {
         return $this->belongsToMany(\App\Models\Group::class);
+    }
+
+    public function group_user($group_id)
+    {
+        return DB::table('group_user')->where('user_id', '=' ,$this->id)->where('group_id', '=' , $group_id)->first();
     }
 
 }
