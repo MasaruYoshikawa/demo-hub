@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-6">
     <x-auth-header
-        :title="__('Confirm password')"
+        :title="__('パスワード確認')"
         :description="__('This is a secure area of the application. Please confirm your password before continuing.')"
     />
 
@@ -11,13 +11,13 @@
         <!-- Password -->
         <flux:input
             wire:model="password"
-            :label="__('Password')"
+            :label="__('パスワード')"
             type="password"
             required
             autocomplete="new-password"
-            :placeholder="__('Password')"
+            :placeholder="__('新しいパスワード')"
         />
 
-        <flux:button variant="primary" type="submit" class="w-full">{{ __('Confirm') }}</flux:button>
+        <flux:button variant="primary" type="submit" class="w-full">{{ __('確認') }}</flux:button>
     </form>
 </div>

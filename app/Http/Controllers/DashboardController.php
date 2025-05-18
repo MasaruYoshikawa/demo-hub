@@ -11,12 +11,12 @@ class DashboardController extends Controller
     {
 
         //Information
-
+        $InformationFromAdmin = 'Demo-Hubへようこそ！';
         //Invited Group
 
         //Latest Demo
 
-        return view('demo.index', compact('demos'));
+        return view('dashboard', compact('InformationFromAdmin'));
 
     }
 }

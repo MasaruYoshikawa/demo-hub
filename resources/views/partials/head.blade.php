@@ -7,5 +7,6 @@
 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 <link rel="icon" href="{{ asset('storage/titleheadericon.png') }}" type="image/x-icon">
 
-@vite(['resources/css/app.css', 'resources/js/app.js'])
+@vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/googlelogo.css'])
+
 @fluxAppearance
