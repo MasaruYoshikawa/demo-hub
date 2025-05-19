@@ -3,9 +3,12 @@
 namespace App\Livewire\Songs;
 
 use App\Models\Song;
-use Illuminate\View\View;
 use Livewire\Component;
+use App\Models\GroupSong;
+use App\Models\GroupUser;
+use Illuminate\View\View;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Auth;
 
 class Index extends Component
 {
@@ -13,7 +16,19 @@ class Index extends Component
 
     public function render(): View
     {
-        $songs = Song::paginate();
+
+        //Get GroupIDs belong to User
+        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())->pluck('group_id')->toarray();
+
+        //Get SongIDs belong to GroupIDs
+        $songIDs = GroupSong::whereIn('group_id', $groupIDs)->pluck('song_id')->toarray();
+
+        //Owning songs ID
+        $ownerSongIDs = Song::where('user_id', '=', Auth::Id())->pluck('id')->toarray();
+
+        $songIDs = array_merge($songIDs, $ownerSongIDs);
+
+        $songs = Song::whereIn('id', $songIDs)->paginate();
 
         return view('livewire.song.index', compact('songs'))
             ->with('i', $this->getPage() * $songs->perPage());

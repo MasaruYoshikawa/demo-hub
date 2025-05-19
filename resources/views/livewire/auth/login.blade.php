@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-6">
-    <x-auth-header :title="__('Demo-Hub ログイン')" :description="__('')" />
+    <x-auth-header :title="__('デモハブ ログイン')" :description="__('')" />
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />

@@ -47,8 +47,6 @@ class Edit extends Component
             Notification::route('mail', 'cory20th@gmail.com')->notify(new InviteUser($user,$group_name));
             session()->flash('invitaion_message', '送信が完了しました。');
 
-            //user add to group as tentative
-
         }
 
     }
@@ -59,7 +57,14 @@ class Edit extends Component
         $group = Group::find($this->form->groupModel->id);
         $users = $group->users;
 
-        return view('livewire.group.edit', compact('group', 'users'));
+        if (Group::where('id', '=', $this->form->groupModel->id)->where('owner_user_id','=',Auth::Id())->count() === 0)
+        {
+            $groupOwner = false;
+        }else{
+            $groupOwner = true;
+        }
+
+        return view('livewire.group.edit', compact('group', 'users', 'groupOwner'));
     }
 
 

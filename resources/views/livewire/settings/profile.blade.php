@@ -3,6 +3,7 @@
 
     <x-settings.layout :heading="__('プロファイル')" :subheading="__('名前またはメールアドレスを変更できます。')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
+
             <flux:input wire:model="name" :label="__('名前')" type="text" required autofocus autocomplete="name" />
 
             <div>
@@ -27,13 +28,17 @@
                 @endif
             </div>
 
+            <div>
+                <flux:input wire:model="part" :label="__('担当パート')" type="text"  autocomplete="part" />
+            </div>
+
             <div class="flex items-center gap-4">
                 <div class="flex items-center justify-end">
                     <flux:button variant="primary" type="submit" class="w-full">{{ __('保存') }}</flux:button>
                 </div>
 
                 <x-action-message class="me-3" on="profile-updated">
-                    {{ __('Saved.') }}
+                    {{ __('保存しました') }}
                 </x-action-message>
             </div>
         </form>

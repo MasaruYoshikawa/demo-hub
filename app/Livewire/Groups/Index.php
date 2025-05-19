@@ -3,9 +3,11 @@
 namespace App\Livewire\Groups;
 
 use App\Models\Group;
-use Illuminate\View\View;
 use Livewire\Component;
+use App\Models\GroupUser;
+use Illuminate\View\View;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Auth;
 
 class Index extends Component
 {
@@ -13,7 +15,16 @@ class Index extends Component
 
     public function render(): View
     {
-        $groups = Group::paginate();
+
+        //Get GroupIDs belong to User
+        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())->pluck('group_id')->toarray();
+
+        //Owning Group ID
+        $ownerGroupIDs = Group::where('owner_user_id', '=', Auth::Id())->pluck('id')->toarray();
+
+        $groupIDs = array_merge($groupIDs, $ownerGroupIDs);
+
+        $groups = Group::whereIn('id', $groupIDs)->paginate();
 
         return view('livewire.group.index', compact('groups'))
             ->with('i', $this->getPage() * $groups->perPage());

@@ -1,6 +1,6 @@
 <section class="w-full">
     <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ __('Groups') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('グループ') }}</flux:heading>
         {{-- <flux:subheading size="lg" class="mb-6">A list of all the {{ __('Groups') }}</flux:subheading> --}}
         <flux:separator variant="subtle" />
     </div>
@@ -22,21 +22,18 @@
                                 <table class="w-full divide-y divide-gray-300">
                                     <thead>
                                     <tr>
-                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">No</th>
-
-									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">グループ名</th>
-									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">オーナー名</th>
-									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">参加ユーザー数</th>
-
+                                        {{-- <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">No</th> --}}
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">グループ名</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">オーナー名</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">参加ユーザー数</th>
                                         <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th>
                                     </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($groups as $group)
                                         <tr class="even:bg-gray-50" wire:key="{{ $group->id }}">
-
-                                        {{-- <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ ++$i }}</td> --}}
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $group->id }}</td>
+                                            {{-- <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ ++$i }}</td> --}}
+                                            {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $group->id }}</td> --}}
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                                 <a wire:navigate href="{{ route('groups.edit', $group->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">
                                                     {{ $group->group_name }}
@@ -44,10 +41,8 @@
                                             </td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $group->owner_user->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $group->users->count() }}</td>
-
                                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
                                                 <a wire:navigate href="{{ route('groups.show', $group->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ __('メール送信') }}</a>
-
                                                 <button
                                                     class="text-red-600 font-bold hover:text-red-900"
                                                     type="button"

@@ -26,7 +26,7 @@
             <flux:navlist variant="outline">
                 <flux:navlist.item icon="folder-git-2" :href="route('inquiry.index')" :current="request()->routeIs('inquiry.index')" wire:navigate>{{ __('お問い合わせ') }}</flux:navlist.item>
                 <flux:navlist.item icon="book-open-text" :href="route('instruction')" target="_blank">
-                {{ __('DemoHubの使い方') }}
+                {{ __('デモハブの使い方') }}
             </flux:navlist.item>
         </flux:navlist>
 

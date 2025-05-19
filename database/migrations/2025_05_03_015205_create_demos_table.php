@@ -16,8 +16,9 @@ return new class extends Migration
         Schema::create('demos', function (Blueprint $table) {
             $table->id();
             $table->string('demo_name');
-            $table->foreignIdFor(Song::class)->nullable()->constrained();
-            $table->foreignIdFor(User::class)->nullable()->constrained();
+            $table->string('file_name')->nullable();
+            $table->foreignIdFor(Song::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class)->nullable()->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

@@ -19,7 +19,7 @@ class Create extends Component
 
     public function mount(Demo $demo, int $songid)
     {
-        $this->$songid = $songid;
+        $this->songid = $songid;
         $this->form->setDemoModel($demo, $songid);
 
     }
@@ -28,8 +28,13 @@ class Create extends Component
     {
 
         $demo_file = $this->demo_file;
+
+
         $demo_id = $this->form->store();
-        $demo_file->storeAs('/demos', $demo_id . '.mp3');
+        $path = $demo_file->store('/demos/' . $this->songid);
+
+        Demo::where('id', '=', $demo_id)->update(['file_name' => $path]);
+        // $demo_file->storeAs('/demos', $demo_id . '.mp3');
         return redirect('/songs/update/' . $this->songid);
 
     }

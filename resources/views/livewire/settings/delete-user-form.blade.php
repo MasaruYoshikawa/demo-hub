@@ -1,7 +1,7 @@
 <section class="mt-10 space-y-6">
     <div class="relative mb-5">
         <flux:heading>{{ __('アカウント削除') }}</flux:heading>
-        <flux:subheading>{{ __('アカウントとそれに紐づいた全てのデータを削除') }}</flux:subheading>
+        <flux:subheading>{{ __('アカウントとそれに紐づいた全てのデータが削除されます。') }}</flux:subheading>
     </div>
 
     <flux:modal.trigger name="confirm-user-deletion">
@@ -16,7 +16,7 @@
                 <flux:heading size="lg">{{ __('Are you sure you want to delete your account?') }}</flux:heading>
 
                 <flux:subheading>
-                    {{ __('アカウントを削除すると、アカウントに紐づいた全ての情報も完全に削除されます。それでよろしければ、確認のためにパスワードを入力してください。') }}
+                    {{ __('アカウントを削除すると、作成した楽曲、デモ、グループは全て完全に削除されます。それでもよろしければ、確認のためにパスワードを入力してください。') }}
                 </flux:subheading>
             </div>
 

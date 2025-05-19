@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Livewire\Forms\SongForm;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class Edit extends Component
 {
@@ -52,13 +53,21 @@ class Edit extends Component
         $groups = $song->groups;
         $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())->get();
 
-        return view('livewire.song.edit', compact('song', 'demos', 'groups', 'selectGroups'));
+        if (Song::where('id', '=', $this->form->songModel->id)->where('user_id','=',Auth::Id())->count() === 0)
+        {
+            $songOwner = false;
+        }else{
+            $songOwner = true;
+        }
+
+        return view('livewire.song.edit', compact('song', 'demos', 'groups', 'selectGroups', 'songOwner'));
     }
 
     public function delete(Demo $demo)
     {
-        $demo->delete();
 
+        Storage::delete([$demo->file_name]);
+        $demo->delete();
         $this->render();
     }
 }

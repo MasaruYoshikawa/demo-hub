@@ -1,6 +1,6 @@
 <section class="w-full">
     <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ __('Demos') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('デモ') }}</flux:heading>
         {{-- <flux:subheading size="lg" class="mb-6">A list of all the {{ __('Demos') }}</flux:subheading> --}}
         {{-- <flux:separator variant="subtle" /> --}}
     </div>
@@ -22,8 +22,6 @@
                                 <table class="w-full divide-y divide-gray-300">
                                     <thead>
                                     <tr>
-                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Demo No.</th>
-
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">曲名</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">デモ名</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">作成者</th>
@@ -36,10 +34,6 @@
                                     <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($demos as $demo)
                                         <tr class="even:bg-gray-50" wire:key="{{ $demo->id }}">
-
-                                            {{-- <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ ++$i }}</td> --}}
-
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->id }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->song->song_name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->demo_name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user->name }}</td>
@@ -47,23 +41,36 @@
                                                 <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
                                             </td> --}}
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                                <a href="{{ asset('storage/demos/'. $demo->id . '.mp3' ) }}"
+                                                {{-- <a href="{{ asset('storage/demos/'. $demo->id . '.mp3' ) }}"
                                                     class="text-gray-600 font-bold hover:text-gray-900 mr-2"
-                                                    target="_blank">Play Demo</a>
+                                                    target="_blank">Play Demo</a> --}}
+
+                                                <a href="{{ Storage::url($demo->file_name) }}"
+                                                    class="text-gray-600 font-bold hover:text-gray-900 mr-2"
+                                                    target="_blank">Play Demo
+                                                </a>
+                                                {{-- <button
+                                                    class="text-blue-500 font-bold hover:text-blue-900"
+                                                    type="button"
+                                                    wire:click="playDemo({{ $demo->id }})"
+                                                >
+                                                    {{ __('Play Demo') }}
+                                                </button> --}}
                                             </td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->updated_at->diffForHumans() }}</td>
-                                            <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
-                                                {{-- <a wire:navigate href="{{ route('demos.show', $demo->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ __('Show') }}</a> --}}
-                                                {{-- <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ __('Edit') }}</a> --}}
-                                                <button
-                                                    class="text-red-600 font-bold hover:text-red-900"
-                                                    type="button"
-                                                    wire:click="delete({{ $demo->id }})"
-                                                    wire:confirm="Are you sure you want to delete?"
-                                                >
-                                                    {{ __('Delete') }}
-                                                </button>
-                                            </td>
+
+                                            @if($demo->user_id === Auth::Id())
+                                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                                                    <button
+                                                        class="text-red-600 font-bold hover:text-red-900"
+                                                        type="button"
+                                                        wire:click="delete({{ $demo->id }})"
+                                                        wire:confirm="Are you sure you want to delete?"
+                                                    >
+                                                        {{ __('削除') }}
+                                                    </button>
+                                                </td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                     </tbody>

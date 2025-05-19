@@ -19,7 +19,7 @@ class Demo extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['demo_name', 'song_id', 'user_id'];
+    protected $fillable = ['demo_name', 'song_id', 'user_id', 'file_name'];
 
 
     /**

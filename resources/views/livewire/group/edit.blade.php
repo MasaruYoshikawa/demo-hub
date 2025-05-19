@@ -4,35 +4,34 @@
         <flux:separator variant="subtle" />
     </div>
 
-    <div class="py-1">
-        <div class="max-w-full mx-auto sm:px-6 lg:px-8 space-y-4">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="w-full">
-                    <div class="flow-root">
+    @if($groupOwner)
+        <div class="py-1">
+            <div class="max-w-full mx-auto sm:px-6 lg:px-8 space-y-4">
+                <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                    <div class="w-full">
+                        <div class="flow-root">
 
-                        <div class="max-w-xl py-2 align-middle space-y-2">
+                            <div class="max-w-xl py-2 align-middle space-y-2">
 
-                            <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
-                                {{ method_field('PATCH') }}
-                                @csrf
-                                @include('livewire.group.form')
-                            </form>
+                                <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
+                                    {{ method_field('PATCH') }}
+                                    @csrf
+                                    @include('livewire.group.form')
+                                </form>
 
-                            <form method="POST" wire:submit="invitation" role="form" enctype="multipart/form-data">
-                                {{ method_field('PATCH') }}
-                                @csrf
-                                @include('livewire.group.form_invitation')
-                            </form>
+                                <form method="POST" wire:submit="invitation" role="form" enctype="multipart/form-data">
+                                    {{ method_field('PATCH') }}
+                                    @csrf
+                                    @include('livewire.group.form_invitation')
+                                </form>
 
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-
         </div>
-    </div>
-
+    @endif
 
 
     <div class="flow-root">
@@ -49,6 +48,7 @@
 
                         </th>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">メールアドレス</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">パート</th>
                         {{-- <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th> --}}
                     </tr>
                     </thead>
@@ -59,19 +59,24 @@
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->name }} {{ $user->group_user($group->id)->tentative ? '(参加待ち)' : '' }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->email }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->part }}</td>
 
-                            <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
-                                {{-- <a wire:navigate href="{{ route('songs.show', $song->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ __('Show') }}</a>
-                                <a wire:navigate href="{{ route('songs.edit', $song->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ __('Edit') }}</a> --}}
-                                <button
-                                    class="text-red-600 font-bold hover:text-red-900"
-                                    type="button"
-                                    wire:click="delete({{ $user->id }})"
-                                    wire:confirm="グループから削除してよろしいですか?"
-                                >
-                                    {{ __('グループから削除') }}
-                                </button>
-                            </td>
+                            @if($groupOwner)
+
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                                    {{-- <a wire:navigate href="{{ route('songs.show', $song->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ __('Show') }}</a>
+                                    <a wire:navigate href="{{ route('songs.edit', $song->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ __('Edit') }}</a> --}}
+                                    <button
+                                        class="text-red-600 font-bold hover:text-red-900"
+                                        type="button"
+                                        wire:click="delete({{ $user->id }})"
+                                        wire:confirm="グループから削除してよろしいですか?"
+                                    >
+                                        {{ __('グループから削除') }}
+                                    </button>
+                                </td>
+
+                            @endif
 
                         </tr>
                     @endforeach
