@@ -33,12 +33,11 @@ class Edit extends Component
     public function invitation()
     {
 
-        $register_user = User::where('email', '=', $this->email)->first();
-        $count = $register_user->count();
-        if($count === 0){
+        if(User::where('email', '=', $this->email)->count() === 0){
             session()->flash('invitaion_message', 'メールアドレスがDemo Hubに登録されていません。');
         }else{
 
+            $register_user = User::where('email', '=', $this->email)->first();
             $user = Auth::user();
             $group_name = $this->form->groupModel->group_name;
 

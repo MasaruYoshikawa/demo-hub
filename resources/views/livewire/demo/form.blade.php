@@ -6,7 +6,7 @@
     </div>
 
     <div>
-        <flux:input type="file" wire:model="demo_file" label="File" />
+        <flux:input type="file" wire:model="demo_file" label="ファイル" />
     </div>
 
     <div class="flex items-center gap-4">

@@ -156,7 +156,7 @@
     <a href="{{route('demos.create', $song->id)}}" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75
         disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg px-4 inline-flex
         text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-80   [[data-flux-button-group]_&amp;]:border-e [:is([data-flux-button-group]>&amp;:last-child,_[data-flux-button-group]_:last-child>&amp;)]:border-e-0 [[data-flux-button-group]_&amp;]:border-zinc-200/80 dark:[[data-flux-button-group]_&amp;]:border-zinc-900/50" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target">
-            demo追加
+            デモ追加
     </a>
 
     <flux:button variant="filled"  :href="route('songs.index')">{{ __('戻る') }}</flux:butt>
