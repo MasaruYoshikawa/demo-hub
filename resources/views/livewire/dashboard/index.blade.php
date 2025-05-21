@@ -79,5 +79,7 @@
 
 
     </div>
+            @include('cookie-consent::index')
+
 
 </section>

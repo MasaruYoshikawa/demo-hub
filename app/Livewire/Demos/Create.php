@@ -29,7 +29,6 @@ class Create extends Component
 
         $demo_file = $this->demo_file;
 
-
         $demo_id = $this->form->store();
         $path = $demo_file->store('/demos/' . $this->songid);
 

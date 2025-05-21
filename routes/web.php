@@ -4,6 +4,7 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TnsController;
 use App\Http\Middleware\SongAccessible;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\SongController;
@@ -52,14 +53,17 @@ Route::middleware(['auth', 'verified'])->group(function() {
     Route::get('/groups/update/{group}', \App\Livewire\Groups\Edit::class)->name('groups.edit')->middleware(GroupAccessible::class);
 });
 
-Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
+Route::middleware(['auth', 'verified'])->group(function() {
+    Route::get('/tns', [TnsController::class, 'index'])->name('tns');
+    Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
+    Route::get('/storage/demos/{songid}/{filename}', function(){
+    return redirect('dashboard');
+    });
+});
 
 Route::get('/instruction', function () {
     return view('livewire.instruction');
 })->name('instruction');
 
-Route::get('/storage/demos/{songid}/{filename}', function(){
-    return redirect('dashboard');
-});
 
 require __DIR__.'/auth.php';

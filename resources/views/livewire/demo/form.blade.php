@@ -7,6 +7,7 @@
 
     <div>
         <flux:input type="file" wire:model="demo_file" label="ファイル" />
+        <div wire:loading wire:target="demo_file">アップロード中...</div>
     </div>
 
     <div class="flex items-center gap-4">
