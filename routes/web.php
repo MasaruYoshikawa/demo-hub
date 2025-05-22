@@ -62,6 +62,8 @@ Route::middleware(['auth', 'verified'])->group(function() {
     });
 });
 
+Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');
+
 Route::get('/instruction', function () {
     return view('livewire.instruction');
 })->name('instruction');

@@ -88,13 +88,13 @@
                 </li>
                 <li>
                     <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
-                </li>
+                </li> --}}
                 <li>
-                    <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
+                    <a href="{{route('tns.show')}}" class="hover:underline me-4 md:me-6" target="_blank">ご利用規約</a>
                 </li>
                 <li>
                     <a href="{{route('inquiry.index')}}"  class="hover:underline">お問合わせ</a>
-                </li> --}}
+                </li>
             </ul>
             </div>
         </flux:footer>

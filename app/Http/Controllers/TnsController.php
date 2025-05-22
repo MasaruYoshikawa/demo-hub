@@ -20,6 +20,11 @@ class TnsController extends Controller
        }
     }
 
+    public function show(Request $request)
+    {
+        return view('livewire.tns');
+    }
+
     public function consent(Request $request)
     {
     /** @var User $user */
