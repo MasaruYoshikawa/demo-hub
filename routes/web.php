@@ -54,7 +54,8 @@ Route::middleware(['auth', 'verified'])->group(function() {
 });
 
 Route::middleware(['auth', 'verified'])->group(function() {
-    Route::get('/tns', [TnsController::class, 'index'])->name('tns');
+    Route::get('/tns', [TnsController::class, 'index'])->name('tns.index');
+    Route::get('/tnsconsent', [TnsController::class, 'consent'])->name('tns.consent');
     Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
     Route::get('/storage/demos/{songid}/{filename}', function(){
     return redirect('dashboard');

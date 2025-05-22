@@ -31,12 +31,26 @@ class GoogleAuthController extends Controller
                 ]);
 
                 Auth::login($new_user);
-                return redirect()->intended('dashboard');
+
+                if(Auth::user()->tnsConsented){
+                    return redirect()->intended(route('dashboard'));
+                }else{
+                    return redirect()->intended(route('tns.index'));
+                }
+
+                // return redirect()->intended('dashboard');
 
             } else {
 
                 Auth::login($user);
-                return redirect()->intended('dashboard');
+
+                if(Auth::user()->tnsConsented){
+                    return redirect()->intended(route('dashboard'));
+                }else{
+                    return redirect()->intended(route('tns.index'));
+                }
+
+                // return redirect()->intended('dashboard');
 
             }
 

@@ -53,6 +53,10 @@ class Edit extends Component
         $groups = $song->groups;
         $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())->get();
 
+        if(Demo::where('user_id', '=', Auth::Id())->count() >= Auth::user()->maxDemos){
+            session()->flash('message', '現在のプランではデモは最大' . Auth::user()->maxDemos . '個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。');
+        }
+
         if (Song::where('id', '=', $this->form->songModel->id)->where('user_id','=',Auth::Id())->count() === 0)
         {
             $songOwner = false;

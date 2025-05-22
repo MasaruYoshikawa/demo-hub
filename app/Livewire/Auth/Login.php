@@ -43,12 +43,10 @@ class Login extends Component
         RateLimiter::clear($this->throttleKey());
         Session::regenerate();
 
-        // dd(Auth::user());
-
-        if (Auth::user()->tnsconsented){
+        if (Auth::user()->tnsConsented){
             $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
         }else{
-            $this->redirectIntended(default: route('tns', absolute: false), navigate: true);
+            $this->redirectIntended(default: route('tns.index', absolute: false), navigate: true);
         }
 
     }

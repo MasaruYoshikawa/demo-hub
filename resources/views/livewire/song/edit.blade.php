@@ -152,6 +152,11 @@
         </div>
     </div>
 
+    @if (session()->has('message'))
+        <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+        <span class="font-medium"> {{ session('message') }}</span>
+        </div>
+    @endif
 
     <a href="{{route('demos.create', $song->id)}}" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75
         disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg px-4 inline-flex

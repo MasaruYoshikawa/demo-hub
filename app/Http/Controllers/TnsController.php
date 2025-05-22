@@ -4,16 +4,30 @@ namespace App\Http\Controllers;
 
 use Illuminate\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TnsController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): View
+    public function index(Request $request)
     {
-
-       return view('livewire.tns');
-
+       if(Auth::user()->tnsConsented){
+           return redirect('dashboard');
+       }else{
+           return view('livewire.tns');
+       }
     }
+
+    public function consent(Request $request)
+    {
+    /** @var User $user */
+       $user = Auth::user();
+       $user->tnsConsented = true;
+       $user->save();
+
+       return redirect('dashboard');
+    }
+
 }

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('google_id')->nullable();
             $table->string('part')->nullable();
             $table->boolean('tnsConsented')->nullable();
+            $table->integer('maxDemos')->default(15);
             $table->rememberToken();
             $table->timestamps();
         });

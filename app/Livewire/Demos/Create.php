@@ -7,6 +7,7 @@ use App\Models\Song;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Livewire\Forms\DemoForm;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class Create extends Component
@@ -27,12 +28,16 @@ class Create extends Component
     public function save()
     {
 
-        $demo_file = $this->demo_file;
+        if(Demo::where('user_id', '=', Auth::Id())->count() >= Auth::user()->maxDemos){
+            session()->flash('message', '現在のプランではデモは最大' . Auth::user()->maxDemos . '個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。');
+        }else{
 
-        $demo_id = $this->form->store();
-        $path = $demo_file->store('/demos/' . $this->songid);
+            $demo_file = $this->demo_file;
+            $demo_id = $this->form->store();
+            $path = $demo_file->store('/demos/' . $this->songid);
+            Demo::where('id', '=', $demo_id)->update(['file_name' => $path]);
 
-        Demo::where('id', '=', $demo_id)->update(['file_name' => $path]);
+        }
         // $demo_file->storeAs('/demos', $demo_id . '.mp3');
         return redirect('/songs/update/' . $this->songid);
 
