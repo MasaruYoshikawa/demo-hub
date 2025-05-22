@@ -18,7 +18,9 @@ class Index extends Component
     {
 
         //Get GroupIDs belong to User
-        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())->pluck('group_id')->toarray();
+        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())
+        ->where('tentative', '<>', true)
+        ->pluck('group_id')->toarray();
 
         //Get SongIDs belong to GroupIDs
         $songIDs = GroupSong::whereIn('group_id', $groupIDs)->pluck('song_id')->toarray();

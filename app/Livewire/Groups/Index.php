@@ -17,7 +17,9 @@ class Index extends Component
     {
 
         //Get GroupIDs belong to User
-        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())->pluck('group_id')->toarray();
+        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())
+        ->where('tentative', '<>', true)
+        ->pluck('group_id')->toarray();
 
         //Owning Group ID
         $ownerGroupIDs = Group::where('owner_user_id', '=', Auth::Id())->pluck('id')->toarray();
