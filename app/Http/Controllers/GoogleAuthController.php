@@ -55,7 +55,7 @@ class GoogleAuthController extends Controller
             }
 
         } catch (\Throwable $th) {
-            dd('something went wrong' . $th->getMessage());
+            // dd('something went wrong' . $th->getMessage());
         }
     }
 }
