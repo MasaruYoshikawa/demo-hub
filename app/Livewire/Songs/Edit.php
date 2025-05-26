@@ -6,9 +6,8 @@ use App\Models\Demo;
 use App\Models\Song;
 use App\Models\Group;
 use Livewire\Component;
-use Illuminate\Http\Request;
 use App\Livewire\Forms\SongForm;
-use Illuminate\Support\Facades\DB;
+use App\Models\GroupSong;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -33,7 +32,7 @@ class Edit extends Component
     public function addGroup()
     {
 
-        DB::table('group_song')->insert(['group_id' => $this->selectedGroupID, 'song_id' => $this->form->songModel->id]);
+        GroupSong::insert(['group_id' => $this->selectedGroupID, 'song_id' => $this->form->songModel->id]);
 
         $this->render();
 
@@ -42,7 +41,7 @@ class Edit extends Component
     public function remove_group(Group $group)
     {
 
-        DB::table('group_song')->where('group_id', '=', $group->id)->where('song_id', '=', $this->form->songModel->id)->delete();
+        GroupSong::where('group_id', '=', $group->id)->where('song_id', '=', $this->form->songModel->id)->delete();
     }
 
 
@@ -67,6 +66,14 @@ class Edit extends Component
         return view('livewire.song.edit', compact('song', 'demos', 'groups', 'selectGroups', 'songOwner'));
     }
 
+    public function downloadDemo(Demo $demo)
+    {
+
+        $path = Storage::path($demo->file_name);
+        return Storage::download($demo->file_name, $demo->demo_name);
+
+    }
+
     public function delete(Demo $demo)
     {
 
@@ -74,4 +81,5 @@ class Edit extends Component
         $demo->delete();
         $this->render();
     }
+
 }

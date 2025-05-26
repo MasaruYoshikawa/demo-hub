@@ -2,11 +2,9 @@
 
 namespace App\Livewire\Groups;
 
-use App\Models\User;
 use App\Models\Group;
 use Livewire\Component;
 use App\Mail\SendToGroup;
-use Illuminate\Http\Request;
 use App\Livewire\Forms\GroupForm;
 use Illuminate\Support\Facades\Mail;
 
@@ -43,7 +41,7 @@ class Show extends Component
         $subject = $this->form->groupModel->group_name . 'への連絡';
         $body = $this->form->mailbody;
 
-        Mail::to($users->first()->email)->send(new SendToGroup($body, $subject));
+        Mail::to($users->email)->send(new SendToGroup($body, $subject));
         return 'sent successfully';
 
         // Notification::send($users, new SendToGroup());

@@ -16,10 +16,13 @@ class DemoForm extends Form
     public ?Demo $demoModel;
     public ?Song $songModel;
 
+    public $demo_id = '';
     public $demo_name = '';
     public $song_id = '';
     public $song_name = '';
     public $user_id = '';
+    public $file_name = '';
+    public $comment= '';
 
     public function rules(): array
     {
@@ -34,11 +37,14 @@ class DemoForm extends Form
     {
         $this->demoModel = $demoModel;
 
+        $this->demo_id = $this->demoModel->demo_id;
         $this->demo_name = $this->demoModel->demo_name;
         $this->song_id = $songid;
         $song = Song::find($songid);
         $this->song_name = $song->song_name;
         $this->user_id = Auth::id();
+        $this->file_name = $this->demoModel->file_name;
+        $this->comment = $this->demoModel->comment;
 
     }
 

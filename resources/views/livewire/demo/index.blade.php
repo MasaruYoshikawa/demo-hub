@@ -26,6 +26,7 @@
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">デモ名</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">作成者</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Play</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">ダウンロード</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">更新日</th>
 
                                         <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th>
@@ -41,21 +42,20 @@
                                                 <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
                                             </td> --}}
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                                {{-- <a href="{{ asset('storage/demos/'. $demo->id . '.mp3' ) }}"
-                                                    class="text-gray-600 font-bold hover:text-gray-900 mr-2"
-                                                    target="_blank">Play Demo</a> --}}
-
                                                 <a href="{{ Storage::url($demo->file_name) }}"
-                                                    class="text-gray-600 font-bold hover:text-gray-900 mr-2"
+                                                    class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                                                     target="_blank">Play Demo
                                                 </a>
-                                                {{-- <button
-                                                    class="text-blue-500 font-bold hover:text-blue-900"
-                                                    type="button"
-                                                    wire:click="playDemo({{ $demo->id }})"
-                                                >
-                                                    {{ __('Play Demo') }}
-                                                </button> --}}
+                                            </td>
+
+                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                                <button
+                                                        class="text-blue-600 font-bold hover:text-red-900"
+                                                        type="button"
+                                                        wire:click="downloadDemo({{ $demo }})"
+                                                    >
+                                                        {{ __('Download') }}
+                                                </button>
                                             </td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->updated_at->diffForHumans() }}</td>
 
@@ -65,12 +65,13 @@
                                                         class="text-red-600 font-bold hover:text-red-900"
                                                         type="button"
                                                         wire:click="delete({{ $demo->id }})"
-                                                        wire:confirm="Are you sure you want to delete?"
+                                                        wire:confirm="削除してもよろしいですか?"
                                                     >
                                                         {{ __('削除') }}
                                                     </button>
                                                 </td>
                                             @endif
+
                                         </tr>
                                     @endforeach
                                     </tbody>

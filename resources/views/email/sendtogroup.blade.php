@@ -3,7 +3,7 @@
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Demo Hub グループ宛メール</title>
+    <title>デモハブ グループ宛メール</title>
     <style media="all" type="text/css">
     /* -------------------------------------
     GLOBAL RESETS
@@ -341,7 +341,7 @@
               <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                 <tr>
                   <td class="content-block">
-                    <br> <a href="http://127.0.0.1">デモハブ</a>.
+                    <br> <a href={{ env('APP_URL') }}>デモハブ</a>.
                   </td>
                 </tr>
                 <tr>

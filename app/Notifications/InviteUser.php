@@ -40,11 +40,12 @@ class InviteUser extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
+            ->subject(env('APP_NAME') . 'グループ招待')
             ->greeting('')
-            ->line('グループ招待メール')
-            ->action('Notification Action', url('/'))
-            ->line($this->user->name . 'さんよりDemo-Hubのグループ' . $this->group_name . 'への招待が来ています!')
-            ->line('Demo-Hubへログインして確認してください。');
+            ->line($this->user->name . 'さんより'. env('APP_NAME') . 'のグループ' . $this->group_name . 'への招待が来ています!')
+            ->line('参加する場合、Dashboardメニューから、グループへ参加して下さい。')
+            ->action(env('APP_NAME') . 'へログイン' , url('/login'));
+
     }
 
     /**

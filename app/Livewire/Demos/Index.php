@@ -38,14 +38,11 @@ class Index extends Component
             ->with('i', $this->getPage() * $demos->perPage());
     }
 
-    public function playDemo(Demo $demo)
+    public function downloadDemo(Demo $demo)
     {
 
-        // $path = Storage::path('/demos/' . $demo->id . '.mp3');
-        // dd($path);
-        // dd(Storage::url($demo->file_name));
-        // Storage::download($demo->file_name);
-        return redirect(Storage::url($demo->file_name));
+        $path = Storage::path($demo->file_name);
+        return Storage::download($demo->file_name, $demo->demo_name);
 
     }
 

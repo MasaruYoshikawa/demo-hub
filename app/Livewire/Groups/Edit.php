@@ -5,12 +5,10 @@ namespace App\Livewire\Groups;
 use App\Models\User;
 use App\Models\Group;
 use Livewire\Component;
-use App\Mail\SendToGroup;
+use App\Models\GroupUser;
 use App\Livewire\Forms\GroupForm;
 use App\Notifications\InviteUser;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 
 class Edit extends Component
@@ -34,16 +32,19 @@ class Edit extends Component
     {
 
         if(User::where('email', '=', $this->email)->count() === 0){
-            session()->flash('invitaion_message', 'メールアドレスがDemo Hubに登録されていません。');
+            session()->flash('invitaion_message', 'メールアドレスが' . env('APP_NAME') . 'に登録されていません。');
         }else{
 
             $register_user = User::where('email', '=', $this->email)->first();
             $user = Auth::user();
             $group_name = $this->form->groupModel->group_name;
 
-            DB::table('group_user')->insert(['group_id' => $this->form->group_id, 'user_id' => $register_user->id, 'tentative' => true]);
+            if(GroupUser::where('group_id', '=', $this->form->group_id)->where('user_id', '=', $register_user->id)->count() == 0)
+            {
+                GroupUser::insert(['group_id' => $this->form->group_id, 'user_id' => $register_user->id, 'tentative' => true]);
+            }
 
-            Notification::route('mail', 'cory20th@gmail.com')->notify(new InviteUser($user,$group_name));
+            Notification::route('mail', $register_user->email)->notify(new InviteUser($user,$group_name));
             session()->flash('invitaion_message', '送信が完了しました。');
 
         }
@@ -78,7 +79,7 @@ class Edit extends Component
         if ($count === 1){
             session()->flash('message', 'グループのオーナーは削除できません。');
         } else {
-            DB::table('group_user')->where('group_id', '=', $group_id)->where('user_id', '=', $user_id)->delete();
+            GroupUser::where('group_id', '=', $group_id)->where('user_id', '=', $user_id)->delete();
         }
 
         return view('livewire.demo.edit');

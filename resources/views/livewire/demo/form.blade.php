@@ -13,6 +13,5 @@
     <div class="flex items-center gap-4">
         <flux:button variant="primary" type="submit">{{ __('追加') }}</flux:button>
         <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('戻る') }}</flux:butt>
-
     </div>
 </div>

@@ -3,8 +3,7 @@
 namespace App\Livewire\Demos;
 
 use App\Models\Demo;
-use App\Models\Song;
-use App\Models\User;
+use App\Models\Comment;
 use Livewire\Component;
 use App\Livewire\Forms\DemoForm;
 use Illuminate\Support\Facades\Auth;
@@ -12,25 +11,34 @@ use Illuminate\Support\Facades\Auth;
 class Edit extends Component
 {
     public DemoForm $form;
-    public String $attachement;
 
-    public function mount(Demo $demo, int $songid)
+    public function mount(Demo $demo)
     {
-
-        $this->form->setDemoModel($demo, $songid, $this->attachement);
+        $this->form->setDemoModel($demo, $demo->song_id);
     }
 
-    public function save()
+    // public function save()
+    // {
+
+    //     $this->form->update();
+
+    //     return $this->redirectRoute('demos.index', navigate: true);
+    // }
+
+    public function addComment()
     {
 
-        $this->form->update();
+        $comment = $this->form->comment;
+        Comment::insert(['comment' => $comment, 'demo_id' => $this->form->demo_id, 'user_id' => Auth::Id()]);
+        return view('livewire.demo.edit');
 
-        return $this->redirectRoute('demos.index', navigate: true);
     }
 
     public function render()
     {
-        return view('livewire.demo.edit');
+
+        $comments = Comment::where('demo_id', '=', $this->form->demo_id)->get();
+        return view('livewire.demo.edit', compact('comments'));
     }
 
 
