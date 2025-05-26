@@ -129,13 +129,6 @@
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user->name }}</td>
 
-                            {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <a href="{{ Storage::url($demo->file_name) }}"
-                                    class="text-gray-600 font-bold hover:text-gray-900 mr-2"
-                                    target="_blank">Play Demo
-                                </a>
-                            </td> --}}
-
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <a href="{{ Storage::url($demo->file_name) }}"
                                     class="text-blue-600 font-bold hover:text-gray-900 mr-2"

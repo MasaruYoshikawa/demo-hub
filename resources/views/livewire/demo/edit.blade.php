@@ -16,8 +16,13 @@
                                     {{ method_field('PATCH') }}
                                     @csrf
                                 <div  class="space-y-6">
-                                    <flux:input readonly wire:model="form.song_name" :label="__('曲名')" type="text"  autocomplete="form.song_name"/>
-                                    <flux:input readonly wire:model="form.demo_name" :label="__('デモ名')" type="text"  autocomplete="form.demo_name" placeholder="Demo Name"/>
+                                    <div>
+                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">曲名：{{$form->song_name}}</label>
+                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">デモ名：{{$form->demo_name}}</label>
+                                    </div>
+
+                                    {{-- <flux:input readonly wire:model="form.song_name" :label="__('曲名')" type="text"  autocomplete="form.song_name"/>
+                                    <flux:input readonly wire:model="form.demo_name" :label="__('デモ名')" type="text"  autocomplete="form.demo_name" placeholder="Demo Name"/> --}}
                                     <a href="{{ Storage::url($form->file_name) }}"
                                         class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                                         target="_blank">Play Demo
@@ -26,7 +31,7 @@
 
                                 <div class="max-w-xl py-6 align-middle ">
                                     <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-5 sm:mt-0  space-y-4">
-                                        <flux:textarea wire:model="form.comment" type="text"   autocomplete="form.mailbody" placeholder="コメント"  rows="5" cols="50"/>
+                                        <flux:textarea wire:model="form.comment" type="text"   autocomplete="form.mailbody" placeholder="コメント"  rows="4" cols="50"/>
                                         <flux:button variant="primary" type="submit">{{ __('コメント追加') }}</flux:button>
                                         <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('戻る') }}</flux:butt>
                                     </dd>
@@ -41,7 +46,7 @@
     </div> --}}
 
     <div class="flow-root">
-        <div class="mt-8 overflow-x-auto">
+        {{-- <div class="mt-8 overflow-x-auto"> --}}
             <div class="inline-block min-w-full py-2 align-middle">
                 <table class="w-full divide-y divide-gray-300">
                     <thead>
@@ -52,40 +57,41 @@
                             </div>
 
                         </th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">作成者</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">メンバー</th>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">更新日</th>
 
                     </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 bg-white">
 
+                    @foreach ($comments as $comment)
+                        <tr class="even:bg-gray-50" wire:key="{{ $comment->id }}">
 
-    @foreach ($comments as $comment)
-        <tr class="even:bg-gray-50" wire:key="{{ $comment->id }}">
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{!! nl2br(e($comment->comment))!!}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->user->name }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->created_at->diffForHumans() }}</td>
 
-            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->comment }}</td>
+                            @if($comment->user_id === Auth::Id())
+                                <td>
+                                    <button
+                                        class="text-red-600 font-bold hover:text-red-900"
+                                        type="button"
+                                        wire:click="commentDelete({{ $comment->id }})"
+                                        wire:confirm="コメントを削除してもよろしいですか?"
+                                    >
+                                    {{ __('削除') }}
+                                    </button>
+                                </td>
+                            @endif
 
-
-            {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->updated_at->diffForHumans() }}</td> --}}
-            <td>
-                <button
-                    class="text-red-600 font-bold hover:text-red-900"
-                    type="button"
-                    wire:click="delete({{ $comment->id }})"
-                    wire:confirm="削除してもよろしいですか?"
-                >
-                {{ __('削除') }}
-                </button>
-            </td>
-
-        </tr>
-    @endforeach
+                        </tr>
+                    @endforeach
 
                 </tbody>
                 </table>
 
             </div>
-        </div>
+        {{-- </div> --}}
     </div>
 
 

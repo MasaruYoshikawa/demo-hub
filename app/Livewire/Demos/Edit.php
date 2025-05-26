@@ -29,15 +29,22 @@ class Edit extends Component
     {
 
         $comment = $this->form->comment;
-        Comment::insert(['comment' => $comment, 'demo_id' => $this->form->demo_id, 'user_id' => Auth::Id()]);
+        Comment::create(['comment' => $comment, 'demo_id' => $this->form->demo_id, 'user_id' => Auth::Id()]);
         return view('livewire.demo.edit');
 
+    }
+
+    public function commentDelete($commentId)
+    {
+        $comment = $this->form->comment;
+        Comment::where('id', '=', $commentId)->delete();
+        return view('livewire.demo.edit');
     }
 
     public function render()
     {
 
-        $comments = Comment::where('demo_id', '=', $this->form->demo_id)->get();
+        $comments = Comment::where('demo_id', '=', $this->form->demo_id)->orderByDesc('created_at')->get();
         return view('livewire.demo.edit', compact('comments'));
     }
 

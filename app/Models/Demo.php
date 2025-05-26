@@ -35,4 +35,9 @@ class Demo extends Model
         return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
     }
 
+    public function comment_count($demo_id)
+    {
+        return Comment::where('demo_id', '=', $demo_id)->count();
+    }
+
 }

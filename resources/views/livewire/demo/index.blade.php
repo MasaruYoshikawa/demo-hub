@@ -27,6 +27,7 @@
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">作成者</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Play</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">ダウンロード</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">コメント数</th>
                                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">更新日</th>
 
                                         <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th>
@@ -36,11 +37,10 @@
                                     @foreach ($demos as $demo)
                                         <tr class="even:bg-gray-50" wire:key="{{ $demo->id }}">
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->song->song_name }}</td>
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->demo_name }}</td>
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user->name }}</td>
-                                            {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                                 <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
-                                            </td> --}}
+                                            </td>
+                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                                 <a href="{{ Storage::url($demo->file_name) }}"
                                                     class="text-blue-600 font-bold hover:text-gray-900 mr-2"
@@ -57,6 +57,7 @@
                                                         {{ __('Download') }}
                                                 </button>
                                             </td>
+                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->comment_count($demo->id) }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->updated_at->diffForHumans() }}</td>
 
                                             @if($demo->user_id === Auth::Id())

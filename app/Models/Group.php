@@ -40,20 +40,4 @@ class Group extends Model
         return $this->belongsToMany(\App\Models\Song::class);
     }
 
-    // /**
-    //  * @return \Illuminate\Database\Eloquent\Relations\HasMany
-    //  */
-    // public function groupUsers()
-    // {
-    //     return $this->hasMany(\App\Models\GroupUser::class, 'id', 'group_id');
-    // }
-
-    // /**
-    //  * @return \Illuminate\Database\Eloquent\Relations\HasMany
-    //  */
-    // public function userGroups()
-    // {
-    //     return $this->hasMany(\App\Models\UserGroup::class, 'id', 'group_id');
-    // }
-
 }

@@ -36,8 +36,7 @@ class DemoForm extends Form
     public function setDemoModel(Demo $demoModel, int $songid): void
     {
         $this->demoModel = $demoModel;
-
-        $this->demo_id = $this->demoModel->demo_id;
+        $this->demo_id = $this->demoModel->id;
         $this->demo_name = $this->demoModel->demo_name;
         $this->song_id = $songid;
         $song = Song::find($songid);
@@ -45,7 +44,6 @@ class DemoForm extends Form
         $this->user_id = Auth::id();
         $this->file_name = $this->demoModel->file_name;
         $this->comment = $this->demoModel->comment;
-
     }
 
     public function store(): int

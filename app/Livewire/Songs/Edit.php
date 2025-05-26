@@ -50,7 +50,10 @@ class Edit extends Component
         $song = Song::find($this->form->songModel->id);
         $demos = Demo::where('song_id', '=', $this->form->songModel->id)->get();
         $groups = $song->groups;
-        $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())->get();
+        $alreadyAddedGroups = GroupSong::where('song_id', '=', $this->form->songModel->id)->pluck('group_id');
+        $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
+        ->whereNotIn('id', $alreadyAddedGroups)
+        ->get();
 
         if(Demo::where('user_id', '=', Auth::Id())->count() >= Auth::user()->maxDemos){
             session()->flash('message', '現在のプランではデモは最大' . Auth::user()->maxDemos . '個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。');

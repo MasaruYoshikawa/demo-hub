@@ -1,15 +1,15 @@
 <?php
 
+use App\Mail\SendToGroup;
+use Illuminate\Http\Request;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Password;
+use Illuminate\Support\Facades\Mail;
 use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TnsController;
 use App\Http\Middleware\SongAccessible;
-use App\Http\Controllers\DemoController;
-use App\Http\Controllers\SongController;
 use App\Http\Middleware\GroupAccessible;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleAuthController;
 
 Route::get('/', function () {
@@ -68,5 +68,19 @@ Route::get('/instruction', function () {
     return view('livewire.instruction');
 })->name('instruction');
 
+Route::get('/privacypolicy', function () {
+    return view('livewire.privacypolicy');
+})->name('privacypolicy');
+
+Route::get('/privacypolicysendmail', function(Request $request){
+
+    $body = $request->input('email') . ' - ' . $request->input('body');
+    $subject = $request->input('subject');
+
+    Mail::to('demohub.composer@gmail.com')->send(new SendToGroup($body, $subject));
+
+    return view('livewire.privacypolicy');
+
+})->name('privacypolicy.sendmail');
 
 require __DIR__.'/auth.php';
