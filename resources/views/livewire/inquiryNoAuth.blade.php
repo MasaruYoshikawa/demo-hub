@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>お問合せ</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @include('partials.head')
+
+    </head>
+
+<body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 min-h-screen flex-col">
+
+            <form name="sendmail" id="sendmail" method="get" action="{{ route('inquiryNoAuth.sendmail') }}">
+            @csrf
+                <section class="bg-white dark:bg-gray-900">
+                <div class="px-4 mx-auto max-w-screen-md">
+                    <div class="py-2">
+                        <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300">メールアドレス</label>
+                        <input required type="email" name="email" id="email"
+                            class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light">
+                        </input>
+                    </div>
+                    <div class="py-2">
+                        <label for="subject" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300">件名</label>
+                        <input required type="text" name="subject" id="subject"
+                            class="block p-3 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 shadow-sm focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light" required>
+                        </input>
+                    </div>
+                    <div class="sm:col-span-2 py-2">
+                        <label for="body" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">内容</label>
+                        <textarea required id="body" name="body" rows="6"
+                            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>
+                        </textarea>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <flux:button variant="primary" type="submit">{{ __('送信') }}</flux:button>
+                    </div>
+
+                </div>
+            </section>
+        </form>
+
+
+</body>
+</html>
+

@@ -13,6 +13,7 @@ class SongForm extends Form
     public $song_id = '';
     public $song_name = '';
     public $user_id = '';
+    public $description = '';
 
     public function rules(): array
     {
@@ -29,6 +30,7 @@ class SongForm extends Form
         $this->song_id = $this->songModel->id;
         $this->song_name = $this->songModel->song_name;
         $this->user_id = Auth::Id();
+        $this->description = $this->songModel->description;
 
     }
 

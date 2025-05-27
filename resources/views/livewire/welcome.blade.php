@@ -796,7 +796,7 @@
                 <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">About Us</a>
               </li>
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                    <a href="{{route('inquiry.index')}}"  class="no-underline hover:underline text-gray-800 hover:text-pink-500">お問合わせ</a>
+                    <a href="{{route('inquiryNoAuth')}}"  class="no-underline hover:underline text-gray-800 hover:text-pink-500">お問合わせ</a>
               </li>
             </ul>
           </div>

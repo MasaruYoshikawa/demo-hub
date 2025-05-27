@@ -32,7 +32,7 @@ class Index extends Component
 
         $songIDs = array_merge($songIDs, $ownerSongIDs);
 
-        $demos = Demo::with('song')->whereIn('song_id', $songIDs)->paginate();
+        $demos = Demo::with('song')->whereIn('song_id', $songIDs)->orderByDesc('created_at')->paginate();
 
         return view('livewire.demo.index', compact('demos'))
             ->with('i', $this->getPage() * $demos->perPage());
@@ -48,6 +48,7 @@ class Index extends Component
 
     public function delete(Demo $demo)
     {
+        Storage::delete($demo->file_name);
         $demo->delete();
 
         return $this->redirectRoute('demos.index', navigate: true);

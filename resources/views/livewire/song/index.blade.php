@@ -44,7 +44,7 @@
                                                         class="text-red-600 font-bold hover:text-red-900"
                                                         type="button"
                                                         wire:click="delete({{ $song->id }})"
-                                                        wire:confirm="Are you sure you want to delete?"
+                                                        wire:confirm="楽曲に紐づいたデモも削除されますがよろしいですか?"
                                                     >
                                                         {{ __('削除') }}
                                                     </button>

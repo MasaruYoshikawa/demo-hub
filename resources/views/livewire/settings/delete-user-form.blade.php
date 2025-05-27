@@ -13,7 +13,7 @@
     <flux:modal name="confirm-user-deletion" :show="$errors->isNotEmpty()" focusable class="max-w-lg">
         <form wire:submit="deleteUser" class="space-y-6">
             <div>
-                <flux:heading size="lg">{{ __('Are you sure you want to delete your account?') }}</flux:heading>
+                <flux:heading size="lg">{{ __('本当にアカウントを削除してもよろしいですか?') }}</flux:heading>
 
                 <flux:subheading>
                     {{ __('アカウントを削除すると、作成した楽曲、デモ、グループは全て完全に削除されます。それでもよろしければ、確認のためにパスワードを入力してください。') }}

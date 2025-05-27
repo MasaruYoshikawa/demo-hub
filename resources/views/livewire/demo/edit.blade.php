@@ -19,6 +19,7 @@
                                     <div>
                                         <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">曲名：{{$form->song_name}}</label>
                                         <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">デモ名：{{$form->demo_name}}</label>
+                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">説明：{{$form->description}}</label>
                                     </div>
 
                                     {{-- <flux:input readonly wire:model="form.song_name" :label="__('曲名')" type="text"  autocomplete="form.song_name"/>

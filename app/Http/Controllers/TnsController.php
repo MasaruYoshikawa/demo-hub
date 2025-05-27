@@ -16,13 +16,13 @@ class TnsController extends Controller
        if(Auth::user()->tnsConsented){
            return redirect('dashboard');
        }else{
-           return view('livewire.tns');
+           return view('livewire.tns', ['showConsent' => true]);
        }
     }
 
     public function show(Request $request)
     {
-        return view('livewire.tns');
+        return view('livewire.tns', ['showConsent' => false]);
     }
 
     public function consent(Request $request)

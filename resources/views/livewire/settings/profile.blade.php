@@ -1,7 +1,7 @@
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-settings.layout :heading="__('プロファイル')" :subheading="__('名前またはメールアドレスを変更できます。')">
+    <x-settings.layout :heading="__('プロファイル')" :subheading="__('')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
 
             <flux:input wire:model="name" :label="__('名前')" type="text" required autofocus autocomplete="name" />

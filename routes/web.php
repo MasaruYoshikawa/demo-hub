@@ -76,11 +76,22 @@ Route::get('/privacypolicysendmail', function(Request $request){
 
     $body = $request->input('email') . ' - ' . $request->input('body');
     $subject = $request->input('subject');
-
     Mail::to('demohub.composer@gmail.com')->send(new SendToGroup($body, $subject));
-
     return view('livewire.privacypolicy');
 
 })->name('privacypolicy.sendmail');
+
+Route::get('/inquiryNoAuth', function() {
+        return view('livewire.inquiryNoAuth');
+})->name('inquiryNoAuth');
+
+Route::get('/inquiryNoAuthsendmail', function(Request $request){
+
+    $body = $request->input('email') . ' - ' . $request->input('body');
+    $subject = $request->input('subject');
+    Mail::to('demohub.composer@gmail.com')->send(new SendToGroup($body, $subject));
+    return view('livewire.inquiryNoAuth');
+
+})->name('inquiryNoAuth.sendmail');
 
 require __DIR__.'/auth.php';

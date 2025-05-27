@@ -21,7 +21,7 @@ class Song extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['song_name', 'user_id'];
+    protected $fillable = ['song_name', 'user_id', 'description'];
 
 
     // /**

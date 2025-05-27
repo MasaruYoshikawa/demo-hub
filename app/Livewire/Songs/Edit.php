@@ -48,7 +48,7 @@ class Edit extends Component
     public function render()
     {
         $song = Song::find($this->form->songModel->id);
-        $demos = Demo::where('song_id', '=', $this->form->songModel->id)->get();
+        $demos = Demo::where('song_id', '=', $this->form->songModel->id)->orderByDesc('created_at')->get();
         $groups = $song->groups;
         $alreadyAddedGroups = GroupSong::where('song_id', '=', $this->form->songModel->id)->pluck('group_id');
         $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())

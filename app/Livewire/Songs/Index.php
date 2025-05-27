@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Songs;
 
+use App\Models\Demo;
 use App\Models\Song;
 use Livewire\Component;
 use App\Models\GroupSong;
@@ -9,6 +10,7 @@ use App\Models\GroupUser;
 use Illuminate\View\View;
 use Livewire\WithPagination;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class Index extends Component
 {
@@ -38,6 +40,14 @@ class Index extends Component
 
     public function delete(Song $song)
     {
+        //Delete Linked Demo
+        $demos = Demo::where('song_id', '=', $song->id)->get();
+
+        foreach ($demos as $demo) {
+            Storage::delete($demo->file_name);
+            Demo::where('id', '=', $demo->id)->delete();
+       }
+
         $song->delete();
 
         return $this->redirectRoute('songs.index', navigate: true);

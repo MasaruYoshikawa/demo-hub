@@ -22,6 +22,7 @@ class DemoForm extends Form
     public $song_name = '';
     public $user_id = '';
     public $file_name = '';
+    public $description = '';
     public $comment= '';
 
     public function rules(): array
@@ -30,6 +31,7 @@ class DemoForm extends Form
 			'demo_name' => 'required|string',
 			'song_id' => 'required',
 			'user_id' => 'required',
+			'description' => '',
         ];
     }
 
@@ -43,6 +45,7 @@ class DemoForm extends Form
         $this->song_name = $song->song_name;
         $this->user_id = Auth::id();
         $this->file_name = $this->demoModel->file_name;
+        $this->description = $this->demoModel->description;
         $this->comment = $this->demoModel->comment;
     }
 

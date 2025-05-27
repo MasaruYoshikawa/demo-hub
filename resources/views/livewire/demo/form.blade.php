@@ -2,7 +2,8 @@
 
     <div  class="space-y-6">
         <flux:input readonly wire:model="form.song_name" :label="__('曲名')" type="text"  autocomplete="form.song_name"/>
-        <flux:input wire:model="form.demo_name" :label="__('デモ名')" type="text"  autocomplete="form.demo_name" placeholder="Demo Name"/>
+        <flux:input wire:model="form.demo_name" :label="__('デモ名')" type="text"  autocomplete="form.demo_name" placeholder="デモ名"/>
+        <flux:input wire:model="form.description" :label="__('説明')" type="text"  autocomplete="form.description" placeholder="説明"/>
     </div>
 
     <div>

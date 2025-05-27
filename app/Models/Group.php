@@ -19,7 +19,7 @@ class Group extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['group_name', 'owner_user_id'];
+    protected $fillable = ['group_name', 'owner_user_id', 'description'];
 
 
     /**
