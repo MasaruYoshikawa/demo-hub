@@ -6,13 +6,17 @@ use App\Models\Demo;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Livewire\Forms\DemoForm;
+use Livewire\Attributes\Validate;
+use App\Models\AllowUploadExtension;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class Create extends Component
 {
 
     use WithFileUploads;
     public DemoForm $form;
+
     public $demo_file;
     public $songid;
 
@@ -26,17 +30,43 @@ class Create extends Component
     public function save()
     {
 
+        $demo_file = $this->demo_file;
+
+        if(is_null($demo_file)){
+            session()->flash('message', 'ファイルが正しく添付されていません。添付後、「アップロードしています・・」のメッセージが消えてから追加ボタンを押してください。');
+            return redirect('/songs/update/' . $this->songid);
+        }
+
         if(Demo::where('user_id', '=', Auth::Id())->count() >= Auth::user()->maxDemos){
             session()->flash('message', '現在のプランではデモは最大' . Auth::user()->maxDemos . '個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。');
-        }else{
-
-            $demo_file = $this->demo_file;
-            $demo_id = $this->form->store();
-            $path = $demo_file->store('/demos/' . $this->songid);
-            Demo::where('id', '=', $demo_id)->update(['file_name' => $path]);
-
+            return redirect('/songs/update/' . $this->songid);
         }
-        // $demo_file->storeAs('/demos', $demo_id . '.mp3');
+
+        $size = Storage::size('/livewire-tmp/' . $demo_file->getFilename());
+
+        if($size == 0){
+            session()->flash('message', 'ファイルサイズが0バイトです。ファイルを確認して下さい。');
+            return redirect('/songs/update/' . $this->songid);
+        }elseif($size / 1024 / 1024 >= Auth::user()->maxFileSize){
+            session()->flash('message', '現在のプランで保存できるファイルの最大サイズは' . Auth::user()->maxFileSize . 'MBです。それ以上大きいファイルを保存する場合は、通常プランに切り替えてください。');
+            return redirect('/songs/update/' . $this->songid);
+        }
+
+        $extension = $demo_file->extension();
+
+        $allowedExtensionString = AllowUploadExtension::where('id', '=', Auth::user()->allowUploadExtension_id)->pluck('extensions');
+
+        $allowedExtensions = explode(',', $allowedExtensionString);
+
+        if (!in_array($extension, $allowedExtensions)) {
+            session()->flash('message', '現在のプランではファイル拡張子'. $extension . 'は保存出来ません。フリープランはmp3のみアップロード可能です。また、通常プランではmp3,aac,mp4,m4a,flac,wma,aiff,alacがアップロード可能ですので、必要に応じてプランの変更をご検討ください。');
+            return redirect('/songs/update/' . $this->songid);
+        }
+
+        $demo_id = $this->form->store();
+        $path = $demo_file->store('/demos/' . $this->songid);
+        Demo::where('id', '=', $demo_id)->update(['file_name' => $path]);
+
         return redirect('/songs/update/' . $this->songid);
 
     }

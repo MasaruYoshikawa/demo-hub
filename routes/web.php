@@ -86,10 +86,10 @@ Route::get('/inquiryNoAuth', function() {
 })->name('inquiryNoAuth');
 
 Route::get('/inquiryNoAuthsendmail', function(Request $request){
-
     $body = $request->input('email') . ' - ' . $request->input('body');
     $subject = $request->input('subject');
     Mail::to('demohub.composer@gmail.com')->send(new SendToGroup($body, $subject));
+    session()->flash('message', '送信が完了しました。');
     return view('livewire.inquiryNoAuth');
 
 })->name('inquiryNoAuth.sendmail');

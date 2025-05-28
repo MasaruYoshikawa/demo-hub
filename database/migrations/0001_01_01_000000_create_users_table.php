@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('part')->nullable();
             $table->boolean('tnsConsented')->nullable();
             $table->integer('maxDemos')->default(15);
+            $table->integer('maxFileSize')->default(15);
+            $table->integer('allowUploadExtension_id')->default(1);
             $table->rememberToken();
             $table->timestamps();
         });

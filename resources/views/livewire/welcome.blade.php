@@ -563,8 +563,8 @@
                 無料
               </div>
               <ul class="w-full text-center text-sm">
-                <li class="border-b py-4">1ユーザーのデモの数 10個まで</li>
-                <li class="border-b py-4">最大ファイルサイズ 10MBまで</li>
+                <li class="border-b py-4">1ユーザーのデモの数 15個まで</li>
+                <li class="border-b py-4">最大ファイルサイズ 15MBまで</li>
                 <li class="border-b py-4">ファイル拡張子 mp3のみ</li>
                 <li class="border-b py-4">広告あり</li>
               </ul>
@@ -598,7 +598,7 @@
           </div>
           <div class="flex flex-col w-5/6 lg:w-1/3 mx-auto lg:mx-0 rounded-lg bg-white mt-4 sm:-mt-6 shadow-lg z-10">
             <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-              <div class="w-full p-8 text-3xl font-bold text-center">通常</div>
+              <div class="w-full p-8 text-3xl font-bold text-center">通常(近日追加予定)</div>
               <div class="h-1 w-full gradient my-0 py-0 rounded-t"></div>
               <ul class="w-full text-center text-base font-bold">
                 <li class="border-b py-4">1ユーザーのデモの数 500個まで</li>
@@ -609,8 +609,8 @@
             </div>
             <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
               <div class="w-full pt-6 text-4xl font-bold text-center">
-                月300円
-                <span class="text-base">/ 1ユーザー</span>
+                未定
+                {{-- <span class="text-base">/ 1ユーザー</span> --}}
               </div>
               <div class="flex items-center justify-center">
                 <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">

@@ -65,7 +65,7 @@ return [
 
     'temporary_file_upload' => [
         'disk' => 'public',        // Example: 'local', 's3'              | Default: 'default'
-        'rules' => 'file|mimes:mp3,aac,mp4,m4a,flac,wma,aiff,alac|max:10240',
+        'rules' => 'file|mimes:mp3,aac,mp4,m4a,flac,wma,aiff,alac|max:102400',
         'directory' => 'livewire-tmp',   // Example: 'tmp'                      | Default: 'livewire-tmp'
         'middleware' => 'throttle:10,1',  // Example: 'throttle:5,1'             | Default: 'throttle:60,1'
         'preview_mimes' => [   // Supported file types for temporary pre-signed file URLs...

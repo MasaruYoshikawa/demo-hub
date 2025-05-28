@@ -26,6 +26,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'google_id',
         'tnsconsented',
+        'maxDemos',
+        'maxFileSize',
+        'allowUploadExtension_id',
     ];
 
     /**
