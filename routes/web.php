@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use App\Mail\SendToGroup;
 use Illuminate\Http\Request;
 use App\Livewire\Settings\Profile;
@@ -9,6 +10,7 @@ use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TnsController;
 use App\Http\Middleware\SongAccessible;
+use App\Http\Middleware\AdminAccessible;
 use App\Http\Middleware\GroupAccessible;
 use App\Http\Controllers\GoogleAuthController;
 
@@ -91,7 +93,12 @@ Route::get('/inquiryNoAuthsendmail', function(Request $request){
     Mail::to('demohub.composer@gmail.com')->send(new SendToGroup($body, $subject));
     session()->flash('message', '送信が完了しました。');
     return view('livewire.inquiryNoAuth');
-
 })->name('inquiryNoAuth.sendmail');
+
+Route::get('/adminuserlist', function(){
+    $users = User::get();
+    // dd($users);
+    return view('livewire.admin.usersList', compact('users'));
+})->middleware(AdminAccessible::class);
 
 require __DIR__.'/auth.php';
