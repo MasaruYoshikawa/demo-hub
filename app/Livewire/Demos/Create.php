@@ -53,10 +53,8 @@ class Create extends Component
         }
 
         $extension = $demo_file->extension();
-
-        $allowedExtensionString = AllowUploadExtension::where('id', '=', Auth::user()->allowUploadExtension_id)->pluck('extensions');
-
-        $allowedExtensions = explode(',', $allowedExtensionString);
+        $allowedExtensionString = AllowUploadExtension::where('id', '=', Auth::user()->allowUploadExtension_id)->first();
+        $allowedExtensions = explode(',', $allowedExtensionString->extensions);
 
         if (!in_array($extension, $allowedExtensions)) {
             session()->flash('message', '現在のプランではファイル拡張子'. $extension . 'は保存出来ません。フリープランはmp3のみアップロード可能です。また、通常プランではmp3,aac,mp4,m4a,flac,wma,aiff,alacがアップロード可能ですので、必要に応じてプランの変更をご検討ください。');

@@ -98,7 +98,7 @@ Route::get('/inquiryNoAuthsendmail', function(Request $request){
 Route::get('/adminuserlist', function(){
     $users = User::get();
     // dd($users);
-    return view('livewire.admin.usersList', compact('users'));
+    return view('livewire.admin.userList', compact('users'));
 })->middleware(AdminAccessible::class);
 
 require __DIR__.'/auth.php';

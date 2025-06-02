@@ -7,6 +7,20 @@
 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 <link rel="icon" href="{{ asset('storage/titleheadericon.png') }}" type="image/x-icon">
 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1259880516870880"
+     crossorigin="anonymous"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4VZMCPBLD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Z4VZMCPBLD');
+</script>
+
+
 @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/googlelogo.css'])
 
 @fluxAppearance
