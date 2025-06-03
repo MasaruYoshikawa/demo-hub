@@ -12,4 +12,7 @@ class AllowUploadExtension extends Model
      * @var string
      */
     protected $table = 'allow_upload_extension';
+
+    protected $fillable = ['extensions'];
+
 }

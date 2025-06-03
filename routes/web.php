@@ -99,6 +99,6 @@ Route::get('/adminuserlist', function(){
     $users = User::get();
     // dd($users);
     return view('livewire.admin.userList', compact('users'));
-})->middleware(AdminAccessible::class);
+})->name('admin')->middleware(AdminAccessible::class);
 
 require __DIR__.'/auth.php';

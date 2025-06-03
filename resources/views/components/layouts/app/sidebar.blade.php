@@ -24,6 +24,9 @@
             <flux:spacer />
 
             <flux:navlist variant="outline">
+                @if(Auth::user()->email == 'demohub.composer@gmail.com')
+                    <flux:navlist.item icon="folder-git-2" :href="route('admin')" :current="request()->routeIs('admin')" wire:navigate>{{ __('管理画面') }}</flux:navlist.item>
+                @endif
                 <flux:navlist.item icon="folder-git-2" :href="route('inquiry.index')" :current="request()->routeIs('inquiry.index')" wire:navigate>{{ __('お問い合わせ') }}</flux:navlist.item>
                 <flux:navlist.item icon="book-open-text" :href="route('instruction')" target="_blank">
                 {{ __('デモハブの使い方') }}
