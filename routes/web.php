@@ -5,6 +5,7 @@ use App\Mail\SendToGroup;
 use Illuminate\Http\Request;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Password;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Mail;
 use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
@@ -100,5 +101,15 @@ Route::get('/adminuserlist', function(){
     // dd($users);
     return view('livewire.admin.userList', compact('users'));
 })->name('admin')->middleware(AdminAccessible::class);
+
+Route::get('/changeToEN', function() {
+    App::setLocale('en');
+    return view('livewire.welcome');
+})->name('changeToEN');
+
+Route::get('/changeToJA', function() {
+    App::setLocale('ja');
+    return view('livewire.welcome');
+})->name('changeToJA');
 
 require __DIR__.'/auth.php';

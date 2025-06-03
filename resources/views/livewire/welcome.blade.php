@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>
-      デモハブ | 新しい音楽制作の広場  </title>
+      {{ __('welcome.title') }}  </title>
     <meta name="description" content="Simple landind page" />
     <meta name="keywords" content="" />
     <meta name="author" content="" />
@@ -69,15 +69,18 @@
         </div>
         <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
           <ul class="list-reset lg:flex justify-end flex-1 items-center">
-            {{-- <li class="mr-3">
-              <a class="inline-block py-2 px-4 text-black font-bold no-underline" href="#">Active</a>
-            </li> --}}
+            <li class="mr-3">
+                <form name="formlink">
+                <select name="selectlink" class="selectlink" onchange="if(document.formlink.selectlink.value){location.href=document.formlink.selectlink.value;}">
+                <option>Language</option>
+                <option value="{{ route('changeToJA') }}">日本語</option>
+                <option value="{{ route('changeToEN') }}">English</option>
+                </select>
+                </form>
+            </li>
             <li class="mr-3">
                 <a href="/instruction" target="_blank" class="text-sm/6 font-semibold text-gray-900">使い方</a>
             </li>
-            {{-- <li class="mr-3">
-              <a class="inline-block text-black no-underline hover:text-gray-800 hover:text-underline py-2 px-4" href="#">link</a>
-            </li> --}}
           </ul>
           <button
             id="navAction"
