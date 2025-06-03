@@ -775,7 +775,7 @@
           </div> --}}
 
           <div class="flex-1">
-            {{-- <p class="uppercase text-gray-500 md:mb-6">Legal</p> --}}
+            {{-- <p class="uppercase text-gray-500 md:mb-6">規約</p> --}}
             <ul class="list-reset mb-6">
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
                 <a href="{{route('tns.show')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">ご利用規約</a>
@@ -785,28 +785,27 @@
               </li>
             </ul>
           </div>
+
           {{-- <div class="flex-1">
-            <p class="uppercase text-gray-500 md:mb-6">Social</p>
+            <p class="uppercase text-gray-500 md:mb-6">SNS</p>
             <ul class="list-reset mb-6">
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Facebook</a>
-              </li>
-              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Linkedin</a>
-              </li>
-              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Twitter</a>
+                <a href="https://x.com/hub_demo" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Twitter</a>
               </li>
             </ul>
           </div> --}}
+
           <div class="flex-1">
             {{-- <p class="uppercase text-gray-500 md:mb-6">Company</p> --}}
             <ul class="list-reset mb-6">
               {{-- <li class="mt-2 inline-block mr-2 md:block md:mr-0">
                 <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Official Blog</a>
               </li> --}}
-              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+              {{-- <li class="mt-2 inline-block mr-2 md:block md:mr-0">
                 <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">About Us</a>
+              </li> --}}
+              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+                <a href="https://x.com/hub_demo" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">管理人X(Twitter)</a>
               </li>
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
                     <a href="{{route('inquiryNoAuth')}}"  class="no-underline hover:underline text-gray-800 hover:text-pink-500">お問合わせ</a>
