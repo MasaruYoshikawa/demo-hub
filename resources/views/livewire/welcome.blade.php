@@ -55,8 +55,7 @@
                     l3.941-1.59L25.114,1.59L29.057,0v8.4v11.817C29.303,21.729,27.941,23.656,25.705,24.796z"/>
             </g>
             </svg>
-
-                デモハブ
+                {{ __('welcome.bodyHead') }}
           </a>
         </div>
         <div class="block lg:hidden pr-4">
@@ -79,7 +78,9 @@
                 </form>
             </li>
             <li class="mr-3">
-                <a href="/instruction" target="_blank" class="text-sm/6 font-semibold text-gray-900">使い方</a>
+                <a href="/instruction" target="_blank" class="text-sm/6 font-semibold text-gray-900">
+                {{ __('welcome.howToUse') }}
+                </a>
             </li>
           </ul>
           <button
@@ -87,7 +88,8 @@
             class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow opacity-75 focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out"
           >
             <a href="{{ route('login') }}">
-            ログイン</a>
+            {{ __('welcome.login') }}
+            </a>
           </button>
         </div>
       </div>
@@ -98,12 +100,12 @@
       <div class="container px-3 mx-auto flex flex-wrap flex-col md:flex-row items-center">
         <!--Left Col-->
         <div class="flex flex-col w-full md:w-2/5 justify-center items-start text-center md:text-left">
-          <p class="uppercase tracking-loose w-full">無料で始められる新しい音楽制作の広場</p>
+          <p class="uppercase tracking-loose w-full">{{ __('welcome.mainPrefix') }}</p>
           <h1 class="my-4 text-5xl font-bold leading-tight">
-            音楽作りをさらに楽しく便利に
+            {{ __('welcome.main') }}
           </h1>
           <p class="leading-normal text-2xl mb-8">
-            デモの共有、メンバーからのフィードバック、メンバーへの一斉連絡などが、これ一つで。
+            {{ __('welcome.mainSuffix') }}
           </p>
 
         <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
@@ -117,7 +119,7 @@
                         @else
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}">
-                                    新規登録
+                                    {{ __('welcome.register') }}
                                 </a>
                             @endif
                         @endauth
@@ -155,7 +157,7 @@
     <section class="bg-white border-b py-8">
       <div class="container max-w-5xl mx-auto m-8">
         <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
-          機能
+          {{ __('welcome.function') }}
         </h2>
         <div class="w-full mb-4">
           <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
@@ -163,11 +165,14 @@
         <div class="flex flex-wrap">
           <div class="w-5/6 sm:w-1/2 p-6">
             <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
-              グループ内でデモソングの共有
+              {{ __('welcome.function1_title') }}
             </h3>
             <p class="text-gray-600 mb-8">
-              あなたが作成したグループに招待したメンバーのみに、アップロードした楽曲ファイルを共有できます。</p>
-              <p class="text-gray-600 mb-8">デモに対してメンバーがコメントを追加できます。</p>
+              {{ __('welcome.function1_desc1') }}
+            </p>
+            <p class="text-gray-600 mb-8">
+                {{ __('welcome.function1_desc2') }}
+            </p>
               <br />
               <br />
             </p>
@@ -310,13 +315,13 @@
           <div class="w-full sm:w-1/2 p-6 mt-6">
             <div class="align-middle">
               <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
-                メンバーとのコミュニケーション
+                {{ __('welcome.function2_title') }}
               </h3>
               <p class="text-gray-600 mb-8">
-                メンバーの招待。メール一斉送信ができます。
+              {{ __('welcome.function2_desc1') }}
               </p>
               <p class="text-gray-600 mb-8">
-                招待されたユーザーは参加をクリックすることで、グループに登録されているデモにアクセスしたり、コメントを追加できます。
+              {{ __('welcome.function2_desc2') }}
               </p>
             </div>
           </div>
@@ -564,7 +569,7 @@
     <section class="bg-gray-100 py-8">
       <div class="container mx-auto px-2 pt-4 pb-12 text-gray-800">
         <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
-          プラン
+          {{ __('welcome.plan_title') }}
         </h2>
         <div class="w-full mb-4">
           <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
@@ -573,19 +578,21 @@
           <div class="flex flex-col w-5/6 lg:w-1/4 mx-auto lg:mx-0 rounded-none lg:rounded-l-lg bg-white mt-4">
             <div class="flex-1 bg-white text-gray-600 rounded-t rounded-b-none overflow-hidden shadow">
               <div class="p-8 text-3xl font-bold text-center border-b-4">
-                無料
+                {{ __('welcome.plan_free_title') }}
               </div>
               <ul class="w-full text-center text-sm">
-                <li class="border-b py-4">1ユーザーのデモの数 15個まで</li>
-                <li class="border-b py-4">最大ファイルサイズ 15MBまで</li>
-                <li class="border-b py-4">ファイル拡張子 mp3のみ</li>
-                <li class="border-b py-4">広告あり</li>
+                <li class="border-b py-4">{{ __('welcome.plan_free_max_demo') }}</li>
+                <li class="border-b py-4">{{ __('welcome.plan_free_max_file_size') }}</li>
+                <li class="border-b py-4">{{ __('welcome.plan_free_allowed_extension') }}</li>
+                <li class="border-b py-4">{{ __('welcome.plan_free_ads') }}</li>
               </ul>
             </div>
             <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
               <div class="w-full pt-6 text-3xl text-gray-600 font-bold text-center">
-                0円
-                <span class="text-base">/ 1ユーザー</span>
+                {{ __('welcome.plan_free_price') }}
+                <span class="text-base">
+                {{ __('welcome.plan_free_per_person') }}
+                </span>
               </div>
               <div class="flex items-center justify-center">
                 <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
@@ -599,7 +606,7 @@
                             @else
                                 @if (Route::has('register'))
                                     <a href="{{ route('register') }}">
-                                        新規登録
+                                        {{ __('welcome.register') }}
                                     </a>
                                 @endif
                             @endauth
@@ -611,18 +618,18 @@
           </div>
           <div class="flex flex-col w-5/6 lg:w-1/3 mx-auto lg:mx-0 rounded-lg bg-white mt-4 sm:-mt-6 shadow-lg z-10">
             <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-              <div class="w-full p-8 text-3xl font-bold text-center">通常(近日追加予定)</div>
+              <div class="w-full p-8 text-3xl font-bold text-center">{{ __('welcome.plan_Standard_title') }}</div>
               <div class="h-1 w-full gradient my-0 py-0 rounded-t"></div>
               <ul class="w-full text-center text-base font-bold">
-                <li class="border-b py-4">1ユーザーのデモの数 500個まで</li>
-                <li class="border-b py-4">最大ファイルサイズ 20MBまで</li>
-                <li class="border-b py-4">ファイル拡張子 mp3,aac,mp4,m4a,flac,wma,aiff,alac</li>
-                <li class="border-b py-4">広告なし</li>
+                <li class="border-b py-4">{{ __('welcome.plan_Standard_max_demo') }}</li>
+                <li class="border-b py-4">{{ __('welcome.plan_Standard_max_file_size') }}</li>
+                <li class="border-b py-4">{{ __('welcome.plan_Standard_allowed_extension') }}</li>
+                <li class="border-b py-4">{{ __('welcome.plan_Standard_ads') }}</li>
               </ul>
             </div>
             <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
               <div class="w-full pt-6 text-4xl font-bold text-center">
-                未定
+                {{ __('welcome.plan_Standard_price') }}
                 {{-- <span class="text-base">/ 1ユーザー</span> --}}
               </div>
               <div class="flex items-center justify-center">
@@ -637,7 +644,7 @@
                             @else
                                 @if (Route::has('register'))
                                     <a href="{{ route('register') }}">
-                                        新規登録
+                                        {{ __('welcome.register') }}
                                     </a>
                                 @endif
                             @endauth
@@ -648,29 +655,29 @@
             </div>
           </div>
 
-          <div class="flex flex-col w-5/6 lg:w-1/4 mx-auto lg:mx-0 rounded-none lg:rounded-l-lg bg-white mt-4">
+          {{-- <div class="flex flex-col w-5/6 lg:w-1/4 mx-auto lg:mx-0 rounded-none lg:rounded-l-lg bg-white mt-4">
             <div class="flex-1 bg-white text-gray-600 rounded-t rounded-b-none overflow-hidden shadow">
               <div class="p-8 text-3xl font-bold text-center border-b-4">
                 プロ（追加予定）
               </div>
               <ul class="w-full text-center text-sm">
-                {{-- <li class="border-b py-4">未定</li>
                 <li class="border-b py-4">未定</li>
                 <li class="border-b py-4">未定</li>
-                <li class="border-b py-4">未定</li> --}}
+                <li class="border-b py-4">未定</li>
+                <li class="border-b py-4">未定</li>
               </ul>
             </div>
             <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
               <div class="w-full pt-6 text-3xl text-gray-600 font-bold text-center">
-                {{-- 未定 --}}
-                {{-- <span class="text-base">/ per user</span> --}}
+                未定
+                <span class="text-base">/ per user</span>
               </div>
               <div class="flex items-center justify-center">
-                {{-- <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                   Sign Up
-                </button> --}}
+                </button>
               </div>
-            </div>
+            </div> --}}
 
           </div>
         </div>
@@ -701,13 +708,13 @@
     </svg>
     <section class="container mx-auto text-center py-6 mb-12">
       <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-white">
-        さあ始めよう
+        {{ __('welcome.letsStart') }}
       </h2>
       <div class="w-full mb-4">
         <div class="h-1 mx-auto bg-white w-1/6 opacity-25 my-0 py-0 rounded-t"></div>
       </div>
       <h3 class="my-4 text-3xl leading-tight">
-        新しい音楽制作の広場へ!
+        {{ __('welcome.bottomMessage') }}
       </h3>
 
             <button class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
@@ -721,7 +728,7 @@
                     @else
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}">
-                                新規登録
+                                {{ __('welcome.register') }}
                             </a>
                         @endif
                     @endauth
@@ -755,7 +762,7 @@
                     l3.941-1.59L25.114,1.59L29.057,0v8.4v11.817C29.303,21.729,27.941,23.656,25.705,24.796z"/>
             </g>
             </svg>
-              デモハブ
+            {{ __('welcome.bodyHead') }}
             </a>
           </div>
 
@@ -778,10 +785,14 @@
             {{-- <p class="uppercase text-gray-500 md:mb-6">規約</p> --}}
             <ul class="list-reset mb-6">
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="{{route('tns.show')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">ご利用規約</a>
+                <a href="{{route('tns.show')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">
+                    {{ __('welcome.termsAndService') }}
+                </a>
               </li>
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="{{route('privacypolicy')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">プライバシーポリシー</a>
+                <a href="{{route('privacypolicy')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">
+                    {{ __('welcome.privacyPolicy') }}
+                </a>
               </li>
             </ul>
           </div>
@@ -805,10 +816,14 @@
                 <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">About Us</a>
               </li> --}}
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="https://x.com/hub_demo" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">管理人X(Twitter)</a>
+                <a href="https://x.com/hub_demo" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">
+                    {{ __('welcome.twitter') }}
+                </a>
               </li>
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                    <a href="{{route('inquiryNoAuth')}}"  class="no-underline hover:underline text-gray-800 hover:text-pink-500">お問合わせ</a>
+                <a href="{{route('inquiryNoAuth')}}"  class="no-underline hover:underline text-gray-800 hover:text-pink-500">
+                    {{ __('welcome.inquiry') }}
+                </a>
               </li>
             </ul>
           </div>
