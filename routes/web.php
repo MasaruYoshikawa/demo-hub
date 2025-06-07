@@ -14,26 +14,12 @@ use App\Http\Middleware\SongAccessible;
 use App\Http\Middleware\AdminAccessible;
 use App\Http\Middleware\GroupAccessible;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Middleware\SetLocale;
 use Stevebauman\Location\Facades\Location;
 
 Route::get('/', function () {
-
-    if ($position = Location::get()) {
-        if($position->countryName != 'Japan' and $position->countryName != 'New Zealand'){
-            App::setLocale('en');
-        }else{
-        App::setLocale('ja');
-        };
-    } else {
-        App::setLocale('ja');
-    }
-
-    // For Test
-    App::setLocale('en');
-
     return view('livewire.welcome');
-
-})->name('home');
+})->name('home')->middleware(SetLocale::class);;
 
 Route::get('auth/google', [GoogleAuthController::class, 'redirect'])->name('google-auth');
 Route::get('auth/google/callback', [GoogleAuthController::class, 'callbackGoogle']);

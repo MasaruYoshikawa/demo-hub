@@ -8,7 +8,7 @@
         <!-- Email Address -->
         <flux:input
             wire:model="email"
-            :label="__('メールアドレス')"
+            :label="__('auth.emailAddress')"
             type="email"
             required
             autofocus
@@ -38,7 +38,7 @@
         <flux:checkbox wire:model="remember" :label="__('パスワードを記憶する')" />
 
         <div class="flex items-center justify-end">
-            <flux:button variant="primary" type="submit" class="w-full">{{ __('ログイン') }}</flux:button>
+            <flux:button variant="primary" type="submit" class="w-full">{{ __('auth.loginButton') }}</flux:button>
         </div>
 
     </form>
