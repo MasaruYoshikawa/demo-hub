@@ -30,7 +30,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function () {
         ->name('dashboard');
 });
 
-Route::middleware(['auth','setlocale'])->group(function () {
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function () {
     Route::redirect('settings', 'settings/profile');
     Route::get('settings/profile', Profile::class)->name('settings.profile');
     Route::get('settings/password', Password::class)->name('settings.password');
@@ -39,21 +39,21 @@ Route::middleware(['auth','setlocale'])->group(function () {
 
 // Route::resource('songs', SongController::class);
 
-Route::middleware(['auth', 'verified','setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/demos', \App\Livewire\Demos\Index::class)->name('demos.index');
     Route::get('/demos/create/{songid}', \App\Livewire\Demos\Create::class)->name('demos.create');
     Route::get('/demos/show/{demo}', \App\Livewire\Demos\Show::class)->name('demos.show');
     Route::get('/demos/update/{demo}', \App\Livewire\Demos\Edit::class)->name('demos.edit');
 });
 
-Route::middleware(['auth', 'verified','setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/songs', \App\Livewire\Songs\Index::class)->name('songs.index');
     Route::get('/songs/create', \App\Livewire\Songs\Create::class)->name('songs.create');
     Route::get('/songs/show/{song}', \App\Livewire\Songs\Show::class)->name('songs.show')->middleware(SongAccessible::class);
     Route::get('/songs/update/{song}', \App\Livewire\Songs\Edit::class)->name('songs.edit')->middleware(SongAccessible::class);
 });
 
-Route::middleware(['auth', 'verified'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/groups', \App\Livewire\Groups\Index::class)->name('groups.index');
     Route::get('/groups/create', \App\Livewire\Groups\Create::class)->name('groups.create');
     Route::get('/groups/show/{group}', \App\Livewire\Groups\Show::class)->name('groups.show')->middleware(GroupAccessible::class);

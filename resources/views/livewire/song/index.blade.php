@@ -1,6 +1,6 @@
 <section class="w-full">
     <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ __('楽曲') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('song.title') }}</flux:heading>
         {{-- <flux:subheading size="lg" class="mb-6">A list of all the {{ __('Songs') }}</flux:subheading> --}}
         <flux:separator variant="subtle" />
     </div>
@@ -12,7 +12,7 @@
                     <div class="sm:flex sm:items-center">
                         <div class="sm:flex-auto"></div>
                         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                            <flux:button variant="primary"  :href="route('songs.create')">{{ __('楽曲追加') }}</flux:butt>
+                            <flux:button variant="primary"  :href="route('songs.create')">{{ __('song.addsong') }}</flux:butt>
                         </div>
                     </div>
 
@@ -22,9 +22,9 @@
                                 <table class="w-full divide-y divide-gray-300">
                                     <thead>
                                     <tr>
-    									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">曲名</th>
-    									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">作曲者</th>
-    									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">参加グループ</th>
+    									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.songname') }}</th>
+    									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.composer') }}</th>
+    									<th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.joininggroup') }}</th>
                                         <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th>
                                     </tr>
                                     </thead>
@@ -44,9 +44,9 @@
                                                         class="text-red-600 font-bold hover:text-red-900"
                                                         type="button"
                                                         wire:click="delete({{ $song->id }})"
-                                                        wire:confirm="楽曲に紐づいたデモも削除されますがよろしいですか?"
+                                                        wire:confirm="{{ __('song.deletesongconfirm') }}"
                                                     >
-                                                        {{ __('削除') }}
+                                                        {{ __('song.delete') }}
                                                     </button>
                                                 </td>
                                             @endif

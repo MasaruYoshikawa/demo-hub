@@ -1,7 +1,7 @@
 <section class="w-full">
 
     <div class="relative mb-2 w-full">
-        <flux:heading size="xl" level="1">楽曲：{{ $form->song_name }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('song.title') }} : {{ $form->song_name }}</flux:heading>
         <flux:separator variant="subtle" />
     </div>
 
@@ -20,8 +20,8 @@
                                         <div class="space-y-6">
                                             <div class="flex justify-center items-center gap-4">
                                                 {{-- <flux:input wire:model="form.song_id" :label="__('Song ID')" type="text"  autocomplete="form.song_id" placeholder="Song ID"/> --}}
-                                                <flux:input wire:model="form.song_name" type="text"  autocomplete="form.song_name" placeholder="曲名"/>
-                                                <flux:button variant="primary" type="submit">{{ __('曲名変更') }}</flux:button>
+                                                <flux:input wire:model="form.song_name" type="text"  autocomplete="form.song_name" placeholder="{{ __('song.songname') }}"/>
+                                                <flux:button variant="primary" type="submit">{{ __('song.changesongname') }}</flux:button>
 
                                             </div>
                                         </div>
@@ -40,7 +40,7 @@
                                                     <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
                                                     @endforeach
                                                 </select>
-                                                <flux:button variant="primary" type="submit">{{ __('グループ追加') }}</flux:button>
+                                                <flux:button variant="primary" type="submit">{{ __('song.addgroup') }}</flux:button>
                                             @endif
 
                                         </div>
@@ -63,7 +63,7 @@
                         <tr>
                             <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                                 <div class="flex items-center gap-4">
-                                参加グループ
+                                {{ __('song.joininggroup') }}
                                 </div>
 
                         </th>
@@ -83,9 +83,9 @@
                                             class="text-red-600 font-bold hover:text-red-900"
                                             type="button"
                                             wire:click="remove_group({{ $group->id }})"
-                                            wire:confirm="グループを外してもよろしいですか?"
+                                            wire:confirm="{{ __('song.removegroup') }}"
                                         >
-                                        {{ __('解除') }}
+                                        {{ __('song.remove') }}
                                         </button>
                                     </td>
                                 @endif
@@ -107,15 +107,15 @@
                     <tr>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                             <div class="flex items-center gap-4">
-                                デモ名
+                                {{ __('song.demoname') }}
                             </div>
 
                         </th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">説明</th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">作成者</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.description') }}</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.composer') }}</th>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Play</th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">ダウンロード</th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">更新日</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.download') }}</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.updatedate') }}</th>
 
                     </tr>
                     </thead>
@@ -154,9 +154,9 @@
                                     class="text-red-600 font-bold hover:text-red-900"
                                     type="button"
                                     wire:click="delete({{ $demo->id }})"
-                                    wire:confirm="削除してもよろしいですか?"
+                                    wire:confirm="{{ __('song.deletedemoconfirm') }}"
                                 >
-                                {{ __('削除') }}
+                                {{ __('song.remove') }}
                                 </button>
                             </td>
 
@@ -179,9 +179,9 @@
     <a href="{{route('demos.create', $song->id)}}" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75
         disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg px-4 inline-flex
         text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-80   [[data-flux-button-group]_&amp;]:border-e [:is([data-flux-button-group]>&amp;:last-child,_[data-flux-button-group]_:last-child>&amp;)]:border-e-0 [[data-flux-button-group]_&amp;]:border-zinc-200/80 dark:[[data-flux-button-group]_&amp;]:border-zinc-900/50" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target">
-            デモ追加
+            {{ __('song.adddemo') }}
     </a>
 
-    <flux:button variant="filled"  :href="route('songs.index')">{{ __('戻る') }}</flux:butt>
+    <flux:button variant="filled"  :href="route('songs.index')">{{ __('song.back') }}</flux:butt>
 
 </section>

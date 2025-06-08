@@ -2,12 +2,12 @@
 
     <div class="flex justify-center items-center gap-4">
         {{-- <flux:input wire:model="form.song_id" :label="__('Song ID')" type="text"  autocomplete="form.song_id" placeholder="Song ID"/> --}}
-        <flux:input wire:model="form.song_name" type="text"  autocomplete="form.song_name" placeholder="曲名"/>
+        <flux:input wire:model="form.song_name" type="text"  autocomplete="form.song_name" placeholder="{{ __('song.songname') }}"/>
 
         @if (isset($song))
-            <flux:button variant="primary" type="submit">{{ __('曲名変更') }}</flux:button>
+            <flux:button variant="primary" type="submit">{{ __('song.changesongname') }}</flux:button>
         @else
-            <flux:button variant="primary" type="submit">{{ __('追加') }}</flux:button>
+            <flux:button variant="primary" type="submit">{{ __('song.add') }}</flux:button>
         @endif
     </div>
 
