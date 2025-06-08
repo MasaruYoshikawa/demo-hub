@@ -3,6 +3,7 @@
 use App\Models\User;
 use App\Mail\SendToGroup;
 use Illuminate\Http\Request;
+use App\Http\Middleware\SetLocale;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Password;
 use Illuminate\Support\Facades\App;
@@ -11,24 +12,25 @@ use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TnsController;
 use App\Http\Middleware\SongAccessible;
+use Illuminate\Support\Facades\Session;
 use App\Http\Middleware\AdminAccessible;
 use App\Http\Middleware\GroupAccessible;
-use App\Http\Controllers\GoogleAuthController;
-use App\Http\Middleware\SetLocale;
 use Stevebauman\Location\Facades\Location;
+use App\Http\Controllers\GoogleAuthController;
 
 Route::get('/', function () {
     return view('livewire.welcome');
-})->name('home')->middleware(SetLocale::class);;
+})->name('home');
 
 Route::get('auth/google', [GoogleAuthController::class, 'redirect'])->name('google-auth');
 Route::get('auth/google/callback', [GoogleAuthController::class, 'callbackGoogle']);
 
-Route::get('dashboard', \App\Livewire\Dashboard\Index::class)
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function () {
+    Route::get('dashboard', \App\Livewire\Dashboard\Index::class)
+        ->name('dashboard');
+});
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth','setlocale'])->group(function () {
     Route::redirect('settings', 'settings/profile');
     Route::get('settings/profile', Profile::class)->name('settings.profile');
     Route::get('settings/password', Password::class)->name('settings.password');
@@ -37,14 +39,14 @@ Route::middleware(['auth'])->group(function () {
 
 // Route::resource('songs', SongController::class);
 
-Route::middleware(['auth', 'verified'])->group(function() {
+Route::middleware(['auth', 'verified','setlocale'])->group(function() {
     Route::get('/demos', \App\Livewire\Demos\Index::class)->name('demos.index');
     Route::get('/demos/create/{songid}', \App\Livewire\Demos\Create::class)->name('demos.create');
     Route::get('/demos/show/{demo}', \App\Livewire\Demos\Show::class)->name('demos.show');
     Route::get('/demos/update/{demo}', \App\Livewire\Demos\Edit::class)->name('demos.edit');
 });
 
-Route::middleware(['auth', 'verified'])->group(function() {
+Route::middleware(['auth', 'verified','setlocale'])->group(function() {
     Route::get('/songs', \App\Livewire\Songs\Index::class)->name('songs.index');
     Route::get('/songs/create', \App\Livewire\Songs\Create::class)->name('songs.create');
     Route::get('/songs/show/{song}', \App\Livewire\Songs\Show::class)->name('songs.show')->middleware(SongAccessible::class);
@@ -58,7 +60,7 @@ Route::middleware(['auth', 'verified'])->group(function() {
     Route::get('/groups/update/{group}', \App\Livewire\Groups\Edit::class)->name('groups.edit')->middleware(GroupAccessible::class);
 });
 
-Route::middleware(['auth', 'verified'])->group(function() {
+Route::middleware(['auth', 'verified','setlocale'])->group(function() {
     Route::get('/tns', [TnsController::class, 'index'])->name('tns.index');
     Route::get('/tnsconsent', [TnsController::class, 'consent'])->name('tns.consent');
     Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
@@ -106,11 +108,13 @@ Route::get('/adminuserlist', function(){
 
 Route::get('/changeToEN', function() {
     App::setLocale('en');
+    Session::put('applocale', 'en');
     return view('livewire.welcome');
 })->name('changeToEN');
 
 Route::get('/changeToJA', function() {
     App::setLocale('ja');
+    Session::put('applocale', 'ja');
     return view('livewire.welcome');
 })->name('changeToJA');
 

@@ -12,11 +12,51 @@ return [
     |
     */
 
+    //common
+    'inputEmailAddress' => 'メールアドレス',
+    'inputPassword' => 'パスワード',
+    'loginasgoogle' => 'Google でログイン',
+    'ifforgotpassword' => 'パスワードをお忘れの場合',
+    'loginButton' => 'ログイン',
+
+    //login
     'failed' => 'メールアドレスまたはパスワードが正しくありません。',
     'password' => '指定されたパスワードが正しくありません。',
     'throttle' => 'ログイン試行が多すぎます。:seconds秒後にもう一度お試しください。',
     'login' => 'デモハブ  ログイン',
-    'emailAddress' => 'メールアドレス',
-    'loginButton' => 'ログイン',
+    'rememberpassword' => 'パスワードを記憶する',
+    'firstLogin' => '初めてログインされる方:',
+    'register' => '新規登録',
+
+    //register
+    'register_header' => 'デモハブのアカウントを作成しよう',
+    'name' => '名前',
+    'confirmpassword' => 'パスワード（確認用）',
+    'createaccount' => 'アカウント作成',
+    'alreadyhaveaccount' => 'すでにアカウントをお持ちですか?',
+
+    //forgot password
+    'sendlinkforpasswordreset' => 'パスワードリセット用のリンクを送信',
+    'orbacktologin' => 'または、ログイン画面に戻る',
+
+    //confirm-password
+    'confirmpassword' => 'パスワード確認',
+    'newpassword' => '新しいパスワード',
+    'confirm' => '確認',
+
+    //Reset Password
+    'Resetpassword' => 'パスワードをリセット',
+    'pleaseenternewpassword' => '新しいパスワードを入力してください。',
+
+    //Verify Email
+    'clickbuttonforverifyemail' => '下記ボタンをクリックして、デモハブから送られたメールを開いて、確認のリンクをクリックしてください。',
+    'sentverifyemail' => '確認のメールを送信しました。',
+    'sendlink' => '確認メールを送信',
+    'logout' => 'ログアウト',
+
+    //verification email
+    'additioninbody' =>  "もしメールアドレス確認をクリックしても反応がない場合、下記のURLをコピーして、\n".
+    'ブラウザーのアドレスバーに貼り付けて下さい。',
+
 
 ];

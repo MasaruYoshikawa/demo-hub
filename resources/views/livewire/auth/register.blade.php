@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-6">
-    <x-auth-header :title="__('デモハブのアカウントを作成しよう')" :description="__('')" />
+    <x-auth-header :title="__('auth.register_header')" :description="__('')" />
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
@@ -8,18 +8,18 @@
         <!-- Name -->
         <flux:input
             wire:model="name"
-            :label="__('名前')"
+            :label="__('auth.name')"
             type="text"
             required
             autofocus
             autocomplete="name"
-            :placeholder="__('名前')"
+            :placeholder="__('auth.name')"
         />
 
         <!-- Email Address -->
         <flux:input
             wire:model="email"
-            :label="__('メールアドレス')"
+            :label="__('auth.inputEmailAddress')"
             type="email"
             required
             autocomplete="email"
@@ -29,26 +29,26 @@
         <!-- Password -->
         <flux:input
             wire:model="password"
-            :label="__('パスワード')"
+            :label="__('auth.inputPassword')"
             type="password"
             required
             autocomplete="new-password"
-            :placeholder="__('パスワード')"
+            :placeholder="__('auth.inputPassword')"
         />
 
         <!-- Confirm Password -->
         <flux:input
             wire:model="password_confirmation"
-            :label="__('パスワード（確認用）')"
+            :label="__('auth.confirmpassword')"
             type="password"
             required
             autocomplete="new-password"
-            :placeholder="__('パスワード（確認用）')"
+            :placeholder="__('auth.confirmpassword')"
         />
 
         <div class="flex items-center justify-end">
             <flux:button type="submit" variant="primary" class="w-full">
-                {{ __('アカウント作成') }}
+                {{ __('auth.createaccount') }}
             </flux:button>
         </div>
     </form>
@@ -67,15 +67,15 @@
                         <path fill="none" d="M0 0h48v48H0z"></path>
                     </svg>
                     </div>
-                    <span class="gsi-material-button-contents">Google でログイン</span>
-                    <span style="display: none;">Google でログイン</span>
+                    <span class="gsi-material-button-contents">{{ __('auth.loginasgoogle') }}</span>
+                    <span style="display: none;">{{ __('auth.loginasgoogle') }}</span>
                 </div>
             </button>
         </a>
     </div>
 
     <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
-        {{ __('すでにアカウントをお持ちですか?') }}
-        <flux:link :href="route('login')" wire:navigate>{{ __('ログイン') }}</flux:link>
+        {{ __('auth.alreadyhaveaccount') }}
+        <flux:link :href="route('login')" wire:navigate>{{ __('auth.loginButton') }}</flux:link>
     </div>
 </div>

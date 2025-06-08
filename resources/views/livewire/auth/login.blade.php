@@ -8,7 +8,7 @@
         <!-- Email Address -->
         <flux:input
             wire:model="email"
-            :label="__('auth.emailAddress')"
+            :label="__('auth.inputEmailAddress')"
             type="email"
             required
             autofocus
@@ -20,7 +20,7 @@
         <div class="relative">
             <flux:input
                 wire:model="password"
-                :label="__('パスワード')"
+                :label="__('auth.inputPassword')"
                 type="password"
                 required
                 autocomplete="current-password"
@@ -29,13 +29,13 @@
 
             @if (Route::has('password.request'))
                 <flux:link class="absolute end-0 top-0 text-sm" :href="route('password.request')" wire:navigate>
-                    {{ __('パスワードをお忘れの場合') }}
+                    {{ __('auth.ifforgotpassword') }}
                 </flux:link>
             @endif
         </div>
 
         <!-- Remember Me -->
-        <flux:checkbox wire:model="remember" :label="__('パスワードを記憶する')" />
+        <flux:checkbox wire:model="remember" :label="__('auth.rememberpassword')" />
 
         <div class="flex items-center justify-end">
             <flux:button variant="primary" type="submit" class="w-full">{{ __('auth.loginButton') }}</flux:button>
@@ -58,8 +58,12 @@
                         <path fill="none" d="M0 0h48v48H0z"></path>
                     </svg>
                     </div>
-                    <span class="gsi-material-button-contents">Google でログイン</span>
-                    <span style="display: none;">Google でログイン</span>
+                    <span class="gsi-material-button-contents">
+                        {{ __('auth.loginasgoogle') }}
+                    </span>
+                    <span style="display: none;">
+                        {{ __('auth.loginasgoogle') }}
+                    </span>
                 </div>
             </button>
         </a>
@@ -67,8 +71,8 @@
 
     @if (Route::has('register'))
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
-            {{ __('初めてログインされる方:') }}
-            <flux:link :href="route('register')" wire:navigate>{{ __('新規登録') }}</flux:link>
+            {{ __('auth.firstLogin') }}
+            <flux:link :href="route('register')" wire:navigate>{{ __('auth.register') }}</flux:link>
         </div>
     @endif
 

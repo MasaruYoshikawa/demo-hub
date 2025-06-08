@@ -46,13 +46,15 @@
 {{-- Subcopy --}}
 @isset($actionText)
 <x-slot:subcopy>
-@lang(
+{{__('auth.additioninbody')}}
+{{-- @lang(
     "もし \":actionText\" をクリックしても反応がない場合、下記のURLをコピーして、\n".
     'ブラウザーのアドレスバーに貼り付けて下さい。',
     [
         'actionText' => $actionText,
     ]
-) <span class="break-all">[{{ $displayableActionUrl }}]({{ $actionUrl }})</span>
+)  --}}
+<span class="break-all">[{{ $displayableActionUrl }}]({{ $actionUrl }})</span>
 </x-slot:subcopy>
 @endisset
 </x-mail::message>
