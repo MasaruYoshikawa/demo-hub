@@ -13,11 +13,11 @@
             </a>
 
             <flux:navlist variant="outline">
-                <flux:navlist.group :heading="__('メニュー')" class="grid">
-                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('ダッシュボード') }}</flux:navlist.item>
-                    <flux:navlist.item icon="melody-sidebar" :href="route('songs.index')" :current="request()->routeIs('songs.index')" wire:navigate>{{ __('楽曲') }}</flux:navlist.item>
-                    <flux:navlist.item icon="demo-sidebar" :href="route('demos.index')" :current="request()->routeIs('demos.index')" wire:navigate>{{ __('デモ') }}</flux:navlist.item>
-                    <flux:navlist.item icon="group-sidebar" :href="route('groups.index')" :current="request()->routeIs('groups.index')" wire:navigate>{{ __('グループ') }}</flux:navlist.item>
+                <flux:navlist.group :heading="__('sidebar.menu')" class="grid">
+                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('sidebar.dashboard') }}</flux:navlist.item>
+                    <flux:navlist.item icon="melody-sidebar" :href="route('songs.index')" :current="request()->routeIs('songs.index')" wire:navigate>{{ __('sidebar.song') }}</flux:navlist.item>
+                    <flux:navlist.item icon="demo-sidebar" :href="route('demos.index')" :current="request()->routeIs('demos.index')" wire:navigate>{{ __('sidebar.demo') }}</flux:navlist.item>
+                    <flux:navlist.item icon="group-sidebar" :href="route('groups.index')" :current="request()->routeIs('groups.index')" wire:navigate>{{ __('sidebar.group') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 
@@ -25,11 +25,11 @@
 
             <flux:navlist variant="outline">
                 @if(Auth::user()->email == 'demohub.composer@gmail.com')
-                    <flux:navlist.item icon="folder-git-2" :href="route('admin')" :current="request()->routeIs('admin')" wire:navigate>{{ __('管理画面') }}</flux:navlist.item>
+                    <flux:navlist.item icon="folder-git-2" :href="route('admin')" :current="request()->routeIs('admin')" wire:navigate>{{ __('sidebar.admin') }}</flux:navlist.item>
                 @endif
-                <flux:navlist.item icon="folder-git-2" :href="route('inquiry.index')" :current="request()->routeIs('inquiry.index')" wire:navigate>{{ __('お問い合わせ') }}</flux:navlist.item>
+                <flux:navlist.item icon="folder-git-2" :href="route('inquiry.index')" :current="request()->routeIs('inquiry.index')" wire:navigate>{{ __('sidebar.inquiry') }}</flux:navlist.item>
                 <flux:navlist.item icon="book-open-text" :href="route('instruction')" target="_blank">
-                {{ __('デモハブの使い方') }}
+                {{ __('sidebar.instruction') }}
             </flux:navlist.item>
         </flux:navlist>
 
@@ -72,7 +72,7 @@
                     <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
                         <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full">
-                            {{ __('ログアウト') }}
+                            {{ __('sidebar.logout') }}
                         </flux:menu.item>
                     </form>
                 </flux:menu>
@@ -93,7 +93,9 @@
                     <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
                 </li> --}}
                 <li>
-                    <a href="{{route('tns.show')}}" class="hover:underline me-4 md:me-6" target="_blank">ご利用規約</a>
+                    <a href="{{route('tns.show')}}" class="hover:underline me-4 md:me-6" target="_blank">
+                        {{ __('sidebar.tns') }}
+                    </a>
                 </li>
                 {{-- <li>
                     <a href="{{route('inquiry.index')}}"  class="hover:underline">お問合わせ</a>
@@ -145,7 +147,7 @@
                     <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
                         <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full">
-                            {{ __('ログアウト') }}
+                            {{ __('sidebar.logout') }}
                         </flux:menu.item>
                     </form>
                 </flux:menu>

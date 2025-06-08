@@ -72,7 +72,12 @@ Route::middleware(['auth', 'verified','setlocale'])->group(function() {
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');
 
 Route::get('/instruction', function () {
-    return view('livewire.instruction');
+    if(App::currentLocale() == 'Japan')
+    {
+        return view('livewire.instruction');
+    }else{
+        return view('livewire.instruction_en');
+    }
 })->name('instruction');
 
 Route::get('/privacypolicy', function () {
@@ -90,7 +95,7 @@ Route::get('/privacypolicysendmail', function(Request $request){
 
 Route::get('/inquiryNoAuth', function() {
         return view('livewire.inquiryNoAuth');
-})->name('inquiryNoAuth');
+})->name('inquiryNoAuth')->middleware('setlocale');
 
 Route::get('/inquiryNoAuthsendmail', function(Request $request){
     $body = $request->input('email') . ' - ' . $request->input('body');
