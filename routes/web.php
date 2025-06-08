@@ -72,7 +72,7 @@ Route::middleware(['auth', 'verified','setlocale'])->group(function() {
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');
 
 Route::get('/instruction', function () {
-    if(App::currentLocale() == 'Japan')
+    if(App::currentLocale() == 'ja')
     {
         return view('livewire.instruction');
     }else{

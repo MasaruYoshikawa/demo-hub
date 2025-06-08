@@ -8,6 +8,7 @@ use Livewire\Component;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 
 class Index extends Component
@@ -17,9 +18,16 @@ class Index extends Component
     {
 
         //Information
-        $InformationFromAdmin = ['デモハブへようこそ！',
-                                 'お問合せフォームより、ご意見、ご感想を',
-                                 'ぜひお聞かせください。'];
+        if(App::currentLocale() == 'ja')
+        {
+            $InformationFromAdmin = ['デモハブへようこそ！',
+                                    'お問合せフォームより、ご意見、ご感想を',
+                                    'ぜひお聞かせください。'];
+        }else{
+            $InformationFromAdmin = ['Welcome to Demo-Hub！',
+                                    'Please give us your feedback',
+                                    'from Inquiry'];
+        }
 
         //Inviting Group
         $InvitingGroupID = DB::table('group_user')
