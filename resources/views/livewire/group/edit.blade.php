@@ -47,8 +47,8 @@
                             </div>
 
                         </th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">メールアドレス</th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">パート</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('group.emailaddress') }}</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('group.part') }}</th>
                         {{-- <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th> --}}
                     </tr>
                     </thead>
@@ -57,7 +57,7 @@
                     @foreach ($users as $user)
                         <tr class="even:bg-gray-50" wire:key="{{ $user->id }}">
 
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->name }} {{ $user->group_user($group->id)->tentative ? '(参加待ち)' : '' }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->name }} {{ $user->group_user($group->id)->tentative ? __('group.waitingforjoin') : '' }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->email }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->part }}</td>
 
@@ -70,9 +70,9 @@
                                         class="text-red-600 font-bold hover:text-red-900"
                                         type="button"
                                         wire:click="delete({{ $user->id }})"
-                                        wire:confirm="グループから削除してよろしいですか?"
+                                        wire:confirm="{{ __('group.deletememberconfirm') }}?"
                                     >
-                                        {{ __('グループから削除') }}
+                                        {{ __('group.deletemember') }}
                                     </button>
                                 </td>
 
@@ -100,6 +100,6 @@
         @endif
     </div>
 
-    <flux:button variant="filled" :href="route('groups.index')">{{ __('戻る') }}</flux:butt>
+    <flux:button variant="filled" :href="route('groups.index')">{{ __('group.back') }}</flux:butt>
 
 </section>

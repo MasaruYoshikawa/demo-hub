@@ -29,7 +29,7 @@ return [
     //edit
     'addgroup' => 'Add Group',
     'removegroup' => 'Are you sure you want to remove the group from this song?',
-    'Remove' => 'Remove',
+    'remove' => 'Remove',
     'demoname' => 'Demo Name',
     'description' => 'Description',
     'composer' => 'Composer',

@@ -12,7 +12,34 @@ return [
     | these language lines according to your application's requirements.
     |
     */
+    //common
+    'songname' => 'Song Name',
+    'demoname' => 'Demo Name',
+    'description' => 'Description',
+    'back' => 'Back',
 
-    'title' => 'Demo-Hub | platform for music composer',
+    //index
+    'title' => 'Demo',
+    'composer' => 'Composer',
+    'download' => 'Download',
+    'numberofcomment' => 'comments',
+    'updatedate' => 'Update Date',
+    'deleteconfirm' => 'Are you sure you want to delete it?',
+    'delete' => 'Delete',
+
+    //form
+    'file' => 'File',
+    'uploading' => 'Uploading...',
+    'add' => 'Add',
+
+    //create
+    'adddemo' => 'Add Demo',
+
+    //edit
+    'comment' => 'Comment',
+    'addcomment' => 'Add Comment',
+    'member' => 'Member',
+    'deletecommentconfirm' => 'Are you sure you want to delete this comment?',
+
 
 ];

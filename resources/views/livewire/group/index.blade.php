@@ -1,6 +1,6 @@
 <section class="w-full">
     <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ __('グループ') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('group.title') }}</flux:heading>
         {{-- <flux:subheading size="lg" class="mb-6">A list of all the {{ __('Groups') }}</flux:subheading> --}}
         <flux:separator variant="subtle" />
     </div>
@@ -12,7 +12,7 @@
                     <div class="sm:flex sm:items-center">
                         <div class="sm:flex-auto"></div>
                         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                            <flux:button variant="primary"  :href="route('groups.create')">{{ __('グループ追加') }}</flux:butt>
+                            <flux:button variant="primary"  :href="route('groups.create')">{{ __('group.addgroup') }}</flux:butt>
                         </div>
                     </div>
 
@@ -23,10 +23,10 @@
                                     <thead>
                                     <tr>
                                         {{-- <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">No</th> --}}
-                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">グループ名</th>
-                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">説明</th>
-                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">オーナー名</th>
-                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">参加ユーザー数</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('group.groupname') }}</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('group.description') }}</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('group.ownername') }}</th>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('group.numberofmembers') }}</th>
                                         <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th>
                                     </tr>
                                     </thead>
@@ -44,14 +44,14 @@
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $group->owner_user->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $group->users->count() }}</td>
                                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
-                                                <a wire:navigate href="{{ route('groups.show', $group->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ __('メール送信') }}</a>
+                                                <a wire:navigate href="{{ route('groups.show', $group->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ __('group.sendemail') }}</a>
                                                 <button
                                                     class="text-red-600 font-bold hover:text-red-900"
                                                     type="button"
                                                     wire:click="delete({{ $group->id }})"
-                                                    wire:confirm="グループを削除してよろしいですか?"
+                                                    wire:confirm="{{ __('group.deleteconfirm') }}"
                                                 >
-                                                    {{ __('削除') }}
+                                                    {{ __('group.delete') }}
                                                 </button>
                                             </td>
                                         </tr>

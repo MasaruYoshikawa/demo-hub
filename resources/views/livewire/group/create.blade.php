@@ -1,6 +1,6 @@
 <section class="w-full">
     <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ __('グループ追加') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('group.addgroup') }}</flux:heading>
         {{-- <flux:subheading size="lg" class="mb-6">Add a new {{ __('Group') }}</flux:subheading> --}}
         <flux:separator variant="subtle" />
     </div>

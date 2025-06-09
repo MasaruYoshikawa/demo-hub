@@ -21,7 +21,7 @@ return [
     'admin' => 'Admin',
     'inquiry' => 'お問い合わせ',
     'instruction' => 'デモハブの使い方',
-    'setting' => 'Settings',
+    'setting' => '設定',
     'logout' => 'ログアウト',
     'tns' => 'ご利用規約',
 

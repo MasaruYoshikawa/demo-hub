@@ -27,7 +27,7 @@ return [
     'plan_Standard_title' => '標準(近日追加予定)',
     'plan_Standard_max_demo' => '1ユーザーのデモの数 500個まで',
     'plan_Standard_max_file_size' => '最大ファイルサイズ 20MBまで',
-    'plan_Standard_allowed_extension' => 'ファイル拡張子 mp3,aac,mp4,m4a,flac,wma,aiff,alac',
+    'plan_Standard_allowed_extension' => 'ファイル拡張子 mp3,aac,mp4,m4a,flac,wma,aiff,alac,wav',
     'plan_Standard_ads' => '広告なし',
     'plan_Standard_price' => '未定',
     'plan_Standard_per_person' => '',

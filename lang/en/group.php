@@ -13,6 +13,36 @@ return [
     |
     */
 
-    'title' => 'Demo-Hub | platform for music composer',
+    //common
+    'groupname' => 'Group Name',
+    'description' => 'Description',
+    'sendemail' => 'Send Email',
+    'addgroup' => 'Add Group',
+    'member' => 'Member',
+    'emailaddress' => 'Email Address',
+    'back' => 'Back',
+
+    //index
+    'title' => 'Group',
+    'ownername' => 'Owner Name',
+    'numberofmembers' => 'Number of members',
+    'deleteconfirm' => 'Are you sure you want to delete this group?',
+    'delete' => 'Delete',
+
+    //form
+    'change' => 'Change',
+    'add' => 'Add',
+
+    //form_sendmail
+    'mailbody' => 'Mail Body',
+
+    //form_invitation
+    'invitemember' => 'Invite Member',
+
+    //edit
+    'part' => 'Part',
+    'waitingforjoin' => '(waiting for join)',
+    'deletememberconfirm' => 'Are you sure you want to remove this user from group?',
+    'deletemember' => 'Delete From Group'
 
 ];

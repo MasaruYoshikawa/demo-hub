@@ -17,9 +17,9 @@
                                     @csrf
                                 <div  class="space-y-6">
                                     <div>
-                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">曲名：{{$form->song_name}}</label>
-                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">デモ名：{{$form->demo_name}}</label>
-                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">説明：{{$form->description}}</label>
+                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">{{ __('demo.songname') }} : {{$form->song_name}}</label>
+                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">{{ __('demo.demoname') }} : {{$form->demo_name}}</label>
+                                        <label for="first_name" class="block mb-2 text-l font-medium text-gray-900 dark:text-white">{{ __('demo.description') }} : {{$form->description}}</label>
                                     </div>
 
                                     {{-- <flux:input readonly wire:model="form.song_name" :label="__('曲名')" type="text"  autocomplete="form.song_name"/>
@@ -32,9 +32,9 @@
 
                                 <div class="max-w-xl py-6 align-middle ">
                                     <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-5 sm:mt-0  space-y-4">
-                                        <flux:textarea wire:model="form.comment" type="text"   autocomplete="form.mailbody" placeholder="コメント"  rows="4" cols="50"/>
-                                        <flux:button variant="primary" type="submit">{{ __('コメント追加') }}</flux:button>
-                                        <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('戻る') }}</flux:butt>
+                                        <flux:textarea wire:model="form.comment" type="text"   autocomplete="form.mailbody" placeholder="{{ __('demo.comment') }}"  rows="4" cols="50"/>
+                                        <flux:button variant="primary" type="submit">{{ __('demo.addcomment') }}</flux:button>
+                                        <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('demo.back') }}</flux:butt>
                                     </dd>
                                 </div>
                                 </form>
@@ -54,12 +54,12 @@
                     <tr>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                             <div class="flex items-center gap-4">
-                                コメント
+                                {{ __('demo.comment') }}
                             </div>
 
                         </th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">メンバー</th>
-                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">更新日</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('demo.member') }}</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('demo.updatedate') }}</th>
 
                     </tr>
                     </thead>
@@ -78,9 +78,9 @@
                                         class="text-red-600 font-bold hover:text-red-900"
                                         type="button"
                                         wire:click="commentDelete({{ $comment->id }})"
-                                        wire:confirm="コメントを削除してもよろしいですか?"
+                                        wire:confirm="{{ __('demo.deletecommentconfirm') }}?"
                                     >
-                                    {{ __('削除') }}
+                                    {{ __('demo.delete') }}
                                     </button>
                                 </td>
                             @endif

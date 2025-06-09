@@ -13,13 +13,20 @@ return [
     |
     */
 
+    //common
+    'title' => 'Title',
+    'body' => 'Message',
+    'send' => 'Send',
+
+    //Inquiry No Auth
     'header' => 'Inquiry',
     'h2' => 'Inquiry',
     'note' => 'It will take a couple days to get back to you',
     'email' => 'Email Address',
-    'title' => 'Title',
-    'body' => 'Message',
-    'send' => 'Send',
     'back' => 'Back',
+
+    //Inquiry
+    'feedback' => 'Please give us your feedback',
+    'emailaddress' => 'Email Address(If reply needed)'
 
 ];

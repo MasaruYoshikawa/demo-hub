@@ -27,7 +27,7 @@ return [
     'plan_Standard_title' => 'Standard(Preparing)',
     'plan_Standard_max_demo' => 'Up to 500demos per user',
     'plan_Standard_max_file_size' => 'Max 20MB',
-    'plan_Standard_allowed_extension' => 'mp3,aac,mp4,m4a,flac,wma,aiff,alac',
+    'plan_Standard_allowed_extension' => 'mp3,aac,mp4,m4a,flac,wma,aiff,alac,wav',
     'plan_Standard_ads' => 'No Ads',
     'plan_Standard_price' => 'Not Fixed',
     'plan_Standard_per_person' => '',

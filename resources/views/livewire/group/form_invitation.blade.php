@@ -3,7 +3,7 @@
     <div  class="flex items-center gap-4">
 
             <flux:input type="email" wire:model="email" autocomplete="form.group_name" placeholder="demo@example.com"/>
-            <flux:button variant="filled" type="submit">{{ __('ユーザー招待') }}</flux:button>
+            <flux:button variant="filled" type="submit">{{ __('group.invitemember') }}</flux:button>
     </div>
 
     <div>
