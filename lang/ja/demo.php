@@ -40,6 +40,6 @@ return [
     'comment' => 'コメント',
     'addcomment' => 'コメント追加',
     'member' => 'メンバー',
-    'deletecommentconfirm' => 'コメントを削除してもよろしいですか？'
+    'deletecommentconfirm' => 'コメントを削除してもよろしいですか？',
 
 ];
