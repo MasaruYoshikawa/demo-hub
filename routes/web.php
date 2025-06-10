@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Session;
 use App\Http\Middleware\AdminAccessible;
 use App\Http\Middleware\GroupAccessible;
 use Stevebauman\Location\Facades\Location;
+use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\GoogleAuthController;
 
 Route::get('/', function () {
@@ -59,6 +60,22 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/groups/show/{group}', \App\Livewire\Groups\Show::class)->name('groups.show')->middleware(GroupAccessible::class);
     Route::get('/groups/update/{group}', \App\Livewire\Groups\Edit::class)->name('groups.edit')->middleware(GroupAccessible::class);
 });
+
+// Start Full Calender=================================================================
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
+    Route::get('fullcalender', \App\Livewire\Schedule\Index::class);
+    // Route::get('fullcalender', [ScheduleController::class, 'index']);
+    Route::get('/events', [ScheduleController::class, 'getEvents']);
+    Route::get('/schedule/delete/{id}', [ScheduleController::class, 'deleteEvent']);
+    Route::post('/schedule/{id}', [ScheduleController::class, 'update']);
+    Route::post('/schedule/{id}/resize', [ScheduleController::class, 'resize']);
+    Route::get('/events/search', [ScheduleController::class, 'search']);
+
+    Route::view('add-schedule', 'livewire.schedule.add');
+    Route::post('create-schedule', [ScheduleController::class, 'create']);
+});
+// End Full Calender=================================================================
+
 
 Route::middleware(['auth', 'verified','setlocale'])->group(function() {
     Route::get('/tns', [TnsController::class, 'index'])->name('tns.index');
