@@ -24,5 +24,6 @@ return [
     'setting' => 'Settings',
     'logout' => 'Log out',
     'tns' => 'Terms and service',
+    'schedule' => 'Schedule',
 
 ];

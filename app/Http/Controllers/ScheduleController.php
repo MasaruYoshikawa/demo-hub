@@ -2,23 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\Schedule;
+use App\Models\GroupUser;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StoreScheduleRequest;
 use App\Http\Requests\UpdateScheduleRequest;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
-    //
-    public function index()
-    {
-        return view('livewire.schedule.index');
-    }
 
     public function create(Request $request)
     {
         $item = new Schedule();
+        $item->group_id = $request->group_id;
+        $item->user_id = Auth::id();
         $item->title = $request->title;
         $item->start = $request->start;
         $item->end = $request->end;
@@ -32,7 +31,12 @@ class ScheduleController extends Controller
 
     public function getEvents()
     {
-        $schedules = Schedule::all();
+
+        $groupuser = GroupUser::where('user_id', '=', Auth::id())->first();
+        $group_id = $groupuser->group_id;
+        $schedules = Schedule::where('group_id', '=', $group_id)->get();
+
+        // $schedules = Schedule::all();
         return response()->json($schedules);
     }
 
@@ -74,4 +78,11 @@ class ScheduleController extends Controller
 
         return response()->json($matchingEvents);
     }
+
+    public function add(Request $request)
+    {
+        $group_id = $request->input('group_id');
+        return view('livewire.schedule.add', compact('group_id'));
+    }
+
 }

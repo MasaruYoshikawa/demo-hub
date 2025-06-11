@@ -10,6 +10,7 @@ class Schedule extends Model
     use HasFactory;
 
     protected $fillable = [
+        'group_id',
         'title',
         'start', // Add this line
         'end',

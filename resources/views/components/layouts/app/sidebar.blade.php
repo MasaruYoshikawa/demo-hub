@@ -18,6 +18,7 @@
                     <flux:navlist.item icon="melody-sidebar" :href="route('songs.index')" :current="request()->routeIs('songs.index')" wire:navigate>{{ __('sidebar.song') }}</flux:navlist.item>
                     <flux:navlist.item icon="demo-sidebar" :href="route('demos.index')" :current="request()->routeIs('demos.index')" wire:navigate>{{ __('sidebar.demo') }}</flux:navlist.item>
                     <flux:navlist.item icon="group-sidebar" :href="route('groups.index')" :current="request()->routeIs('groups.index')" wire:navigate>{{ __('sidebar.group') }}</flux:navlist.item>
+                    <flux:navlist.item icon="schedule-sidebar" :href="route('schedule.index')" :current="request()->routeIs('schedule.index')" wire:navigate>{{ __('sidebar.schedule') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 

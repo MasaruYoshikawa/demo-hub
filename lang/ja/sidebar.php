@@ -24,5 +24,6 @@ return [
     'setting' => '設定',
     'logout' => 'ログアウト',
     'tns' => 'ご利用規約',
+    'schedule' => 'スケジュール',
 
 ];

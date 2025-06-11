@@ -63,7 +63,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
 
 // Start Full Calender=================================================================
 Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
-    Route::get('fullcalender', \App\Livewire\Schedule\Index::class);
+    Route::get('fullcalender', \App\Livewire\Schedule\Index::class)->name('schedule.index');
     // Route::get('fullcalender', [ScheduleController::class, 'index']);
     Route::get('/events', [ScheduleController::class, 'getEvents']);
     Route::get('/schedule/delete/{id}', [ScheduleController::class, 'deleteEvent']);
@@ -71,7 +71,8 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::post('/schedule/{id}/resize', [ScheduleController::class, 'resize']);
     Route::get('/events/search', [ScheduleController::class, 'search']);
 
-    Route::view('add-schedule', 'livewire.schedule.add');
+    Route::post('add-schedule', [ScheduleController::class, 'add'])->name('schedule.add');
+    // Route::view('add-schedule', 'livewire.schedule.add');
     Route::post('create-schedule', [ScheduleController::class, 'create']);
 });
 // End Full Calender=================================================================

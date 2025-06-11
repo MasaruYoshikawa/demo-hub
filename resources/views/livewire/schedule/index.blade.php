@@ -10,26 +10,42 @@
 {{-- @section('content') --}}
 
 <section class="w-full">
-    <div class="container mt-5">
+
+        <div class="relative mb-6 w-full">
+        <flux:heading size="xl" level="1">{{ $groupuser->groups->group_name }}</flux:heading>
+        {{-- <flux:subheading size="lg" class="mb-6">Add a new {{ __('Group') }}</flux:subheading> --}}
+        <flux:separator variant="subtle" />
+        </div>
+
+    <div class="container mt-2">
         {{-- For Search --}}
         <div class="row">
-            <div class="col-md-6">
-                <div class="input-group mb-3">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search events">
-                    <div class="input-group-append">
-                        <button id="searchButton" class="btn btn-primary">{{__('Search')}}</button>
+            <div class="col-md-2">
+                <div class="input-group mb-3 grid gap-3 md:grid-cols-2">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <input type="text" id="searchInput" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                        </div>
+                        <div>
+                            <button id="searchButton" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-small rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
+                                {{ __('schedule.search') }}
+                            </button>
+                        </div>
+                <div class="btn-group mb-3" role="group" aria-label="Calendar Actions">
+                    <form name="schedule-add" id="tnsConsent" method="post" action="{{ route('schedule.add') }}">
+                        @csrf
+                        <div class="col-md-6">
+                            <div class="btn-group mb-3">
+                                <input hidden type="text" name="group_id" value="{{ $groupuser->group_id }}">
+                            </div>
+                        </div>
+                        <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
+                                {{__('schedule.add')}}
+                        </button>
+                    </form>
+                </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-md-6">
-                {{-- <div class="btn-group mb-3" role="group" aria-label="Calendar Actions">
-                    <button id="exportButton" class="btn btn-success">{{__('Export Calendar')}}</button>
-                </div> --}}
-                <div class="btn-group mb-3" role="group" aria-label="Calendar Actions">
-                    <a href="{{ URL('add-schedule') }}" class="btn btn-success">{{__('Add')}}</a>
-                </div>
-
             </div>
         </div>
 
@@ -40,9 +56,9 @@
             </div>
         </div>
     </div>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script> --}}
 
     <script type="text/javascript">
         $.ajaxSetup({
@@ -59,6 +75,18 @@
                 center: 'title',
                 right: 'dayGridMonth,timeGridWeek,timeGridDay'
             },
+            locale: 'ja',
+                            buttonText: {
+                    prev:     '<',
+                    next:     '>',
+                    prevYear: '<<',
+                    nextYear: '>>',
+                    today:    '今日',
+                    month:    '月',
+                    week:     '週',
+                    day:      '日',
+                    list:     '一覧'
+                },
             initialView: 'dayGridMonth',
             timeZone: 'UTC',
             events: '/events',
@@ -169,36 +197,36 @@
 
 
         // Exporting Function
-        document.getElementById('exportButton').addEventListener('click', function() {
-            var events = calendar.getEvents().map(function(event) {
-                return {
-                    title: event.title,
-                    start: event.start ? event.start.toISOString() : null,
-                    end: event.end ? event.end.toISOString() : null,
-                    color: event.backgroundColor,
-                };
-            });
+        // document.getElementById('exportButton').addEventListener('click', function() {
+        //     var events = calendar.getEvents().map(function(event) {
+        //         return {
+        //             title: event.title,
+        //             start: event.start ? event.start.toISOString() : null,
+        //             end: event.end ? event.end.toISOString() : null,
+        //             color: event.backgroundColor,
+        //         };
+        //     });
 
-            var wb = XLSX.utils.book_new();
+        //     var wb = XLSX.utils.book_new();
 
-            var ws = XLSX.utils.json_to_sheet(events);
+        //     var ws = XLSX.utils.json_to_sheet(events);
 
-            XLSX.utils.book_append_sheet(wb, ws, 'Events');
+        //     XLSX.utils.book_append_sheet(wb, ws, 'Events');
 
-            var arrayBuffer = XLSX.write(wb, {
-                bookType: 'xlsx',
-                type: 'array'
-            });
+        //     var arrayBuffer = XLSX.write(wb, {
+        //         bookType: 'xlsx',
+        //         type: 'array'
+        //     });
 
-            var blob = new Blob([arrayBuffer], {
-                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-            });
+        //     var blob = new Blob([arrayBuffer], {
+        //         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        //     });
 
-            var downloadLink = document.createElement('a');
-            downloadLink.href = URL.createObjectURL(blob);
-            downloadLink.download = 'events.xlsx';
-            downloadLink.click();
-        })
+        //     var downloadLink = document.createElement('a');
+        //     downloadLink.href = URL.createObjectURL(blob);
+        //     downloadLink.download = 'events.xlsx';
+        //     downloadLink.click();
+        // })
     </script>
 </section>
 {{-- @endsection --}}

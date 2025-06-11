@@ -330,6 +330,23 @@
             <img src="{{ asset('storage/we12.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
         </div>
 
+                <div class="flex flex-wrap flex-col-reverse sm:flex-row">
+
+          <div class="w-full sm:w-1/2 p-6 mt-6">
+            <div class="align-middle">
+              <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
+                {{ __('welcome.function3_title') }}
+              </h3>
+              <p class="text-gray-600 mb-8">
+              {{ __('welcome.function3_desc1') }}
+              </p>
+            </div>
+          </div>
+
+        <div class="w-full sm:w-1/2 p-6">
+            <img src="{{ asset('storage/we13.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+        </div>
+
           {{-- <div class="w-full sm:w-1/2 p-6 mt-6">
 
             <div class="w-full sm:w-1/2 p-6">
