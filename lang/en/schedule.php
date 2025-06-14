@@ -16,10 +16,12 @@ return [
     //common
     'search' => 'Search',
     'add' => 'Add schedule',
-    'title' => 'Title',
+    'schedule' => 'schedule',
     'start' => 'Start Date',
     'end' => 'End Date',
     'description' => 'Description',
     'color' => 'Color',
+    'change' => 'Change',
+    'back' => 'Back',
 
 ];

@@ -42,7 +42,9 @@ class GroupForm extends Form
 
         $group = $this->groupModel->create($this->validate());
 
-        DB::table('group_user')->insert(['group_id' => $group->id, 'user_id' => $this->owner_user_id]);
+        DB::table('group_user')->insert(['group_id' => $group->id,
+                                         'user_id' => $this->owner_user_id,
+                                         'tentative' => false]);
 
         $this->reset();
     }

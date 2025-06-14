@@ -18,8 +18,8 @@ return new class extends Migration
             $table->foreignIdFor(Group::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(User::class)->nullable()->constrained()->cascadeOnDelete();
             $table->string('title');
-            $table->date('start');
-            $table->date('end');
+            $table->datetime('start');
+            $table->datetime('end')->nullable();
             $table->text('description')->nullable();
             $table->string('color')->nullable();
             $table->timestamps();

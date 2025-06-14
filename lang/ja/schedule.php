@@ -16,10 +16,12 @@ return [
     //common
     'search' => '検索',
     'add' => 'スケジュール追加',
-    'title' => 'タイトル',
+    'schedule' => 'スケジュール',
     'start' => '開始日',
     'end' => '終了日',
     'description' => '説明',
     'color' => '色',
+    'change' => '変更',
+    'back' => '戻る',
 
 ];

@@ -11,56 +11,102 @@
 
 <section class="w-full">
 
-        <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ $groupuser->groups->group_name }}</flux:heading>
-        {{-- <flux:subheading size="lg" class="mb-6">Add a new {{ __('Group') }}</flux:subheading> --}}
-        <flux:separator variant="subtle" />
+    <div>
+        <div class="relative w-full">
+
+            @if (session()->has('no_group'))
+                <div class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert">
+                    <span class="font-medium"> {{ session('no_group') }}</span>
+                </div>
+            @else
+
+                @if (isset($selectGroups))
+                <form name="schedule-group-change" id="group-change" method="get" action="{{ route('schedule.show')}}">
+                    <div class='grid gap-2 md:grid-cols-2'>
+                        <div class="flex items-center gap-4">
+
+                            <div>
+                                <select required wire:model="selectedGroupID" name="selectedGroupID" id="selectedGroupID"
+                                    class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                                    <option value="">{{ $groupuser->groups->group_name }}</option>>
+                                    @foreach ($selectGroups as $selectGroup)
+                                        @if($groupuser->groups->group_name != $selectGroup->group_name)
+                                            <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <button class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-10 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" variant="primary" type="submit">
+                                    {{ __('schedule.change') }}
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+                @endif
+
+            @endif
+
         </div>
 
-    <div class="container mt-2">
-        {{-- For Search --}}
-        <div class="row">
-            <div class="col-md-2">
-                <div class="input-group mb-3 grid gap-3 md:grid-cols-2">
-                    <div class="flex items-center gap-4">
-                        <div>
-                            <input type="text" id="searchInput" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                        </div>
-                        <div>
-                            <button id="searchButton" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-small rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
-                                {{ __('schedule.search') }}
-                            </button>
-                        </div>
-                <div class="btn-group mb-3" role="group" aria-label="Calendar Actions">
-                    <form name="schedule-add" id="tnsConsent" method="post" action="{{ route('schedule.add') }}">
-                        @csrf
-                        <div class="col-md-6">
-                            <div class="btn-group mb-3">
-                                <input hidden type="text" name="group_id" value="{{ $groupuser->group_id }}">
+        @if (session()->missing('no_group'))
+
+            <div class="container">
+                {{-- For Search --}}
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="input-group mb-3 grid gap-3 md:grid-cols-2">
+                            <div class="flex items-center gap-4">
+
+                                <div>
+                                    <input type="text" id="searchInput" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <button id="searchButton" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-small rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
+                                        {{ __('schedule.search') }}
+                                    </button>
+                                </div>
+
+                                <div class="btn-group mb-3" role="group" aria-label="Calendar Actions">
+                                    <form name="schedule-add" id="schedule-add" method="post" action="{{ route('schedule.create') }}">
+                                        @csrf
+                                        <div class="col-md-6">
+                                            <div class="btn-group mb-3">
+                                                <input hidden type="text" name="group_id" value="{{ $groupuser->group_id }}">
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
+                                                {{__('schedule.add')}}
+                                        </button>
+                                    </form>
+                                </div>
+
                             </div>
                         </div>
-                        <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">
-                                {{__('schedule.add')}}
-                        </button>
-                    </form>
-                </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="card">
-            <div class="card-body">
-                <div id="calendar" style="width: 80%;height:80%"></div>
+                <div class="card">
+                    <div class="card-body">
+                        <div id="calendar" style="width: 80%;height:80%"></div>
+                    </div>
+                </div>
 
             </div>
-        </div>
+
+        @endif
+
     </div>
     {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script> --}}
 
-    <script type="text/javascript">
+    {{-- {{ $schedules }} --}}
+
+<script type="text/javascript">
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -69,6 +115,9 @@
 
         var calendarEl = document.getElementById('calendar');
         var events = [];
+
+        var value = {!! json_encode($schedules) !!};
+
         var calendar = new FullCalendar.Calendar(calendarEl, {
             headerToolbar: {
                 left: 'prev,next today',
@@ -88,9 +137,11 @@
                     list:     '一覧'
                 },
             initialView: 'dayGridMonth',
-            timeZone: 'UTC',
-            events: '/events',
+            timeZone: 'Asia/Tokyo',
+            events: value,
+            // events: '/events',
             editable: true,
+            businessHours: true,
 
             // Deleting The Event
             eventContent: function(info) {
@@ -99,7 +150,7 @@
                 eventElement.innerHTML = '<span style="cursor: pointer;">❌</span> ' + eventTitle;
 
                 eventElement.querySelector('span').addEventListener('click', function() {
-                    if (confirm("Are you sure you want to delete this event?")) {
+                    if (confirm("削除してもよろしいですか?")) {
                         var eventId = info.event.id;
                         $.ajax({
                             method: 'get',
@@ -108,8 +159,9 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
+                                eventElement.remove()
                                 console.log('Event deleted successfully.');
-                                calendar.refetchEvents(); // Refresh events after deletion
+                                // calendar.refetchEvents(); // Refresh events after deletion
                             },
                             error: function(error) {
                                 console.error('Error deleting event:', error);
@@ -171,6 +223,7 @@
                     }
                 });
             },
+
         });
 
         calendar.render();

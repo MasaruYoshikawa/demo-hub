@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
+use App\Models\Group;
 use App\Models\Schedule;
 use App\Models\GroupUser;
 use Illuminate\Http\Request;
@@ -13,31 +14,19 @@ use App\Http\Requests\UpdateScheduleRequest;
 class ScheduleController extends Controller
 {
 
-    public function create(Request $request)
-    {
-        $item = new Schedule();
-        $item->group_id = $request->group_id;
-        $item->user_id = Auth::id();
-        $item->title = $request->title;
-        $item->start = $request->start;
-        $item->end = $request->end;
-        $item->description = $request->description;
-        $item->color = $request->color;
-        $item->save();
-
-        return redirect('/fullcalender');
-    }
-
-
     public function getEvents()
     {
 
-        $groupuser = GroupUser::where('user_id', '=', Auth::id())->first();
-        $group_id = $groupuser->group_id;
-        $schedules = Schedule::where('group_id', '=', $group_id)->get();
+        $groupuser = GroupUser::where('user_id', '=', Auth::id())
+        ->where('tentative', '<>', true)
+        ->first();
 
+        if(!is_null($groupuser)){
+            $group_id = $groupuser->group_id;
+            $schedules = Schedule::where('group_id', '=', $group_id)->get();
+            return response()->json($schedules);
+        }
         // $schedules = Schedule::all();
-        return response()->json($schedules);
     }
 
     public function deleteEvent($id)
@@ -45,7 +34,20 @@ class ScheduleController extends Controller
         $schedule = Schedule::findOrFail($id);
         $schedule->delete();
 
+        // $groupuser = GroupUser::where('user_id', '=', Auth::id())
+        // ->where('tentative', '<>', true)
+        // ->first();
+
+        // $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
+        // ->get();
+
+        // $schedules = Schedule::where('group_id', '=', $id)->get();
+
+        // dd('a');
+        // return view('livewire.schedule.index', compact('groupuser', 'selectGroups', 'schedules'));
+
         return response()->json(['message' => 'Event deleted successfully']);
+
     }
 
     public function update(Request $request, $id)
