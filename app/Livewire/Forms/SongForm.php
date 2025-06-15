@@ -14,12 +14,16 @@ class SongForm extends Form
     public $song_name = '';
     public $user_id = '';
     public $description = '';
+    public $ecd = '';
+    public $group_type = '';
 
     public function rules(): array
     {
         return [
 			'song_name' => 'required|string',
             'user_id' => 'required',
+			'group_type' => '',
+            'ecd' => '',
         ];
     }
 
@@ -29,8 +33,10 @@ class SongForm extends Form
         $this->songModel = $songModel;
         $this->song_id = $this->songModel->id;
         $this->song_name = $this->songModel->song_name;
+        $this->ecd = $this->songModel->ecd;
         $this->user_id = Auth::Id();
         $this->description = $this->songModel->description;
+        $this->group_type = 0;
 
     }
 

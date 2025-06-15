@@ -7,56 +7,62 @@
 
     @if($songOwner)
         <div class="py-2">
-            <div class="max-w-full mx-auto sm:px-6 lg:px-8 space-y-6">
-                <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+            <div class="max-w-full mx-auto sm:px-2 lg:px-4 space-y-6">
+                <div class="p-4 bg-white shadow sm:rounded-lg">
                     <div class="w-full">
                         <div class="flow-root">
-                            <div class="max-w-xl py-2 align-middle">
-                                <div class="space-y-6">
-                                    <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
-                                        {{ method_field('PATCH') }}
-                                        @csrf
+                            <div class="max-w-xl align-middle">
+                                <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
+                                    {{ method_field('PATCH') }}
+                                    @csrf
 
-                                        <div class="space-y-6">
-                                            <div class="flex justify-center items-center gap-4">
-                                                {{-- <flux:input wire:model="form.song_id" :label="__('Song ID')" type="text"  autocomplete="form.song_id" placeholder="Song ID"/> --}}
-                                                <flux:input wire:model="form.song_name" type="text"  autocomplete="form.song_name" placeholder="{{ __('song.songname') }}"/>
-                                                <flux:button variant="primary" type="submit">{{ __('song.changesongname') }}</flux:button>
-
-                                            </div>
+                                    <div class="space-y-6">
+                                        <div class='space-x-2 flex items-center relative mt-6'>
+                                            <label for="song_name" class="w-30 block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{__('song.songname')}}</label>
+                                            <flux:input wire:model="form.song_name" type="text"  autocomplete="form.song_name" placeholder="{{ __('song.songname') }}"
+                                            />
                                         </div>
-
-                                    </form>
-                                    <form method="POST" wire:submit="addGroup" role="form" enctype="multipart/form-data">
-                                        {{ method_field('PATCH') }}
-                                        @csrf
-                                        <div class="flex justify-center items-center gap-4">
-                                            @if (isset($selectGroups))
-                                                {{-- <label for="cars">参加グループ選択:</label> --}}
-                                                <select required wire:model="selectedGroupID" name="selectedGroupID" id="selectedGroupID"
-                                                class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                                                    <option value=""></option>>
-                                                    @foreach ($selectGroups as $selectGroup)
-                                                    <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <flux:button variant="primary" type="submit">{{ __('song.addgroup') }}</flux:button>
-                                            @endif
-
+                                        <div class="space-x-2 flex items-center relative mt-6">
+                                            <label for="ecd" class="w-30 block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{__('song.ecd')}}</label>
+                                            <flux:input wire:model="form.ecd" type='date' id="ecd" name='ecd' class=' text-gray-900 text-sm rounded-lg'>
+                                            </flux:input>
                                         </div>
-                                    </form>
-                                </div>
+                                        <div>
+                                            <flux:button variant="primary" type="submit">{{ __('song.changesongname') }}</flux:button>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
                 </div>
+            <form method="POST" wire:submit="addGroup" role="form" enctype="multipart/form-data">
+                {{ method_field('PATCH') }}
+                @csrf
+                <div class="flex justify-center items-center gap-4 w-150">
+                    @if (isset($selectGroups))
+                        {{-- <label for="cars">参加グループ選択:</label> --}}
+                        <select required wire:model="selectedGroupID" name="selectedGroupID" id="selectedGroupID"
+                        class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                            <option value=""></option>>
+                            @foreach ($selectGroups as $selectGroup)
+                            <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
+                            @endforeach
+                        </select>
+                        <flux:button variant="primary" type="submit">{{ __('song.addgroup') }}</flux:button>
+                    @endif
+
+                </div>
+            </form>
+
             </div>
         </div>
     @endif
 
+
     @if($songOwner)
         <div class="flow-root">
-            <div class="mt-8 overflow-x-auto">
+            <div class="mt-4 overflow-x-auto">
                 <div class="inline-block min-w-full py-2 align-middle">
                     <table class="w-full divide-y divide-gray-300">
                         <thead>
@@ -100,7 +106,7 @@
     @endif
 
     <div class="flow-root">
-        <div class="mt-8 overflow-x-auto">
+        <div class="mt-4 overflow-x-auto">
             <div class="inline-block min-w-full py-2 align-middle">
                 <table class="w-full divide-y divide-gray-300">
                     <thead>

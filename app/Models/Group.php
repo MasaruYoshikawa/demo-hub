@@ -19,8 +19,7 @@ class Group extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['group_name', 'owner_user_id', 'description'];
-
+    protected $fillable = ['group_name', 'owner_user_id', 'description', 'group_type'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo

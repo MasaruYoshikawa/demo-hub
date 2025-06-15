@@ -24,6 +24,13 @@ class Edit extends Component
 
     public function save()
     {
+
+        if($this->form->ecd == ''){
+            $this->form->ecd = null;
+            $update['ecd'] = null;
+            Song::where('id', '=', $this->form->song_id)->update($update);
+        };
+
         $this->form->update();
 
         return $this->redirectRoute('songs.index', navigate: true);

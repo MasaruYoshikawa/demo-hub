@@ -16,6 +16,7 @@ class GroupForm extends Form
     public $owner_user_id = '';
     public $mailbody = '';
     public $description = '';
+    public $group_type = '';
 
     public function rules(): array
     {
@@ -23,6 +24,7 @@ class GroupForm extends Form
 			'group_name' => 'required|string',
 			'owner_user_id' => 'required',
 			'description' => '',
+			'group_type' => '',
         ];
     }
 
@@ -34,6 +36,7 @@ class GroupForm extends Form
         $this->owner_user_id = Auth::id();
         $this->mailbody = $this->groupModel->mailbody;
         $this->description = $this->groupModel->description;
+        $this->group_type = 0;
 
     }
 

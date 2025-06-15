@@ -15,8 +15,9 @@ return [
 
     //common
     'songname' => 'Song Name',
-    'changesongname' => 'Change song name',
+    'changesongname' => 'Update',
     'joininggroup' => 'Joining Group',
+    'ecd' => 'Estimated Completion Date',
 
     //index
     'title' => 'Song',

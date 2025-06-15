@@ -15,8 +15,9 @@ return [
 
     //common
     'songname' => '曲名',
-    'changesongname' => '曲名変更',
+    'changesongname' => '変更',
     'joininggroup' => '参加グループ',
+    'ecd' => '完成予定日',
 
     //index
     'title' => '楽曲',
@@ -25,6 +26,8 @@ return [
     'delete' => '削除',
     'deletesongconfirm' => '楽曲に紐づいたデモも削除されますがよろしいですか?',
     'updatedate' => '更新日',
+
+
 
     //edit
     'addgroup' => 'グループ追加',
