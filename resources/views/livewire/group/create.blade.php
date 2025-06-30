@@ -6,8 +6,8 @@
     </div>
 
     <div class="py-4">
-        <div class="max-w-full mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+        <div class="max-w-full mx-auto sm:px-4 lg:px-4">
+            <div class="p-4 sm:p-4 bg-white shadow sm:rounded-lg">
                 <div class="w-full">
                     {{-- <div class="sm:flex sm:items-center">
                         <div class="sm:flex-auto"></div>
@@ -17,7 +17,7 @@
                     </div> --}}
 
                     <div class="flow-root">
-                        <div class="mt-8 overflow-x-auto">
+                        <div class="mt-2 overflow-x-auto">
                             <div class="max-w-xl py-2 align-middle">
                                 <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
                                     @csrf

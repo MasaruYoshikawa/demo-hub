@@ -36,7 +36,7 @@ class GroupForm extends Form
         $this->owner_user_id = Auth::id();
         $this->mailbody = $this->groupModel->mailbody;
         $this->description = $this->groupModel->description;
-        $this->group_type = 0;
+        $this->group_type = $this->groupModel->group_type;
 
     }
 

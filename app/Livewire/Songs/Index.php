@@ -34,7 +34,9 @@ class Index extends Component
 
         $songs = Song::whereIn('id', $songIDs)->paginate();
 
-        return view('livewire.song.index', compact('songs'))
+        $listner = false;
+
+        return view('livewire.song.index', compact('songs', 'listner'))
             ->with('i', $this->getPage() * $songs->perPage());
     }
 

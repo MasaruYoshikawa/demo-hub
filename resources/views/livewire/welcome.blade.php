@@ -173,6 +173,9 @@
             <p class="text-gray-600 mb-8">
                 {{ __('welcome.function1_desc2') }}
             </p>
+            <p class="text-gray-600 mb-8">
+                {{ __('welcome.function1_desc3') }}
+            </p>
               <br />
               <br />
             </p>
@@ -323,6 +326,9 @@
               <p class="text-gray-600 mb-8">
               {{ __('welcome.function2_desc2') }}
               </p>
+              <p class="text-gray-600 mb-8">
+              {{ __('welcome.function2_desc3') }}
+              </p>
             </div>
           </div>
 
@@ -339,6 +345,9 @@
               </h3>
               <p class="text-gray-600 mb-8">
               {{ __('welcome.function3_desc1') }}
+              </p>
+              <p class="text-gray-600 mb-8">
+              {{ __('welcome.function3_desc2') }}
               </p>
             </div>
           </div>

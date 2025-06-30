@@ -5,6 +5,7 @@ namespace App\Livewire\Groups;
 use App\Models\User;
 use App\Models\Group;
 use Livewire\Component;
+use App\Models\GroupType;
 use App\Models\GroupUser;
 use App\Livewire\Forms\GroupForm;
 use App\Notifications\InviteUser;
@@ -56,6 +57,7 @@ class Edit extends Component
     {
         $group = Group::find($this->form->groupModel->id);
         $users = $group->users;
+        $group_types = GroupType::all();
 
         if (Group::where('id', '=', $this->form->groupModel->id)->where('owner_user_id','=',Auth::Id())->count() === 0)
         {
@@ -64,7 +66,7 @@ class Edit extends Component
             $groupOwner = true;
         }
 
-        return view('livewire.group.edit', compact('group', 'users', 'groupOwner'));
+        return view('livewire.group.edit', compact('group', 'users', 'groupOwner', 'group_types'));
     }
 
 

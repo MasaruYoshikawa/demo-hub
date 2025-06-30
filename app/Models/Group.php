@@ -39,4 +39,8 @@ class Group extends Model
         return $this->belongsToMany(\App\Models\Song::class);
     }
 
+    public function group_types()
+    {
+        return $this->belongsTo(\App\Models\GroupType::class, 'group_type', 'id');
+    }
 }

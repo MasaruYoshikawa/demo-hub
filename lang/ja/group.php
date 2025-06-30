@@ -20,6 +20,7 @@ return [
     'addgroup' => 'グループ追加',
     'member' => 'メンバー',
     'emailaddress' => 'メールアドレス',
+    'grouptype' => 'グループタイプ',
 
     //index
     'title' => 'グループ',

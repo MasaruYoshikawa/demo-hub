@@ -13,7 +13,8 @@ return [
     |
     */
 
-    'menu' => 'Menu',
+    'artistMenu' => 'Artist Menu',
+    'listnerMenu' => 'Listner Menu',
     'dashboard' => 'DashBoard',
     'song' => 'Song',
     'demo' => 'Demo',

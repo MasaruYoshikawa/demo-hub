@@ -8,6 +8,7 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Password;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Mail;
+use App\Http\Middleware\SongReadable;
 use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TnsController;
@@ -45,6 +46,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/demos/create/{songid}', \App\Livewire\Demos\Create::class)->name('demos.create');
     Route::get('/demos/show/{demo}', \App\Livewire\Demos\Show::class)->name('demos.show');
     Route::get('/demos/update/{demo}', \App\Livewire\Demos\Edit::class)->name('demos.edit');
+    Route::get('/demos/listener/show/{demo}', \App\Livewire\Demos\ShowListener::class)->name('demos.listener.show');
 });
 
 Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
@@ -52,6 +54,8 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/songs/create', \App\Livewire\Songs\Create::class)->name('songs.create');
     Route::get('/songs/show/{song}', \App\Livewire\Songs\Show::class)->name('songs.show')->middleware(SongAccessible::class);
     Route::get('/songs/update/{song}', \App\Livewire\Songs\Edit::class)->name('songs.edit')->middleware(SongAccessible::class);
+    Route::get('/songs/listener', \App\Livewire\Songs\IndexListener::class)->name('songs.listener.index');
+    Route::get('/songs/listener/show/{song}', \App\Livewire\Songs\ShowListener::class)->name('songs.listener.show')->middleware(SongReadable::class);
 });
 
 Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
@@ -59,6 +63,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/groups/create', \App\Livewire\Groups\Create::class)->name('groups.create');
     Route::get('/groups/show/{group}', \App\Livewire\Groups\Show::class)->name('groups.show')->middleware(GroupAccessible::class);
     Route::get('/groups/update/{group}', \App\Livewire\Groups\Edit::class)->name('groups.edit')->middleware(GroupAccessible::class);
+    Route::get('/groups/listener', \App\Livewire\Groups\Index::class)->name('groups.listener.index');
 });
 
 // Start Full Calender=================================================================

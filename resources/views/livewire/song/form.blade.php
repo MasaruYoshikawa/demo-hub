@@ -19,22 +19,3 @@
             @endif
         </div>
     </div>
-
-    {{-- <div class="flex justify-center items-center gap-4">
-
-        @if (isset($groups))
-            <select name="selectedGroup" id="selectedGroup"
-             class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                @foreach ($selectGroups as $selectGroup)
-                   <option value="{{ $selectGroup->group_name }}">{{$selectGroup->group_name}}</option>
-                @endforeach
-            </select>
-
-            <a href="{{route('songs.addgroup', $song->id)}}" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75
-                disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg px-4 inline-flex
-                text-black-500 bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 focus:outline-none dark:focus:ring-blue-80   [[data-flux-button-group]_&amp;]:border-e [:is([data-flux-button-group]>&amp;:last-child,_[data-flux-button-group]_:last-child>&amp;)]:border-e-0 [[data-flux-button-group]_&amp;]:border-zinc-200/80 dark:[[data-flux-button-group]_&amp;]:border-zinc-900/50" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target">
-                    グループ追加
-            </a>
-        @endif
-
-    </div> --}}

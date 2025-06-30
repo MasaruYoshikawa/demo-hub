@@ -21,6 +21,7 @@ return [
     'member' => 'Member',
     'emailaddress' => 'Email Address',
     'back' => 'Back',
+    'grouptype' => 'Group Type',
 
     //index
     'title' => 'Group',

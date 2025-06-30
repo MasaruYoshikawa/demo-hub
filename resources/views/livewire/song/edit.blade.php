@@ -71,8 +71,16 @@
                                 <div class="flex items-center gap-4">
                                 {{ __('song.joininggroup') }}
                                 </div>
-
-                        </th>
+                            </th>
+                            <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                <div class="flex items-center gap-4">
+                                {{ __('group.grouptype') }}
+                                </div>
+                            </th>
+                            <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                <div class="flex items-center gap-4">
+                                </div>
+                            </th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
@@ -81,6 +89,10 @@
                             <tr class="even:bg-gray-50" wire:key="{{ $group->id }}">
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                     <a wire:navigate href="{{ route('groups.show', $group->id) }}" class="text-gray-600 font-bold hover:text-gray-900 mr-2">{{ $group->group_name }}</a>
+                                </td>
+
+                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                    {{ $group->group_types->type_name }}
                                 </td>
 
                                 @if($songOwner)

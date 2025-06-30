@@ -12,19 +12,11 @@
                         <div class="flow-root">
 
                             <div class="max-w-xl py-2 align-middle space-y-2">
-
                                 <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
                                     {{ method_field('PATCH') }}
                                     @csrf
                                     @include('livewire.group.form')
                                 </form>
-
-                                <form method="POST" wire:submit="invitation" role="form" enctype="multipart/form-data">
-                                    {{ method_field('PATCH') }}
-                                    @csrf
-                                    @include('livewire.group.form_invitation')
-                                </form>
-
                             </div>
                         </div>
                     </div>
@@ -36,6 +28,15 @@
 
     <div class="flow-root">
         <div class="mt-8 overflow-x-auto">
+
+            <div class='w-150'>
+                <form method="POST" wire:submit="invitation" role="form" enctype="multipart/form-data">
+                    {{ method_field('PATCH') }}
+                    @csrf
+                    @include('livewire.group.form_invitation')
+                </form>
+            </div>
+
             <div class="inline-block min-w-full py-2 align-middle">
                 <table class="w-full divide-y divide-gray-300">
                     <thead>
