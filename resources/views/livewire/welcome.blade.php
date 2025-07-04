@@ -336,7 +336,7 @@
             <img src="{{ asset('storage/we12.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
         </div>
 
-                <div class="flex flex-wrap flex-col-reverse sm:flex-row">
+        <div class="flex flex-wrap flex-col-reverse sm:flex-row">
 
           <div class="w-full sm:w-1/2 p-6 mt-6">
             <div class="align-middle">
@@ -349,11 +349,37 @@
               <p class="text-gray-600 mb-8">
               {{ __('welcome.function3_desc2') }}
               </p>
+              {{-- <p class="text-gray-600 mb-8">
+              {{ __('welcome.function3_desc3') }}
+              </p> --}}
             </div>
           </div>
 
         <div class="w-full sm:w-1/2 p-6">
             <img src="{{ asset('storage/we13.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+        </div>
+
+        <div class="flex flex-wrap flex-col-reverse sm:flex-row">
+
+          <div class="w-full sm:w-1/2 p-6 mt-6">
+            <div class="align-middle">
+              <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
+                {{ __('welcome.function4_title') }}
+              </h3>
+              <p class="text-gray-600 mb-8">
+              {{ __('welcome.function4_desc1') }}
+              </p>
+              <p class="text-gray-600 mb-8">
+              {{ __('welcome.function4_desc2') }}
+              </p>
+              {{-- <p class="text-gray-600 mb-8">
+              {{ __('welcome.function4_desc3') }}
+              </p> --}}
+            </div>
+          </div>
+
+        <div class="w-full sm:w-1/2 p-6">
+            <img src="{{ asset('storage/we14.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
         </div>
 
           {{-- <div class="w-full sm:w-1/2 p-6 mt-6">
@@ -515,84 +541,51 @@
       </div>
     </section>
 
-    {{-- <section class="bg-white border-b py-8">
+    <section class="bg-white border-b py-8">
       <div class="container mx-auto flex flex-wrap pt-4 pb-12">
         <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
-          Title
+          {{ __('welcome.scene') }}
         </h2>
         <div class="w-full mb-4">
           <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
         </div>
         <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
           <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-            <a href="#" class="flex flex-wrap no-underline hover:no-underline">
-              <p class="w-full text-gray-600 text-xs md:text-sm px-6">
-                xGETTING STARTED
-              </p>
               <div class="w-full font-bold text-xl text-gray-800 px-6">
-                Lorem ipsum dolor sit amet.
+                {{ __('welcome.scene1_title') }}
               </div>
               <p class="text-gray-800 text-base px-6 mb-5">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.
+                {{ __('welcome.scene1_desc11') }}<br /><br />{{ __('welcome.scene1_desc12') }}
               </p>
-            </a>
-          </div>
-          <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-            <div class="flex items-center justify-start">
-              <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                Action
-              </button>
-            </div>
           </div>
         </div>
         <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
           <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-            <a href="#" class="flex flex-wrap no-underline hover:no-underline">
-              <p class="w-full text-gray-600 text-xs md:text-sm px-6">
-                xGETTING STARTED
-              </p>
               <div class="w-full font-bold text-xl text-gray-800 px-6">
-                Lorem ipsum dolor sit amet.
+                {{ __('welcome.scene2_title') }}
               </div>
               <p class="text-gray-800 text-base px-6 mb-5">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.
+                {{ __('welcome.scene2_desc11') }}<br /><br />{{ __('welcome.scene2_desc12') }}
               </p>
-            </a>
           </div>
-          <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-            <div class="flex items-center justify-center">
-              <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                Action
-              </button>
-            </div>
-          </div>
+
         </div>
         <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
           <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-            <a href="#" class="flex flex-wrap no-underline hover:no-underline">
-              <p class="w-full text-gray-600 text-xs md:text-sm px-6">
-                xGETTING STARTED
-              </p>
               <div class="w-full font-bold text-xl text-gray-800 px-6">
-                Lorem ipsum dolor sit amet.
+                {{ __('welcome.scene3_title') }}
               </div>
               <p class="text-gray-800 text-base px-6 mb-5">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo posuere et sit amet ligula.
+                {{ __('welcome.scene3_desc11') }}<br /><br />{{ __('welcome.scene3_desc12') }}
               </p>
-            </a>
           </div>
-          <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-            <div class="flex items-center justify-end">
-              <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                Action
-              </button>
-            </div>
-          </div>
+
         </div>
       </div>
-    </section> --}}
+    </section>
 
-    <section class="bg-gray-100 py-8">
+    {{-- <section class="bg-gray-100 py-8">
+
       <div class="container mx-auto px-2 pt-4 pb-12 text-gray-800">
         <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
           {{ __('welcome.plan_title') }}
@@ -656,7 +649,7 @@
             <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
               <div class="w-full pt-6 text-4xl font-bold text-center">
                 {{ __('welcome.plan_Standard_price') }}
-                {{-- <span class="text-base">/ 1ユーザー</span> --}}
+                <span class="text-base">/ 1ユーザー</span>
               </div>
               <div class="flex items-center justify-center">
                 <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
@@ -680,35 +673,10 @@
               </div>
             </div>
           </div>
-
-          {{-- <div class="flex flex-col w-5/6 lg:w-1/4 mx-auto lg:mx-0 rounded-none lg:rounded-l-lg bg-white mt-4">
-            <div class="flex-1 bg-white text-gray-600 rounded-t rounded-b-none overflow-hidden shadow">
-              <div class="p-8 text-3xl font-bold text-center border-b-4">
-                プロ（追加予定）
-              </div>
-              <ul class="w-full text-center text-sm">
-                <li class="border-b py-4">未定</li>
-                <li class="border-b py-4">未定</li>
-                <li class="border-b py-4">未定</li>
-                <li class="border-b py-4">未定</li>
-              </ul>
-            </div>
-            <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-              <div class="w-full pt-6 text-3xl text-gray-600 font-bold text-center">
-                未定
-                <span class="text-base">/ per user</span>
-              </div>
-              <div class="flex items-center justify-center">
-                <button class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                  Sign Up
-                </button>
-              </div>
-            </div> --}}
-
           </div>
         </div>
       </div>
-    </section>
+    </section> --}}
 
     <!-- Change the colour #f8fafc to match the previous section colour -->
     <svg class="wave-top" viewBox="0 0 1439 147" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
