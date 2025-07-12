@@ -19,7 +19,9 @@
 <div class="py-5 overflow-hidden bg-white sm:py-5">
 
     <div class="px-6 mx-auto border border-gray-200 rounded-lg shadow-sm max-w-7xl lg:px-8 ">
-
+        <div class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-base">
+            <a href="/changeToEN" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Demohub Top Page</a>
+        </div>
         <div class="py-5 ">
             <ul class="space-y-4 text-gray-500 list-disc list-inside dark:text-gray-400">
                 <li class="font-semibold">
@@ -40,149 +42,149 @@
 
             <div class="grid max-w-2xl grid-cols-1 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
                 <div class="lg:max-w-lg">
-                    <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. 楽曲メニューを選択して、楽曲追加ボタンをクリックします。</p>
+                    <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. Select the Song menu and click the Add Song button.</p>
                 </div>
                 <div class="col-span-3">
-                    <img src="{{ asset('storage/ss11.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                    <img src="{{ asset('storage/ss11en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
                 </div>
             </div>
 
             <div class="grid max-w-2xl grid-cols-1 py-6 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
                 <div class="lg:max-w-lg">
-                    <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. 曲名を入れて、追加ボタンをクリックします。</p>
+                    <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. Enter the song name and optionally enter the Estimate completion date and click the Add button.</p>
                 </div>
                 <div class="col-span-3">
-                    <img src="{{ asset('storage/ss12.png')}}" alt="screenshot" class="w-[30rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="500" height="200">
+                    <img src="{{ asset('storage/ss12en.png')}}" alt="screenshot" class="w-[30rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="500" height="200">
                 </div>
             </div>
 
             <div class="grid max-w-2xl grid-cols-1 py-6 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
                 <div class="lg:max-w-lg">
-                    <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">3. 楽曲が追加されます。</p>
+                    <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">3. The song will be added.</p>
                 </div>
                 <div class="col-span-3">
-                    <img src="{{ asset('storage/ss13.png')}}" alt="screenshot" class="w-[30rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="500" height="200">
+                    <img src="{{ asset('storage/ss13en.png')}}" alt="screenshot" class="w-[30rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="500" height="200">
                 </div>
             </div>
         </div>
 
         <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
 
-        <p id="step2" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">デモの追加</p>
+        <p id="step2" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">Add Demo</p>
 
         <div class="grid max-w-2xl grid-cols-1 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. デモを追加したい楽曲をクリックして、デモ追加ボタンを押します。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. Click on the song you want to add a demo to and press the Add Demo button.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss21.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss21en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. デモ名を入力して、作成したデモファイルを添付し、追加をクリックします。</p>
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold ">添付可能なファイルは以下。mp3,aac,mp4,m4a,flac,wma,aiff,alac最大ファイルサイズ容量は10MBです。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. Enter a name for your demo, attach the demo file you created, and click Add.</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold ">The following files can be attached: mp3, aac, mp4, m4a, flac, wma, aiff, alac. The maximum file size is 10MB.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss22.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss22en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">3. デモが追加されます。Play Demoをクリックすると別タブにて添付したファイルが再生されます。</p>
-                <p class="mt-6 text-gray-600 text-lg/8">※お使いのブラウザによって再生時の動作が異なる可能性があります。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">3. A demo will be added. Click Play Demo to play the attached file in a separate tab.</p>
+                <p class="mt-6 text-gray-600 text-lg/8">*Music Play behavior may vary depending on the browser you are using.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss23.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss23en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
 
-        <p id="step3" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">グループの追加</p>
+        <p id="step3" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">Add Group</p>
 
         <div class="grid max-w-2xl grid-cols-1 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. グループメニューを選択して、グループ追加ボタンをクリックします。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. Select the Groups menu and click the Add Group button.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss31.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss31en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. グループ名を入力して、追加ボタンをクリックします。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. Enter the group name and choose group type, then click the Add button.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss32.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss32en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">3. 追加されたグループ名をクリックします。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">3. Click on the name of the group that was added.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss33.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss33en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">4. グループに追加したいメンバーのメールアドレスを入力して、ユーザー招待をクリックします。</p>
-                <p class="mt-6 text-gray-600 text-lg/8 ">※デモハブに存在するアカウントのメールアドレスのみ指定可能です。もし指定できない場合、メンバーにデモハブアカウントの作成を依頼してください。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">4. Select group and enter the email address of the person you want to add to the group and click Invite Member.</p>
+                <p class="mt-6 text-gray-600 text-lg/8 ">*Only email addresses of accounts that exist in the Demo Hub can be specified. If you cannot specify one, please ask a member to create a Demo Hub account.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss34.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss34en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">5. メンバーが参加待ちの状態で追加されます。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">5. The member will be added in a waiting for join state.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss35.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss35en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
 
-        <p id="step4" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">デモの共有</p>
+        <p id="step4" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">Share Demo</p>
 
         <div class="grid max-w-2xl grid-cols-1 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. 楽曲メニューから、共有したい楽曲を選択して、選択ボックスの中から、共有したいグループを選択し、グループ追加をクリックします。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. From the song menu, select the song you want to share, select the group you want to share it with from the selection box, and click Add to Group.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss41.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss41en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 py-10 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. 参加グループにグループが追加されます。</p>
-                <p class="mt-6 text-gray-600 text-lg/8">こちらの例ではタローズに参加しているメンバー全員が、スローモーションという楽曲のデモを再生、追加することが出来るようになります。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">2. The group will be added to your participating groups.</p>
+                <p class="mt-6 text-gray-600 text-lg/8">In this example, all members of Taro's will be able to play and add the demo of the song Slow Motion.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss42.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss42en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
 
         <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
 
-        <p id="step5" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">グループへの参加（他メンバー）</p>
+        <p id="step5" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">Joining a group (other members)</p>
 
         <div class="grid max-w-2xl grid-cols-1 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
             <div class="lg:max-w-lg">
-                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. ログインした後のダッシュボードの画面で、現在招待されているグループが表示されます。</p>
-                <p class="mt-6 text-gray-600 text-lg/8"> 参加するをクリックすると、グループ内で共有されているデモを再生、追加できます。</p>
+                <p class="mt-6 text-gray-600 text-lg/8 first-letter:font-bold first-letter:text-green-600">1. Once you've logged in, the dashboard screen will show you the groups you're currently invited to.</p>
+                <p class="mt-6 text-gray-600 text-lg/8">Click Join to play and add to the demos shared in the group.</p>
             </div>
             <div class="col-span-3">
-                <img src="{{ asset('storage/ss51.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+                <img src="{{ asset('storage/ss51en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
         </div>
         {{-- <div class="grid max-w-2xl grid-cols-1 py-4 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">

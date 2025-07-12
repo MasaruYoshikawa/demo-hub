@@ -97,11 +97,12 @@ Route::middleware(['auth', 'verified','setlocale'])->group(function() {
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');
 
 Route::get('/instruction', function () {
-    if(App::currentLocale() == 'ja')
+
+    if(session('applocale') == 'en')
     {
-        return view('livewire.instruction');
-    }else{
         return view('livewire.instruction_en');
+    }else{
+        return view('livewire.instruction');
     }
 })->name('instruction');
 

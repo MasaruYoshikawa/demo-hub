@@ -9,6 +9,7 @@ use App\Models\GroupType;
 use App\Models\GroupUser;
 use App\Livewire\Forms\GroupForm;
 use App\Notifications\InviteUser;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 
@@ -46,7 +47,12 @@ class Edit extends Component
             }
 
             Notification::route('mail', $register_user->email)->notify(new InviteUser($user,$group_name));
-            session()->flash('invitaion_message', '送信が完了しました。');
+
+            if (App::isLocale('en')) {
+                session()->flash('invitaion_message', 'Invitaion Sent');
+            }else{
+                session()->flash('invitaion_message', '送信が完了しました。');
+            }
 
         }
 

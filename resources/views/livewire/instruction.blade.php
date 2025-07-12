@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Instruction</title>
+        <title>デモハブ - 操作方法</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -19,7 +19,7 @@
 <div class="overflow-hidden bg-white py-5 sm:py-5">
 
     <div class="mx-auto max-w-7xl px-6 lg:px-8 border border-gray-200 rounded-lg shadow-sm ">
-
+        <div class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-base"><a href="/" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">デモハブ トップページ</a></div>
         <div class="py-5 ">
             <ul class="space-y-4 text-gray-500 list-disc list-inside dark:text-gray-400">
                 <li class="font-semibold">

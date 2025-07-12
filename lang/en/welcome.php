@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Demo-Hub | platform for music composer',
-    'bodyHead' => 'Demo-Hub',
+    'bodyHead' => 'Demo-Hub Simple web site for sharing demo songs',
     'mainPrefix' => 'New platform for sharing demo songs',
     'main' => 'Making music even more fun and convenient',
     'mainSuffix' => 'It allows you to share demos, get feedback from members, and manage the schedule for your group all at once.',
