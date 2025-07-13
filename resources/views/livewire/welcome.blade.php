@@ -579,9 +579,38 @@
                 {{ __('welcome.scene3_desc11') }}<br /><br />{{ __('welcome.scene3_desc12') }}
               </p>
           </div>
-
         </div>
-      </div>
+        <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
+          <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
+              <div class="w-full font-bold text-xl text-gray-800 px-6">
+                {{ __('welcome.scene4_title') }}
+              </div>
+              <p class="text-gray-800 text-base px-6 mb-5">
+                {{ __('welcome.scene4_desc11') }}<br /><br />{{ __('welcome.scene4_desc12') }}
+              </p>
+          </div>
+        </div>
+        <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
+          <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
+              <div class="w-full font-bold text-xl text-gray-800 px-6">
+                {{ __('welcome.scene5_title') }}
+              </div>
+              <p class="text-gray-800 text-base px-6 mb-5">
+                {{ __('welcome.scene5_desc11') }}<br /><br />{{ __('welcome.scene5_desc12') }}
+              </p>
+          </div>
+        </div>
+        <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
+          <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
+              <div class="w-full font-bold text-xl text-gray-800 px-6">
+                {{ __('welcome.scene6_title') }}
+              </div>
+              <p class="text-gray-800 text-base px-6 mb-5">
+                {{ __('welcome.scene6_desc11') }}<br /><br />{{ __('welcome.scene6_desc12') }}
+              </p>
+          </div>
+        </div>
+    </div>
     </section>
 
     {{-- <section class="bg-gray-100 py-8">
@@ -756,7 +785,7 @@
                     l3.941-1.59L25.114,1.59L29.057,0v8.4v11.817C29.303,21.729,27.941,23.656,25.705,24.796z"/>
             </g>
             </svg>
-            {{ __('welcome.bodyHead') }}
+            {{ __('welcome.bodyFoot') }}
             </a>
           </div>
 
