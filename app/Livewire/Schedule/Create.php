@@ -38,43 +38,49 @@ class Create extends Component
 
     }
 
-        public function save()
-        {
+    public function save()
+    {
+        $group_id = $this->group;
 
-            $group_id = $this->group;
+        // Authorize that user belongs to the group
+        $isMember = GroupUser::where('user_id', '=', Auth::id())
+            ->where('group_id', '=', $group_id)
+            ->where('tentative', '<>', true)
+            ->exists();
 
-            $item = new Schedule();
-            $item->group_id = $group_id;
-            $item->user_id = Auth::id();
-            $item->title = $this->title;
-
-            if(is_null($this->startTime))
-            {
-                $startTime = '00:00:00';
-            }else{
-                $startTime = $this->startTime . ':00';
-            }
-
-            $item->start = $this->start . ' ' . $startTime;
-
-            if(is_null($this->endTime))
-            {
-                $endTime = '00:00:00';
-            }else{
-                $endTime = $this->endTime . ':00';
-            }
-
-            if(!is_null($this->startTime) Or !is_null($this->startTime)){
-                $item->end = $this->end . ' ' . $endTime;
-            }
-
-            // $item->description = $this->description;
-
-            $item->color = $this->color;
-            $item->save();
-
-            session()->flash('schedule_added', 'スケジュールを追加しました。');
-
+        if (!$isMember) {
+            abort(403, 'Unauthorized action.');
         }
+
+        $item = new Schedule();
+        $item->group_id = $group_id;
+        $item->user_id = Auth::id();
+        $item->title = $this->title;
+
+        if (is_null($this->startTime)) {
+            $startTime = '00:00:00';
+        } else {
+            $startTime = $this->startTime . ':00';
+        }
+
+        $item->start = $this->start . ' ' . $startTime;
+
+        if (is_null($this->endTime)) {
+            $endTime = '00:00:00';
+        } else {
+            $endTime = $this->endTime . ':00';
+        }
+
+        if (!is_null($this->startTime) || !is_null($this->endTime)) {
+            $item->end = $this->end . ' ' . $endTime;
+        }
+
+        // $item->description = $this->description;
+
+        $item->color = $this->color;
+        $item->save();
+
+        session()->flash('schedule_added', 'スケジュールを追加しました。');
+    }
 
 }

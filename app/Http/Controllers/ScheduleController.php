@@ -31,28 +31,29 @@ class ScheduleController extends Controller
 
     public function deleteEvent($id)
     {
-        $schedule = Schedule::findOrFail($id);
+        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
+        $schedule = Schedule::whereIn('group_id', $groupIDs)->findOrFail($id);
         $schedule->delete();
 
-        // $groupuser = GroupUser::where('user_id', '=', Auth::id())
-        // ->where('tentative', '<>', true)
-        // ->first();
-
-        // $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
-        // ->get();
-
-        // $schedules = Schedule::where('group_id', '=', $id)->get();
-
-        // dd('a');
-        // return view('livewire.schedule.index', compact('groupuser', 'selectGroups', 'schedules'));
-
         return response()->json(['message' => 'Event deleted successfully']);
-
     }
 
     public function update(Request $request, $id)
     {
-        $schedule = Schedule::findOrFail($id);
+        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
+        $schedule = Schedule::whereIn('group_id', $groupIDs)->findOrFail($id);
+
+        if ($request->has('title')) {
+            $schedule->update([
+                'title' => $request->input('title'),
+                'description' => $request->input('description'),
+                'color' => $request->input('color'),
+                'start' => Carbon::parse($request->input('start'))->setTimezone('UTC'),
+                'end' => $request->input('end') ? Carbon::parse($request->input('end'))->setTimezone('UTC') : null,
+            ]);
+
+            return response()->json(['message' => 'Event updated successfully']);
+        }
 
         $schedule->update([
             'start' => Carbon::parse($request->input('start_date'))->setTimezone('UTC'),
@@ -64,7 +65,8 @@ class ScheduleController extends Controller
 
     public function resize(Request $request, $id)
     {
-        $schedule = Schedule::findOrFail($id);
+        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
+        $schedule = Schedule::whereIn('group_id', $groupIDs)->findOrFail($id);
 
         $newEndDate = Carbon::parse($request->input('end_date'))->setTimezone('UTC');
         $schedule->update(['end' => $newEndDate]);
@@ -75,8 +77,11 @@ class ScheduleController extends Controller
     public function search(Request $request)
     {
         $searchKeywords = $request->input('title');
+        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
 
-        $matchingEvents = Schedule::where('title', 'like', '%' . $searchKeywords . '%')->get();
+        $matchingEvents = Schedule::whereIn('group_id', $groupIDs)
+            ->where('title', 'like', '%' . $searchKeywords . '%')
+            ->get();
 
         return response()->json($matchingEvents);
     }

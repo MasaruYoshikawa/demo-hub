@@ -114,7 +114,7 @@ Route::get('/privacypolicysendmail', function(Request $request){
 
     $body = $request->input('email') . ' - ' . $request->input('body');
     $subject = $request->input('subject');
-    Mail::to('demohub.composer@gmail.com')->queue(new SendToGroup($body, $subject));
+    Mail::to(config('app.admin_email'))->queue(new SendToGroup($body, $subject));
     return view('livewire.privacypolicy');
 
 })->name('privacypolicy.sendmail');
@@ -126,7 +126,7 @@ Route::get('/inquiryNoAuth', function() {
 Route::get('/inquiryNoAuthsendmail', function(Request $request){
     $body = $request->input('email') . ' - ' . $request->input('body');
     $subject = $request->input('subject');
-    Mail::to('demohub.composer@gmail.com')->queue(new SendToGroup($body, $subject));
+    Mail::to(config('app.admin_email'))->queue(new SendToGroup($body, $subject));
     session()->flash('message', '送信が完了しました。');
     return view('livewire.inquiryNoAuth');
 })->name('inquiryNoAuth.sendmail');

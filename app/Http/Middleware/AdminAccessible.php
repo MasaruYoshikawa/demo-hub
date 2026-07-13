@@ -20,9 +20,9 @@ class AdminAccessible
     public function handle(Request $request, Closure $next): Response
     {
 
-        $user = User::where('id', '=' , Auth::id())->first();
+        $user = Auth::user();
 
-        if($user->email != 'demohub.composer@gmail.com'){
+        if (!$user || $user->email !== config('app.admin_email')) {
             return redirect('/dashboard');
         }
 

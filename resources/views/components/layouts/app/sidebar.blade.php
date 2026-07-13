@@ -32,7 +32,7 @@
             <flux:spacer />
 
             <flux:navlist variant="outline">
-                @if(Auth::user()->email == 'demohub.composer@gmail.com')
+                @if(Auth::user()->email === config('app.admin_email'))
                     <flux:navlist.item icon="folder-git-2" :href="route('admin')" :current="request()->routeIs('admin')" wire:navigate>{{ __('sidebar.admin') }}</flux:navlist.item>
                 @endif
                 <flux:navlist.item icon="folder-git-2" :href="route('inquiry.index')" :current="request()->routeIs('inquiry.index')" wire:navigate>{{ __('sidebar.inquiry') }}</flux:navlist.item>

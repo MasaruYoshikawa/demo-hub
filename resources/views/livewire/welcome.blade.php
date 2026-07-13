@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>
-      {{ __('welcome.title') }}  </title>
+      {{ __('welcome.title') }}
+    </title>
     <meta name="description" content="Simple landind page" />
     <meta name="keywords" content="" />
     <meta name="author" content="" />
@@ -100,39 +101,41 @@
       <div class="container px-3 mx-auto flex flex-wrap flex-col md:flex-row items-center">
         <!--Left Col-->
         <div class="flex flex-col w-full md:w-2/5 justify-center items-start text-center md:text-left">
-          <p class="uppercase tracking-loose w-full">{{ __('welcome.mainPrefix') }}</p>
-          <h1 class="my-4 text-5xl font-bold leading-tight">
-            {{ __('welcome.main') }}
-          </h1>
-          <p class="leading-normal text-2xl mb-8">
-            {{ __('welcome.mainSuffix') }}
-          </p>
 
-        <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
-            <button class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                @if (Route::has('login'))
-                    <nav class="flex items-center justify-end gap-4">
-                        @auth
-                            <a href="{{ route('dashboard') }}">
-                                Dashboard
-                            </a>
-                        @else
-                            @if (Route::has('register'))
-                                <a href="{{ route('register') }}">
-                                    {{ __('welcome.register') }}
+            <p class="uppercase tracking-loose w-full">{{ __('welcome.mainPrefix') }}</p>
+            <h1 class="my-4 text-5xl font-bold leading-tight">
+            {{ __('welcome.main') }}
+            </h1>
+            <p class="leading-normal text-2xl mb-8">
+            {{ __('welcome.mainSuffix') }}
+            </p>
+
+            <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
+                <button class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                    @if (Route::has('login'))
+                        <nav class="flex items-center justify-end gap-4">
+                            @auth
+                                <a href="{{ route('dashboard') }}">
+                                    Dashboard
                                 </a>
-                            @endif
-                        @endauth
-                    </nav>
-                @endif
-            </button>
-        </div>
+                            @else
+                                @if (Route::has('register'))
+                                    <a href="{{ route('register') }}">
+                                        {{ __('welcome.register') }}
+                                    </a>
+                                @endif
+                            @endauth
+                        </nav>
+                    @endif
+                </button>
+            </div>
 
         </div>
         <!--Right Col-->
         <div class="w-full md:w-3/5 py-6 text-center">
           <img class="w-full md:w-4/5 z-50" src="{{ asset('/storage/welcome_main.png')}}" />
         </div>
+
       </div>
     </div>
     <div class="relative -mt-12 lg:-mt-24">

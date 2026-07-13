@@ -30,7 +30,7 @@ class Index extends Component
         $subject = $this->subject;
         $body = $this->body;
 
-        Mail::to('cory20th@gmail.com')->send(new SendToGroup($body . ' mail address:' . $email, $subject));
+        Mail::to(config('app.admin_email'))->send(new SendToGroup($body . ' mail address:' . $email, $subject));
         return 'sent successfully';
 
     }

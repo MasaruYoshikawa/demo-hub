@@ -27,18 +27,14 @@ class Edit extends Component
 
     public function addComment()
     {
-
         $comment = $this->form->comment;
         Comment::create(['comment' => $comment, 'demo_id' => $this->form->demo_id, 'user_id' => Auth::Id()]);
-        return view('livewire.demo.edit');
-
+        $this->form->comment = '';
     }
 
     public function commentDelete($commentId)
     {
-        $comment = $this->form->comment;
         Comment::where('id', '=', $commentId)->delete();
-        return view('livewire.demo.edit');
     }
 
     public function render()

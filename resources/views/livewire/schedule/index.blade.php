@@ -28,12 +28,14 @@
                             <div>
                                 <select required wire:model="selectedGroupID" name="selectedGroupID" id="selectedGroupID"
                                     class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                                    <option value="">{{ $groupuser->groups->group_name }}</option>>
-                                    @foreach ($selectGroups as $selectGroup)
-                                        @if($groupuser->groups->group_name != $selectGroup->group_name)
-                                            <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
-                                        @endif
-                                    @endforeach
+                                    @if ($groupuser)
+                                        <option value="">{{ $groupuser->groups->group_name }}</option>>
+                                        @foreach ($selectGroups as $selectGroup)
+                                            @if($groupuser->groups->group_name != $selectGroup->group_name)
+                                                <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
+                                            @endif
+                                        @endforeach
+                                    @endif
                                 </select>
                             </div>
 
@@ -91,7 +93,61 @@
 
                 <div class="card">
                     <div class="card-body">
-                        <div id="calendar" style="width: 80%;height:80%"></div>
+                        <div id="calendar" style="width: 100%; min-height: 600px;"></div>
+                    </div>
+                </div>
+
+                <!-- Edit Schedule Modal -->
+                <div id="editScheduleModal" class="fixed inset-0 flex items-center justify-center hidden bg-black/50" style="z-index: 99999;">
+                    <div class="w-full max-w-md p-6 bg-white rounded-lg shadow-lg dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-zinc-900 dark:text-white">{{ __('schedule.edit') }}</h3>
+                            <button type="button" id="closeEditModal" class="text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-white text-xl font-bold">&times;</button>
+                        </div>
+                        <form id="editScheduleForm">
+                            <input type="hidden" id="editScheduleId">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="editTitle" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ __('schedule.schedule') }}</label>
+                                    <input type="text" id="editTitle" required class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="editDescription" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ __('schedule.description') }}</label>
+                                    <textarea id="editDescription" class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="editStartDate" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">開始日</label>
+                                        <input type="date" id="editStartDate" required class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label for="editStartTime" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">開始時間</label>
+                                        <input type="time" id="editStartTime" class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="editEndDate" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">終了日</label>
+                                        <input type="date" id="editEndDate" required class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label for="editEndTime" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">終了時間</label>
+                                        <input type="time" id="editEndTime" class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="editColor" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ __('schedule.color') }}</label>
+                                    <input type="color" id="editColor" class="w-full mt-1 p-1 h-10 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800">
+                                </div>
+                            </div>
+                            <div class="mt-6 flex justify-between space-x-3">
+                                <button type="button" id="deleteScheduleBtn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg">{{ __('schedule.delete') == 'schedule.delete' ? '削除' : __('schedule.delete') }}</button>
+                                <div class="flex space-x-3">
+                                    <button type="button" id="cancelEditModal" class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg">キャンセル</button>
+                                    <button type="submit" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg">保存</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
@@ -107,6 +163,13 @@
     {{-- {{ $schedules }} --}}
 
 <script type="text/javascript">
+    function initCalendar() {
+        if (typeof jQuery === 'undefined' || typeof FullCalendar === 'undefined') {
+            setTimeout(initCalendar, 50);
+            return;
+        }
+
+        var $ = jQuery;
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -114,18 +177,18 @@
         });
 
         var calendarEl = document.getElementById('calendar');
-        var events = [];
+        if (calendarEl && !calendarEl.classList.contains('fc')) {
+            var events = [];
+            var value = {!! json_encode($schedules) !!};
 
-        var value = {!! json_encode($schedules) !!};
-
-        var calendar = new FullCalendar.Calendar(calendarEl, {
-            headerToolbar: {
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,timeGridDay'
-            },
-            locale: 'ja',
-                            buttonText: {
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                locale: 'ja',
+                buttonText: {
                     prev:     '<',
                     next:     '>',
                     prevYear: '<<',
@@ -136,118 +199,196 @@
                     day:      '日',
                     list:     '一覧'
                 },
-            initialView: 'dayGridMonth',
-            timeZone: 'Asia/Tokyo',
-            events: value,
-            // events: '/events',
-            editable: true,
-            businessHours: true,
+                initialView: 'dayGridMonth',
+                timeZone: 'Asia/Tokyo',
+                events: value,
+                // events: '/events',
+                editable: true,
+                businessHours: true,
 
-            // Deleting The Event
-            eventContent: function(info) {
-                var eventTitle = info.event.title;
-                var eventElement = document.createElement('div');
-                eventElement.innerHTML = '<span style="cursor: pointer;">❌</span> ' + eventTitle;
 
-                eventElement.querySelector('span').addEventListener('click', function() {
-                    if (confirm("削除してもよろしいですか?")) {
-                        var eventId = info.event.id;
-                        $.ajax({
-                            method: 'get',
-                            url: '/schedule/delete/' + eventId,
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            success: function(response) {
-                                eventElement.remove()
-                                console.log('Event deleted successfully.');
-                                // calendar.refetchEvents(); // Refresh events after deletion
-                            },
-                            error: function(error) {
-                                console.error('Error deleting event:', error);
-                            }
-                        });
+
+                eventClick: function(info) {
+                    var event = info.event;
+                    document.getElementById('editScheduleId').value = event.id;
+                    document.getElementById('editTitle').value = event.title;
+                    document.getElementById('editDescription').value = event.extendedProps.description || '';
+
+                    if (event.start) {
+                        var startLocal = new Date(event.start.getTime() - event.start.getTimezoneOffset() * 60000);
+                        document.getElementById('editStartDate').value = startLocal.toISOString().slice(0, 10);
+                        document.getElementById('editStartTime').value = event.allDay ? '' : startLocal.toISOString().slice(11, 16);
                     }
-                });
-                return {
-                    domNodes: [eventElement]
-                };
-            },
+                    if (event.end) {
+                        var endLocal = new Date(event.end.getTime() - event.end.getTimezoneOffset() * 60000);
+                        document.getElementById('editEndDate').value = endLocal.toISOString().slice(0, 10);
+                        document.getElementById('editEndTime').value = event.allDay ? '' : endLocal.toISOString().slice(11, 16);
+                    } else {
+                        document.getElementById('editEndDate').value = document.getElementById('editStartDate').value;
+                        document.getElementById('editEndTime').value = '';
+                    }
 
-            // Drag And Drop
+                    document.getElementById('editColor').value = event.backgroundColor || '#f6b73c';
+                    document.getElementById('editScheduleModal').classList.remove('hidden');
+                },
 
-            eventDrop: function(info) {
-                var eventId = info.event.id;
-                var newStartDate = info.event.start;
-                var newEndDate = info.event.end || newStartDate;
-                var newStartDateUTC = newStartDate.toISOString().slice(0, 10);
-                var newEndDateUTC = newEndDate.toISOString().slice(0, 10);
+                // Drag And Drop
+
+                eventDrop: function(info) {
+                    var eventId = info.event.id;
+                    var newStartDate = info.event.start;
+                    var newEndDate = info.event.end || newStartDate;
+                    var newStartDateUTC = newStartDate.toISOString().slice(0, 10);
+                    var newEndDateUTC = newEndDate.toISOString().slice(0, 10);
+
+                    $.ajax({
+                        method: 'post',
+                        url: `/schedule/${eventId}`,
+                        data: {
+                            '_token': "{{ csrf_token() }}",
+                            start_date: newStartDateUTC,
+                            end_date: newEndDateUTC,
+                        },
+                        success: function() {
+                            console.log('Event moved successfully.');
+                        },
+                        error: function(error) {
+                            console.error('Error moving event:', error);
+                        }
+                    });
+                },
+
+                // Event Resizing
+                eventResize: function(info) {
+                    var eventId = info.event.id;
+                    var newEndDate = info.event.end;
+                    var newEndDateUTC = newEndDate.toISOString().slice(0, 10);
+
+                    $.ajax({
+                        method: 'post',
+                        url: `/schedule/${eventId}/resize`,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data: {
+                            '_token': "{{ csrf_token() }}",
+                            end_date: newEndDateUTC
+                        },
+                        success: function() {
+                            console.log('Event resized successfully.');
+                        },
+                        error: function(error) {
+                            console.error('Error resizing event:', error);
+                        }
+                    });
+                },
+
+            });
+
+            calendar.render();
+
+            // Close edit modal listeners
+            document.getElementById('closeEditModal').addEventListener('click', function() {
+                document.getElementById('editScheduleModal').classList.add('hidden');
+            });
+            document.getElementById('cancelEditModal').addEventListener('click', function() {
+                document.getElementById('editScheduleModal').classList.add('hidden');
+            });
+            document.getElementById('editScheduleModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            // Delete event inside modal
+            document.getElementById('deleteScheduleBtn').addEventListener('click', function() {
+                var eventId = document.getElementById('editScheduleId').value;
+                if (confirm("削除してもよろしいですか?")) {
+                    $.ajax({
+                        method: 'get',
+                        url: '/schedule/delete/' + eventId,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            var event = calendar.getEventById(eventId);
+                            if (event) event.remove();
+                            document.getElementById('editScheduleModal').classList.add('hidden');
+                            alert("{{ __('schedule.deleted') }}");
+                        },
+                        error: function(error) {
+                            console.error('Error deleting event:', error);
+                        }
+                    });
+                }
+            });
+
+            // Submit edit form
+            document.getElementById('editScheduleForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                var eventId = document.getElementById('editScheduleId').value;
+                var title = document.getElementById('editTitle').value;
+                var description = document.getElementById('editDescription').value;
+                var startDate = document.getElementById('editStartDate').value;
+                var startTime = document.getElementById('editStartTime').value;
+                var endDate = document.getElementById('editEndDate').value;
+                var endTime = document.getElementById('editEndTime').value;
+                var color = document.getElementById('editColor').value;
+
+                var start = startDate + (startTime ? ' ' + startTime + ':00' : ' 00:00:00');
+                var end = endDate + (endTime ? ' ' + endTime + ':00' : ' 00:00:00');
 
                 $.ajax({
                     method: 'post',
                     url: `/schedule/${eventId}`,
-                    data: {
-                        '_token': "{{ csrf_token() }}",
-                        start_date: newStartDateUTC,
-                        end_date: newEndDateUTC,
-                    },
-                    success: function() {
-                        console.log('Event moved successfully.');
-                    },
-                    error: function(error) {
-                        console.error('Error moving event:', error);
-                    }
-                });
-            },
-
-            // Event Resizing
-            eventResize: function(info) {
-                var eventId = info.event.id;
-                var newEndDate = info.event.end;
-                var newEndDateUTC = newEndDate.toISOString().slice(0, 10);
-
-                $.ajax({
-                    method: 'post',
-                    url: `/schedule/${eventId}/resize`,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     data: {
-                        end_date: newEndDateUTC
+                        '_token': "{{ csrf_token() }}",
+                        title: title,
+                        description: description,
+                        start: start,
+                        end: end,
+                        color: color
                     },
                     success: function() {
-                        console.log('Event resized successfully.');
+                        alert("{{ __('schedule.saved') }}");
+                        location.reload();
                     },
                     error: function(error) {
-                        console.error('Error resizing event:', error);
+                        console.error('Error updating event:', error);
                     }
                 });
-            },
-
-        });
-
-        calendar.render();
-
-        document.getElementById('searchButton').addEventListener('click', function() {
-            var searchKeywords = document.getElementById('searchInput').value.toLowerCase();
-            filterAndDisplayEvents(searchKeywords);
-        });
-
-
-        function filterAndDisplayEvents(searchKeywords) {
-            $.ajax({
-                method: 'GET',
-                url: `/events/search?title=${searchKeywords}`,
-                success: function(response) {
-                    calendar.removeAllEvents();
-                    calendar.addEventSource(response);
-                },
-                error: function(error) {
-                    console.error('Error searching events:', error);
-                }
             });
-        }
 
+            var searchButtonEl = document.getElementById('searchButton');
+            if (searchButtonEl) {
+                searchButtonEl.addEventListener('click', function() {
+                    var searchKeywords = document.getElementById('searchInput').value.toLowerCase();
+                    filterAndDisplayEvents(searchKeywords);
+                });
+            }
+
+            function filterAndDisplayEvents(searchKeywords) {
+                $.ajax({
+                    method: 'GET',
+                    url: `/events/search?title=${searchKeywords}`,
+                    success: function(response) {
+                        calendar.removeAllEvents();
+                        calendar.addEventSource(response);
+                    },
+                    error: function(error) {
+                        console.error('Error searching events:', error);
+                    }
+                });
+            }
+        }
+    }
+
+    // Initialize calendar on load and on Livewire page transitions
+    document.addEventListener('DOMContentLoaded', initCalendar);
+    document.addEventListener('livewire:navigated', initCalendar);
 
         // Exporting Function
         // document.getElementById('exportButton').addEventListener('click', function() {

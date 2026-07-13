@@ -31,7 +31,7 @@ class mailsender extends Command
         $subject = 'title';
         $body = 'Testです。';
 
-        Mail::to('cory20th@gmail.com')->send(new SendToGroup($body, $subject));
+        Mail::to(config('app.admin_email'))->send(new SendToGroup($body, $subject));
         return 'sent successfully';
     }
 }

@@ -89,8 +89,5 @@ class Edit extends Component
         } else {
             GroupUser::where('group_id', '=', $group_id)->where('user_id', '=', $user_id)->delete();
         }
-
-        return view('livewire.demo.edit');
-
     }
 }

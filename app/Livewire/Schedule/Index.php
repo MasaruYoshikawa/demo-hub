@@ -24,8 +24,8 @@ class Index extends Component
         if(GroupUser::where('user_id', '=', Auth::id())->where('tentative', '<>', true)->count() == 0) {
             session()->flash('no_group', '所属しているグループがありません。');
 
-            $groupuser = '';
-            $selectGroups = '';
+            $groupuser = null;
+            $selectGroups = collect();
             $schedules = [];
 
         }else{

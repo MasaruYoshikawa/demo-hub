@@ -23,5 +23,9 @@ return [
     'color' => 'Color',
     'change' => 'Change',
     'back' => 'Back',
+    'edit' => 'Edit schedule',
+    'delete' => 'Delete',
+    'saved' => 'Schedule saved successfully.',
+    'deleted' => 'Schedule deleted successfully.',
 
 ];

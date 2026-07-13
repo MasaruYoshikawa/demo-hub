@@ -21,20 +21,18 @@ class Show extends Component
 
     public function render()
     {
+        $groupuser = GroupUser::where('group_id', '=', $this->group)
+            ->where('user_id', '=', Auth::id())
+            ->first();
 
-        $schedule = Schedule::find($this->group);
+        if (!$groupuser) {
+            return redirect('/dashboard');
+        }
 
-        $groupuser = GroupUser::where('group_id', '=', $this->group)->first();
-
-        $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
-        ->get();
-
-        $schedules = Schedule::where('group_id', '=', $groupuser->group_id)->get();
+        $selectGroups = Group::where('owner_user_id', '=', Auth::id())->get();
+        $schedules = Schedule::where('group_id', '=', $this->group)->get()->toArray();
 
         return view('livewire.schedule.index', compact('groupuser', 'selectGroups', 'schedules'));
-
-        // return view('livewire.group.show', ['group' => $this->form->groupModel]);
-
     }
 
 

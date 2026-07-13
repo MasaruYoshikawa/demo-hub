@@ -30,6 +30,9 @@ class GoogleAuthController extends Controller
                     'google_id' => $google_user->getId()
                 ]);
 
+                $new_user->email_verified_at = now();
+                $new_user->save();
+
                 Auth::login($new_user);
 
                 if(Auth::user()->tnsConsented){
