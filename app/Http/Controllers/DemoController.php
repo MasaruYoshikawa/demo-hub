@@ -6,7 +6,9 @@ use App\Models\Demo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\DemoRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class DemoController extends Controller
@@ -82,5 +84,19 @@ class DemoController extends Controller
 
         return Redirect::route('demos.index')
             ->with('success', 'Demo deleted successfully');
+    }
+
+    /**
+     * Stream a private demo audio file to an authorized user.
+     */
+    public function play(Demo $demo)
+    {
+        $userId = Auth::id();
+        $canPlay = $demo->user_id === $userId || ($demo->song && $demo->song->isAccessibleBy($userId));
+
+        abort_unless($canPlay, 403);
+        abort_unless($demo->file_name && Storage::disk('local')->exists($demo->file_name), 404);
+
+        return response()->file(Storage::disk('local')->path($demo->file_name));
     }
 }

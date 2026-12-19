@@ -110,7 +110,7 @@
             {{ __('welcome.mainSuffix') }}
             </p>
 
-            <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
+            <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20">
                 <button class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                     @if (Route::has('login'))
                         <nav class="flex items-center justify-end gap-4">
@@ -181,7 +181,6 @@
             </p>
               <br />
               <br />
-            </p>
           </div>
 
             <div class="w-full sm:w-1/2 p-6">
@@ -338,6 +337,7 @@
         <div class="w-full sm:w-1/2 p-6">
             <img src="{{ asset('storage/we12.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
         </div>
+        </div>
 
         <div class="flex flex-wrap flex-col-reverse sm:flex-row">
 
@@ -361,6 +361,7 @@
         <div class="w-full sm:w-1/2 p-6">
             <img src="{{ asset('storage/we13.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
         </div>
+        </div>
 
         <div class="flex flex-wrap flex-col-reverse sm:flex-row">
 
@@ -383,6 +384,7 @@
 
         <div class="w-full sm:w-1/2 p-6">
             <img src="{{ asset('storage/we14.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[40rem] md:-ml-4 lg:-ml-0" width="800" height="500">
+        </div>
         </div>
 
           {{-- <div class="w-full sm:w-1/2 p-6 mt-6">

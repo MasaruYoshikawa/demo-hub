@@ -21,25 +21,26 @@ class Index extends Component
     public function render(): View
     {
 
-        if(GroupUser::where('user_id', '=', Auth::id())->where('tentative', '<>', true)->count() == 0) {
+        $activeGroupIds = GroupUser::where('user_id', '=', Auth::id())
+            ->where('tentative', '<>', true)
+            ->pluck('group_id');
+
+        if ($activeGroupIds->isEmpty()) {
             session()->flash('no_group', '所属しているグループがありません。');
 
             $groupuser = null;
             $selectGroups = collect();
             $schedules = [];
-
-        }else{
+        } else {
             session()->forget('no_group');
 
             $groupuser = GroupUser::where('user_id', '=', Auth::id())
-            ->where('tentative', '<>', true)
-            ->first();
+                ->where('tentative', '<>', true)
+                ->first();
 
-            $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
-            ->get();
+            $selectGroups = Group::whereIn('id', $activeGroupIds)->get();
 
             $schedules = Schedule::where('group_id', '=', $groupuser->group_id)->get()->toArray();
-
         }
 
 

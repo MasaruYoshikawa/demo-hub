@@ -24,7 +24,7 @@
 
                                     {{-- <flux:input readonly wire:model="form.song_name" :label="__('曲名')" type="text"  autocomplete="form.song_name"/>
                                     <flux:input readonly wire:model="form.demo_name" :label="__('デモ名')" type="text"  autocomplete="form.demo_name" placeholder="Demo Name"/> --}}
-                                    <a href="{{ Storage::url($form->file_name) }}"
+                                    <a href="{{ route('demos.play', $form->demo_id) }}"
                                         class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                                         target="_blank">Play Demo
                                     </a>
@@ -33,8 +33,11 @@
                                 <div class="max-w-xl py-6 align-middle ">
                                     <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-5 sm:mt-0  space-y-4">
                                         <flux:textarea wire:model="form.comment" type="text"   autocomplete="form.mailbody" placeholder="{{ __('demo.comment') }}"  rows="4" cols="50"/>
+                                        @error('form.comment')
+                                            <p class="text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
                                         <flux:button variant="primary" type="submit">{{ __('demo.addcomment') }}</flux:button>
-                                        <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('demo.back') }}</flux:butt>
+                                        <flux:button variant="primary"  :href="route('songs.edit', $form->song_id)">{{ __('demo.back') }}</flux:button>
                                     </dd>
                                 </div>
                                 </form>
@@ -69,7 +72,7 @@
                         <tr class="even:bg-gray-50" wire:key="{{ $comment->id }}">
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{!! nl2br(e($comment->comment))!!}</td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->user->name }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->user?->name }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->created_at->diffForHumans() }}</td>
 
                             @if($comment->user_id === Auth::Id())

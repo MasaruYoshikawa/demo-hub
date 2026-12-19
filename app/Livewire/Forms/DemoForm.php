@@ -35,18 +35,20 @@ class DemoForm extends Form
         ];
     }
 
-    public function setDemoModel(Demo $demoModel, int $songid): void
+    public function setDemoModel(Demo $demoModel, ?int $songid = null): void
     {
+        $resolvedSongId = $songid ?? $demoModel->song_id;
+        $song = $resolvedSongId ? Song::find($resolvedSongId) : null;
+
         $this->demoModel = $demoModel;
         $this->demo_id = $this->demoModel->id;
         $this->demo_name = $this->demoModel->demo_name;
-        $this->song_id = $songid;
-        $song = Song::find($songid);
-        $this->song_name = $song->song_name;
+        $this->song_id = $resolvedSongId ?? '';
+        $this->song_name = $song?->song_name ?? '';
         $this->user_id = Auth::id();
         $this->file_name = $this->demoModel->file_name;
         $this->description = $this->demoModel->description;
-        $this->comment = $this->demoModel->comment;
+        $this->comment = $this->demoModel->comment ?? '';
     }
 
     public function store(): int

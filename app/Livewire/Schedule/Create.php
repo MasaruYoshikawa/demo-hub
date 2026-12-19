@@ -9,10 +9,11 @@ use App\Models\Schedule;
 use App\Models\GroupUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Locked;
 
 class Create extends Component
 {
-
+    #[Locked]
     public $group;
     public $title;
     public $start;
@@ -22,20 +23,29 @@ class Create extends Component
     public $description;
     public $color;
 
-    public function mount(Request $request)
+    public function mount(Request $request, $group_id = null)
     {
-        $this->group = $request->input('group_id');
+        $this->group = $group_id ?? $request->input('group_id');
+
+        $isMember = GroupUser::where('user_id', '=', Auth::id())
+            ->where('group_id', '=', $this->group)
+            ->where('tentative', '<>', true)
+            ->exists();
+
+        if (! $isMember) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $this->start = date('Y-m-d');
+        $this->end = date('Y-m-d');
+        $this->color = '#f6b73c';
     }
 
     public function render()
     {
-
         $group_id = $this->group;
-        $this->start = date('Y-m-d');
-        $this->end = date('Y-m-d');
-        $this->color = "#f6b73c";
-        return view('livewire.schedule.create', compact('group_id'));
 
+        return view('livewire.schedule.create', compact('group_id'));
     }
 
     public function save()
@@ -48,36 +58,35 @@ class Create extends Component
             ->where('tentative', '<>', true)
             ->exists();
 
-        if (!$isMember) {
+        if (! $isMember) {
             abort(403, 'Unauthorized action.');
         }
+
+        $this->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'start' => ['required', 'date'],
+            'end' => ['nullable', 'date', 'after_or_equal:start'],
+            'startTime' => ['nullable', 'date_format:H:i'],
+            'endTime' => ['nullable', 'date_format:H:i'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'color' => ['nullable', 'string', 'max:20'],
+        ]);
 
         $item = new Schedule();
         $item->group_id = $group_id;
         $item->user_id = Auth::id();
         $item->title = $this->title;
 
-        if (is_null($this->startTime)) {
-            $startTime = '00:00:00';
-        } else {
-            $startTime = $this->startTime . ':00';
-        }
-
+        $startTime = empty($this->startTime) ? '00:00:00' : $this->startTime . ':00';
         $item->start = $this->start . ' ' . $startTime;
 
-        if (is_null($this->endTime)) {
-            $endTime = '00:00:00';
-        } else {
-            $endTime = $this->endTime . ':00';
+        $endTime = empty($this->endTime) ? '00:00:00' : $this->endTime . ':00';
+        if (! empty($this->startTime) || ! empty($this->endTime) || ($this->end && $this->end !== $this->start)) {
+            $item->end = ($this->end ?: $this->start) . ' ' . $endTime;
         }
 
-        if (!is_null($this->startTime) || !is_null($this->endTime)) {
-            $item->end = $this->end . ' ' . $endTime;
-        }
-
-        // $item->description = $this->description;
-
-        $item->color = $this->color;
+        $item->description = $this->description;
+        $item->color = $this->color ?: '#f6b73c';
         $item->save();
 
         session()->flash('schedule_added', 'スケジュールを追加しました。');

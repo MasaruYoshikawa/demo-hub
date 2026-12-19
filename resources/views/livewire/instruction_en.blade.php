@@ -32,6 +32,7 @@
                         <li><a href="#step3" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Add Group</a></li>
                         <li><a href="#step4" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Share Demo</a></li>
                         <li><a href="#step5" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Invite member to Group</a></li>
+                        <li><a href="#step6" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Notes on Deleting Songs &amp; Accounts</a></li>
                     </ol>
                 </li>
             </ul>
@@ -186,6 +187,16 @@
             <div class="col-span-3">
                 <img src="{{ asset('storage/ss51en.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
+        </div>
+
+        <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
+
+        <p id="step6" class="py-8 mt-2 text-4xl font-semibold tracking-tight text-gray-900 text-pretty sm:text-base">Notes on Deleting Songs &amp; Accounts</p>
+
+        <div class="pb-10 space-y-4 text-gray-600 text-lg/8">
+            <p class="first-letter:font-bold first-letter:text-green-600">1. Deleting a Song: Deleting a song also permanently deletes all demos and comments attached to that song, including demos and comments added by other group members.</p>
+            <p class="first-letter:font-bold first-letter:text-green-600">2. Deleting Your Account: Deleting your user account permanently deletes all songs and groups you created (along with every demo and comment inside those songs, even those uploaded by other members), as well as any demos and comments you uploaded to other members' songs.</p>
+            <p class="text-base text-gray-500">* Deleted songs, demo audio files, and comments cannot be recovered. If you share songs with a group, please check with your group members before deleting.</p>
         </div>
         {{-- <div class="grid max-w-2xl grid-cols-1 py-4 mx-auto gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4">
 

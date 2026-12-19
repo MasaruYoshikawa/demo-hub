@@ -33,9 +33,9 @@
                 </div>
 
                 @foreach ($LatestDemo as $demo)
-                    <p class="mb-3 font-normal text-gray-500 dark:text-gray-400">{{$demo->song->song_name}}:{{$demo->demo_name}}
+                    <p class="mb-3 font-normal text-gray-500 dark:text-gray-400">{{ $demo->song?->song_name }}:{{ $demo->demo_name }}
 
-                    <a href="{{ asset('storage/demos/'. $demo->id . '.mp3' ) }}"
+                    <a href="{{ route('demos.play', $demo->id) }}"
                         class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                         target="_blank">Play Demo
                     </a>
@@ -68,7 +68,7 @@
                         <button
                             class="text-red-600 font-bold hover:text-red-900"
                             type="button"
-                            wire:click="joinGroup({{ $InvitingGroup->id }}, {{ Auth::Id()}} )"
+                            wire:click="joinGroup({{ $InvitingGroup->id }})"
                             wire:confirm="{{ __('dashboard.joiningconfirm') }}"
                         >
                             {{ __('dashboard.join') }}

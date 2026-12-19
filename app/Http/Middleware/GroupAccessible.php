@@ -19,15 +19,9 @@ class GroupAccessible
     public function handle(Request $request, Closure $next): Response
     {
 
-        $groupID = $request->route()->parameter('group')->id;
+        $group = $request->route()->parameter('group');
 
-        //Get GroupIDs belong to User
-        $GroupBelonging = GroupUser::where('user_id', '=', Auth::Id())->where('group_id', '=', $groupID)->count();
-
-        //Owning Group ID
-        $Owning = Group::where('owner_user_id', '=', Auth::Id())->where('id', '=', $groupID)->count();
-
-        if ($GroupBelonging + $Owning === 0){
+        if (! $group instanceof Group || ! $group->isAccessibleBy(Auth::id())) {
             return redirect('/dashboard');
         }
 

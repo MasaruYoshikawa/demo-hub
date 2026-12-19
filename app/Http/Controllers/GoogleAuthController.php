@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleAuthController extends Controller
@@ -14,51 +15,42 @@ class GoogleAuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function callbackGoogle()
+    public function callbackGoogle(Request $request)
     {
-        try{
+        try {
+            $googleUser = Socialite::driver('google')->user();
+            $googleId = $googleUser->getId();
+            $email = $googleUser->getEmail();
 
-            $google_user = Socialite::driver('google')->user();
+            $user = User::where('google_id', $googleId)->first()
+                ?? User::where('email', $email)->first();
 
-            $user = User::where('google_id', $google_user->getID())->first();
-
-            if (!$user) {
-
-                $new_user = User::create([
-                    'name' => $google_user->getName(),
-                    'email' => $google_user->getEmail(),
-                    'google_id' => $google_user->getId()
+            if (! $user) {
+                $user = User::create([
+                    'name' => $googleUser->getName(),
+                    'email' => $email,
+                    'google_id' => $googleId,
                 ]);
-
-                $new_user->email_verified_at = now();
-                $new_user->save();
-
-                Auth::login($new_user);
-
-                if(Auth::user()->tnsConsented){
-                    return redirect()->intended(route('dashboard'));
-                }else{
-                    return redirect()->intended(route('tns.index'));
-                }
-
-                // return redirect()->intended('dashboard');
-
-            } else {
-
-                Auth::login($user);
-
-                if(Auth::user()->tnsConsented){
-                    return redirect()->intended(route('dashboard'));
-                }else{
-                    return redirect()->intended(route('tns.index'));
-                }
-
-                // return redirect()->intended('dashboard');
-
+            } elseif (! $user->google_id) {
+                $user->google_id = $googleId;
             }
 
+            if (! $user->email_verified_at) {
+                $user->email_verified_at = now();
+            }
+            $user->save();
+
+            Auth::login($user);
+            $request->session()->regenerate();
+
+            return Auth::user()->tnsConsented
+                ? redirect()->intended(route('dashboard'))
+                : redirect()->route('tns.index');
         } catch (\Throwable $th) {
-            // dd('something went wrong' . $th->getMessage());
+            Log::error('Google OAuth callback failed.', ['exception' => $th]);
+
+            return redirect()->route('login')
+                ->with('status', __('Google login failed. Please try again.'));
         }
     }
 }

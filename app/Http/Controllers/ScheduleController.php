@@ -14,25 +14,32 @@ use App\Http\Requests\UpdateScheduleRequest;
 class ScheduleController extends Controller
 {
 
+    /**
+     * Get the active (non-tentative) group IDs for the authenticated user.
+     */
+    private function activeGroupIds()
+    {
+        return GroupUser::where('user_id', '=', Auth::id())
+            ->where('tentative', '<>', true)
+            ->pluck('group_id');
+    }
+
     public function getEvents()
     {
+        $groupIDs = $this->activeGroupIds();
 
-        $groupuser = GroupUser::where('user_id', '=', Auth::id())
-        ->where('tentative', '<>', true)
-        ->first();
-
-        if(!is_null($groupuser)){
-            $group_id = $groupuser->group_id;
-            $schedules = Schedule::where('group_id', '=', $group_id)->get();
-            return response()->json($schedules);
+        if ($groupIDs->isEmpty()) {
+            return response()->json([]);
         }
-        // $schedules = Schedule::all();
+
+        $schedules = Schedule::whereIn('group_id', $groupIDs)->get();
+
+        return response()->json($schedules);
     }
 
     public function deleteEvent($id)
     {
-        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
-        $schedule = Schedule::whereIn('group_id', $groupIDs)->findOrFail($id);
+        $schedule = Schedule::whereIn('group_id', $this->activeGroupIds())->findOrFail($id);
         $schedule->delete();
 
         return response()->json(['message' => 'Event deleted successfully']);
@@ -40,24 +47,37 @@ class ScheduleController extends Controller
 
     public function update(Request $request, $id)
     {
-        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
-        $schedule = Schedule::whereIn('group_id', $groupIDs)->findOrFail($id);
+        $schedule = Schedule::whereIn('group_id', $this->activeGroupIds())->findOrFail($id);
+        $tz = config('app.timezone');
 
         if ($request->has('title')) {
+            $validated = $request->validate([
+                'title' => ['required', 'string', 'max:255'],
+                'description' => ['nullable', 'string', 'max:2000'],
+                'color' => ['nullable', 'string', 'max:20'],
+                'start' => ['required', 'date'],
+                'end' => ['nullable', 'date'],
+            ]);
+
             $schedule->update([
-                'title' => $request->input('title'),
-                'description' => $request->input('description'),
-                'color' => $request->input('color'),
-                'start' => Carbon::parse($request->input('start'))->setTimezone('UTC'),
-                'end' => $request->input('end') ? Carbon::parse($request->input('end'))->setTimezone('UTC') : null,
+                'title' => $validated['title'],
+                'description' => $validated['description'] ?? null,
+                'color' => $validated['color'] ?? $schedule->color,
+                'start' => Carbon::parse($validated['start'], $tz)->timezone($tz),
+                'end' => ! empty($validated['end']) ? Carbon::parse($validated['end'], $tz)->timezone($tz) : null,
             ]);
 
             return response()->json(['message' => 'Event updated successfully']);
         }
 
+        $validated = $request->validate([
+            'start_date' => ['required', 'date'],
+            'end_date' => ['nullable', 'date'],
+        ]);
+
         $schedule->update([
-            'start' => Carbon::parse($request->input('start_date'))->setTimezone('UTC'),
-            'end' => Carbon::parse($request->input('end_date'))->setTimezone('UTC'),
+            'start' => Carbon::parse($validated['start_date'], $tz)->timezone($tz),
+            'end' => ! empty($validated['end_date']) ? Carbon::parse($validated['end_date'], $tz)->timezone($tz) : null,
         ]);
 
         return response()->json(['message' => 'Event moved successfully']);
@@ -65,10 +85,14 @@ class ScheduleController extends Controller
 
     public function resize(Request $request, $id)
     {
-        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
-        $schedule = Schedule::whereIn('group_id', $groupIDs)->findOrFail($id);
+        $schedule = Schedule::whereIn('group_id', $this->activeGroupIds())->findOrFail($id);
+        $tz = config('app.timezone');
 
-        $newEndDate = Carbon::parse($request->input('end_date'))->setTimezone('UTC');
+        $validated = $request->validate([
+            'end_date' => ['required', 'date'],
+        ]);
+
+        $newEndDate = Carbon::parse($validated['end_date'], $tz)->timezone($tz);
         $schedule->update(['end' => $newEndDate]);
 
         return response()->json(['message' => 'Event resized successfully.']);
@@ -76,10 +100,9 @@ class ScheduleController extends Controller
 
     public function search(Request $request)
     {
-        $searchKeywords = $request->input('title');
-        $groupIDs = GroupUser::where('user_id', '=', Auth::id())->pluck('group_id');
+        $searchKeywords = $request->input('title', '');
 
-        $matchingEvents = Schedule::whereIn('group_id', $groupIDs)
+        $matchingEvents = Schedule::whereIn('group_id', $this->activeGroupIds())
             ->where('title', 'like', '%' . $searchKeywords . '%')
             ->get();
 

@@ -23,7 +23,7 @@ class VerifyEmailController extends Controller
                 return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
             }else{
                 // return view('tns.index');
-                return redirect()->intended(route('tns.index', absolute: false).'?verified=1');
+                return redirect()->route('tns.index', ['verified' => 1]);
             }
 
             // return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
@@ -41,7 +41,7 @@ class VerifyEmailController extends Controller
                 return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
             }else{
                 // return view('tns.index');
-                return redirect()->intended(route('tns.index', absolute: false).'?verified=1');
+                return redirect()->route('tns.index', ['verified' => 1]);
             }
             // return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
     }

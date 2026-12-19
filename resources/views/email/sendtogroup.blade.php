@@ -341,7 +341,7 @@
               <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                 <tr>
                   <td class="content-block">
-                    <br> <a href={{ env('APP_URL') }}>デモハブ</a>.
+                    <br> <a href="{{ config('app.url') }}">デモハブ</a>.
                   </td>
                 </tr>
                 <tr>

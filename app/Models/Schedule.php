@@ -11,9 +11,11 @@ class Schedule extends Model
 
     protected $fillable = [
         'group_id',
+        'user_id',
         'title',
-        'start', // Add this line
+        'start',
         'end',
         'description',
+        'color',
     ];
 }

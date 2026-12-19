@@ -11,8 +11,6 @@
                             <form method="POST" wire:submit="sendInquiry" role="form" enctype="multipart/form-data">
                                 @csrf
                                 @include('livewire.inquiry.form')
-
-                                <input name="test">
                             </form>
                         </div>
                     </div>

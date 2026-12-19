@@ -32,7 +32,7 @@ class Index extends Component
 
         $songIDs = array_merge($songIDs, $ownerSongIDs);
 
-        $demos = Demo::with('song')->whereIn('song_id', $songIDs)->orderByDesc('created_at')->paginate();
+        $demos = Demo::with(['song', 'user'])->whereIn('song_id', $songIDs)->orderByDesc('created_at')->paginate();
 
         return view('livewire.demo.index', compact('demos'))
             ->with('i', $this->getPage() * $demos->perPage());
@@ -40,15 +40,19 @@ class Index extends Component
 
     public function downloadDemo(Demo $demo)
     {
+        $canDownload = $demo->user_id === Auth::id() || ($demo->song && $demo->song->isAccessibleBy(Auth::id()));
+        abort_unless($canDownload, 403);
 
-        $path = Storage::path($demo->file_name);
-        return Storage::download($demo->file_name, $demo->demo_name);
-
+        return Storage::disk('local')->download($demo->file_name, $demo->demo_name);
     }
 
     public function delete(Demo $demo)
     {
-        Storage::delete($demo->file_name);
+        abort_unless($demo->user_id === Auth::id(), 403);
+
+        if ($demo->file_name) {
+            Storage::disk('local')->delete($demo->file_name);
+        }
         $demo->delete();
 
         return $this->redirectRoute('demos.index', navigate: true);

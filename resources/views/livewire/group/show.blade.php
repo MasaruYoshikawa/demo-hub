@@ -81,6 +81,6 @@
         </div>
     </div>
 
-    <flux:button variant="filled" :href="route('groups.index')">{{ __('戻る') }}</flux:butt>
+    <flux:button variant="filled" :href="route('groups.index')">{{ __('戻る') }}</flux:button>
 
 </section>

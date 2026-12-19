@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Http\Middleware\SongReadable;
 use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\TnsController;
 use App\Http\Middleware\SongAccessible;
 use Illuminate\Support\Facades\Session;
@@ -22,17 +23,17 @@ use App\Http\Controllers\GoogleAuthController;
 
 Route::get('/', function () {
     return view('livewire.welcome');
-})->name('home');
+})->name('home')->middleware('setlocale');
 
 Route::get('auth/google', [GoogleAuthController::class, 'redirect'])->name('google-auth');
 Route::get('auth/google/callback', [GoogleAuthController::class, 'callbackGoogle']);
 
-Route::middleware(['auth', 'verified', 'setlocale'])->group(function () {
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function () {
     Route::get('dashboard', \App\Livewire\Dashboard\Index::class)
         ->name('dashboard');
 });
 
-Route::middleware(['auth', 'verified', 'setlocale'])->group(function () {
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function () {
     Route::redirect('settings', 'settings/profile');
     Route::get('settings/profile', Profile::class)->name('settings.profile');
     Route::get('settings/password', Password::class)->name('settings.password');
@@ -41,7 +42,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function () {
 
 // Route::resource('songs', SongController::class);
 
-Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('/demos', \App\Livewire\Demos\Index::class)->name('demos.index');
     Route::get('/demos/create/{songid}', \App\Livewire\Demos\Create::class)->name('demos.create');
     Route::get('/demos/show/{demo}', \App\Livewire\Demos\Show::class)->name('demos.show');
@@ -49,7 +50,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/demos/listener/show/{demo}', \App\Livewire\Demos\ShowListener::class)->name('demos.listener.show');
 });
 
-Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('/songs', \App\Livewire\Songs\Index::class)->name('songs.index');
     Route::get('/songs/create', \App\Livewire\Songs\Create::class)->name('songs.create');
     Route::get('/songs/show/{song}', \App\Livewire\Songs\Show::class)->name('songs.show')->middleware(SongAccessible::class);
@@ -58,7 +59,7 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/songs/listener/show/{song}', \App\Livewire\Songs\ShowListener::class)->name('songs.listener.show')->middleware(SongReadable::class);
 });
 
-Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('/groups', \App\Livewire\Groups\Index::class)->name('groups.index');
     Route::get('/groups/create', \App\Livewire\Groups\Create::class)->name('groups.create');
     Route::get('/groups/show/{group}', \App\Livewire\Groups\Show::class)->name('groups.show')->middleware(GroupAccessible::class);
@@ -67,13 +68,13 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
 });
 
 // Start Full Calender=================================================================
-Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('schedule', \App\Livewire\Schedule\Index::class)->name('schedule.index');
     Route::get('schedule/show', \App\Livewire\Schedule\Show::class)->name('schedule.show');
-    Route::post('schedule/create', \App\Livewire\Schedule\Create::class)->name('schedule.create');
+    Route::get('schedule/create', \App\Livewire\Schedule\Create::class)->name('schedule.create');
     // Route::get('fullcalender', [ScheduleController::class, 'index']);
     Route::get('/events', [ScheduleController::class, 'getEvents']);
-    Route::get('/schedule/delete/{id}', [ScheduleController::class, 'deleteEvent']);
+    Route::delete('/schedule/delete/{id}', [ScheduleController::class, 'deleteEvent']);
     Route::post('/schedule/{id}', [ScheduleController::class, 'update']);
     Route::post('/schedule/{id}/resize', [ScheduleController::class, 'resize']);
     Route::get('/events/search', [ScheduleController::class, 'search']);
@@ -85,13 +86,14 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
 // End Full Calender=================================================================
 
 
-Route::middleware(['auth', 'verified','setlocale'])->group(function() {
+Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
     Route::get('/tns', [TnsController::class, 'index'])->name('tns.index');
-    Route::get('/tnsconsent', [TnsController::class, 'consent'])->name('tns.consent');
+    Route::post('/tnsconsent', [TnsController::class, 'consent'])->name('tns.consent');
+});
+
+Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
-    Route::get('/storage/demos/{songid}/{filename}', function(){
-    return redirect('dashboard');
-    });
+    Route::get('/demos/{demo}/play', [DemoController::class, 'play'])->name('demos.play');
 });
 
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');
@@ -110,43 +112,47 @@ Route::get('/privacypolicy', function () {
     return view('livewire.privacypolicy');
 })->name('privacypolicy');
 
-Route::get('/privacypolicysendmail', function(Request $request){
+$sendPublicInquiry = function (Request $request, string $redirectRoute) {
+    $validated = $request->validate([
+        'email' => ['required', 'email', 'max:255'],
+        'subject' => ['required', 'string', 'max:255'],
+        'body' => ['required', 'string', 'max:5000'],
+    ]);
 
-    $body = $request->input('email') . ' - ' . $request->input('body');
-    $subject = $request->input('subject');
-    Mail::to(config('app.admin_email'))->queue(new SendToGroup($body, $subject));
-    return view('livewire.privacypolicy');
+    $body = $validated['email'] . ' - ' . $validated['body'];
+    Mail::to(config('app.admin_email'))->queue(new SendToGroup($body, $validated['subject']));
 
-})->name('privacypolicy.sendmail');
+    return redirect()->route($redirectRoute)->with('message', '送信が完了しました。');
+};
+
+Route::post('/privacypolicysendmail', fn (Request $request) => $sendPublicInquiry($request, 'privacypolicy'))
+    ->name('privacypolicy.sendmail')
+    ->middleware('throttle:5,1');
 
 Route::get('/inquiryNoAuth', function() {
         return view('livewire.inquiryNoAuth');
 })->name('inquiryNoAuth')->middleware('setlocale');
 
-Route::get('/inquiryNoAuthsendmail', function(Request $request){
-    $body = $request->input('email') . ' - ' . $request->input('body');
-    $subject = $request->input('subject');
-    Mail::to(config('app.admin_email'))->queue(new SendToGroup($body, $subject));
-    session()->flash('message', '送信が完了しました。');
-    return view('livewire.inquiryNoAuth');
-})->name('inquiryNoAuth.sendmail');
+Route::post('/inquiryNoAuthsendmail', fn (Request $request) => $sendPublicInquiry($request, 'inquiryNoAuth'))
+    ->name('inquiryNoAuth.sendmail')
+    ->middleware('throttle:5,1');
 
 Route::get('/adminuserlist', function(){
     $users = User::get();
     // dd($users);
     return view('livewire.admin.userList', compact('users'));
-})->name('admin')->middleware(AdminAccessible::class);
+})->name('admin')->middleware(['auth', 'verified', 'tns', AdminAccessible::class]);
 
 Route::get('/changeToEN', function() {
     App::setLocale('en');
     Session::put('applocale', 'en');
-    return view('livewire.welcome');
+    return redirect()->route('home');
 })->name('changeToEN');
 
 Route::get('/changeToJA', function() {
     App::setLocale('ja');
     Session::put('applocale', 'ja');
-    return view('livewire.welcome');
+    return redirect()->route('home');
 })->name('changeToJA');
 
 require __DIR__.'/auth.php';

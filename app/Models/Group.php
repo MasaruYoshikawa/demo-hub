@@ -43,4 +43,27 @@ class Group extends Model
     {
         return $this->belongsTo(\App\Models\GroupType::class, 'group_type', 'id');
     }
+
+    /**
+     * Determine whether the given user owns this group.
+     */
+    public function isOwnedBy(int $userId): bool
+    {
+        return $this->owner_user_id === $userId;
+    }
+
+    /**
+     * Determine whether the given user owns or actively belongs to this group.
+     */
+    public function isAccessibleBy(int $userId): bool
+    {
+        if ($this->isOwnedBy($userId)) {
+            return true;
+        }
+
+        return GroupUser::where('user_id', $userId)
+            ->where('group_id', $this->id)
+            ->where('tentative', '<>', true)
+            ->exists();
+    }
 }

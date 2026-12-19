@@ -58,7 +58,7 @@
                     @foreach ($users as $user)
                         <tr class="even:bg-gray-50" wire:key="{{ $user->id }}">
 
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->name }} {{ $user->group_user($group->id)->tentative ? __('group.waitingforjoin') : '' }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->name }} {{ $user->group_user($group->id)?->tentative ? __('group.waitingforjoin') : '' }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->email }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->part }}</td>
 
@@ -101,6 +101,6 @@
         @endif
     </div>
 
-    <flux:button variant="filled" :href="route('groups.index')">{{ __('group.back') }}</flux:butt>
+    <flux:button variant="filled" :href="route('groups.index')">{{ __('group.back') }}</flux:button>
 
 </section>

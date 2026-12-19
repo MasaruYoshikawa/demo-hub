@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('group_name');
             $table->string('description')->nullable();
             $table->integer('group_type');
-            $table->integer('owner_user_id')->foreignIdFor(User::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class, 'owner_user_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }

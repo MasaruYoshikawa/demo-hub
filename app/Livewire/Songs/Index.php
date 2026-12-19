@@ -32,7 +32,7 @@ class Index extends Component
 
         $songIDs = array_merge($songIDs, $ownerSongIDs);
 
-        $songs = Song::whereIn('id', $songIDs)->paginate();
+        $songs = Song::with(['user', 'groups'])->whereIn('id', $songIDs)->paginate();
 
         $listner = false;
 
@@ -42,11 +42,13 @@ class Index extends Component
 
     public function delete(Song $song)
     {
+        abort_unless($song->user_id === Auth::id(), 403);
+
         //Delete Linked Demo
         $demos = Demo::where('song_id', '=', $song->id)->get();
 
         foreach ($demos as $demo) {
-            Storage::delete($demo->file_name);
+            Storage::disk('local')->delete($demo->file_name);
             Demo::where('id', '=', $demo->id)->delete();
        }
 

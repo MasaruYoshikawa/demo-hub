@@ -4,11 +4,10 @@ namespace App\Livewire\Settings;
 
 use App\Models\Demo;
 use App\Models\Song;
-use App\Models\Group;
 use Livewire\Component;
-use App\Models\GroupUser;
 use App\Livewire\Actions\Logout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class DeleteUserForm extends Component
 {
@@ -23,7 +22,19 @@ class DeleteUserForm extends Component
             'password' => ['string', 'current_password'],
         ]);
 
-        tap(Auth::user(), $logout(...))->delete();
+        $user = Auth::user();
+        $ownedSongIds = Song::where('user_id', $user->id)->pluck('id');
+        $demoFiles = Demo::where('user_id', $user->id)
+            ->orWhereIn('song_id', $ownedSongIds)
+            ->pluck('file_name')
+            ->filter()
+            ->all();
+
+        tap($user, $logout(...))->delete();
+
+        if (! empty($demoFiles)) {
+            Storage::disk('local')->delete($demoFiles);
+        }
 
         $this->redirect('/', navigate: true);
     }

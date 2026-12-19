@@ -25,6 +25,8 @@ class Edit extends Component
 
     public function save()
     {
+        abort_unless($this->form->groupModel->isOwnedBy(Auth::id()), 403);
+
         $this->form->update();
 
         return $this->redirectRoute('groups.index', navigate: true);
@@ -32,9 +34,10 @@ class Edit extends Component
 
     public function invitation()
     {
+        abort_unless($this->form->groupModel->isAccessibleBy(Auth::id()), 403);
 
         if(User::where('email', '=', $this->email)->count() === 0){
-            session()->flash('invitaion_message', 'メールアドレスが' . env('APP_NAME') . 'に登録されていません。');
+            session()->flash('invitaion_message', 'メールアドレスが' . config('app.name') . 'に登録されていません。');
         }else{
 
             $register_user = User::where('email', '=', $this->email)->first();
@@ -78,6 +81,7 @@ class Edit extends Component
 
     public function delete(User $user)
     {
+        abort_unless($this->form->groupModel->isOwnedBy(Auth::id()), 403);
 
         $user_id = $user->id;
         $group_id = $this->form->group_id;

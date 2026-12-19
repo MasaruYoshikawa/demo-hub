@@ -12,7 +12,7 @@
                     {{-- <div class="sm:flex sm:items-center">
                         <div class="sm:flex-auto"></div>
                         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                            <flux:button variant="primary"  :href="route('demos.create', 0)">{{ __('Add New') }}</flux:butt>
+                            <flux:button variant="primary"  :href="route('demos.create', 0)">{{ __('Add New') }}</flux:button>
                         </div>
                     </div> --}}
 
@@ -37,14 +37,14 @@
                                     <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($demos as $demo)
                                         <tr class="even:bg-gray-50" wire:key="{{ $demo->id }}">
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->song->song_name }}</td>
+                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->song?->song_name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                                 <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
                                             </td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->description }}</td>
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user->name }}</td>
+                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user?->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                                <a href="{{ Storage::url($demo->file_name) }}"
+                                                <a href="{{ route('demos.play', $demo->id) }}"
                                                     class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                                                     target="_blank">Play Demo
                                                 </a>

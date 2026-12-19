@@ -24,6 +24,7 @@ class Edit extends Component
 
     public function save()
     {
+        abort_unless($this->form->songModel->user_id === Auth::id(), 403);
 
         if($this->form->ecd == ''){
             $this->form->ecd = null;
@@ -38,15 +39,28 @@ class Edit extends Component
 
     public function addGroup()
     {
+        abort_unless($this->form->songModel->user_id === Auth::id(), 403);
 
-        GroupSong::insert(['group_id' => $this->selectedGroupID, 'song_id' => $this->form->songModel->id]);
+        $this->validate([
+            'selectedGroupID' => ['required', 'integer'],
+        ]);
 
-        $this->render();
+        abort_unless(
+            Group::where('id', $this->selectedGroupID)->where('owner_user_id', Auth::id())->exists(),
+            403
+        );
 
+        GroupSong::firstOrCreate([
+            'group_id' => $this->selectedGroupID,
+            'song_id' => $this->form->songModel->id,
+        ]);
+
+        $this->selectedGroupID = '';
     }
 
     public function remove_group(Group $group)
     {
+        abort_unless($this->form->songModel->user_id === Auth::id(), 403);
 
         GroupSong::where('group_id', '=', $group->id)->where('song_id', '=', $this->form->songModel->id)->delete();
     }
@@ -55,16 +69,14 @@ class Edit extends Component
     public function render()
     {
         $song = Song::find($this->form->songModel->id);
-        $demos = Demo::where('song_id', '=', $this->form->songModel->id)->orderByDesc('created_at')->get();
-        $groups = $song->groups;
+        $demos = Demo::with('user')->where('song_id', '=', $this->form->songModel->id)->orderByDesc('created_at')->get();
+        $groups = $song->groups()->with('group_types')->get();
         $alreadyAddedGroups = GroupSong::where('song_id', '=', $this->form->songModel->id)->pluck('group_id');
         $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
         ->whereNotIn('id', $alreadyAddedGroups)
         ->get();
 
-        if(Demo::where('user_id', '=', Auth::Id())->count() >= Auth::user()->maxDemos){
-            session()->flash('message', '現在のプランではデモは最大' . Auth::user()->maxDemos . '個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。');
-        }
+        $maxDemosReached = Demo::where('user_id', '=', Auth::Id())->count() >= Auth::user()->maxDemos;
 
         if (Song::where('id', '=', $this->form->songModel->id)->where('user_id','=',Auth::Id())->count() === 0)
         {
@@ -73,21 +85,30 @@ class Edit extends Component
             $songOwner = true;
         }
 
-        return view('livewire.song.edit', compact('song', 'demos', 'groups', 'selectGroups', 'songOwner'));
+        return view('livewire.song.edit', compact('song', 'demos', 'groups', 'selectGroups', 'songOwner', 'maxDemosReached'));
     }
 
     public function downloadDemo(Demo $demo)
     {
+        abort_unless(
+            $demo->song_id === $this->form->songModel->id && $this->form->songModel->isEditableBy(Auth::id()),
+            403
+        );
 
-        $path = Storage::path($demo->file_name);
-        return Storage::download($demo->file_name, $demo->demo_name);
-
+        return Storage::disk('local')->download($demo->file_name, $demo->demo_name);
     }
 
     public function delete(Demo $demo)
     {
+        abort_unless(
+            $demo->song_id === $this->form->songModel->id
+            && ($demo->user_id === Auth::id() || $this->form->songModel->user_id === Auth::id()),
+            403
+        );
 
-        Storage::delete([$demo->file_name]);
+        if ($demo->file_name) {
+            Storage::disk('local')->delete([$demo->file_name]);
+        }
         $demo->delete();
         $this->render();
     }

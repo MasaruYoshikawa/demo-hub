@@ -10,7 +10,7 @@
                 <div class="w-full">
                     <div class="sm:flex sm:items-center">
                         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                            <flux:button variant="primary"  :href="route('songs.index')">{{ __('Back') }}</flux:butt>
+                            <flux:button variant="primary"  :href="route('songs.index')">{{ __('Back') }}</flux:button>
                         </div>
                     </div>
 
@@ -39,7 +39,7 @@
                                 <a wire:navigate href="{{ route('demos.listener.show', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <a href="{{ Storage::url($demo->file_name) }}"
+                                <a href="{{ route('demos.play', $demo->id) }}"
                                     class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                                     target="_blank">Play Demo
                                 </a>
@@ -54,7 +54,7 @@
                 </table>
 
                 <div class="mt-4 sm:mt-0 sm:flex-none">
-                    <flux:button variant="primary"  :href="route('songs.listener.index')">{{ __('song.back') }}</flux:butt>
+                    <flux:button variant="primary"  :href="route('songs.listener.index')">{{ __('song.back') }}</flux:button>
                 </div>
 
             </div>

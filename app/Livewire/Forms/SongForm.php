@@ -22,6 +22,7 @@ class SongForm extends Form
         return [
 			'song_name' => 'required|string',
             'user_id' => 'required',
+            'description' => 'nullable|string',
 			'group_type' => '',
             'ecd' => '',
         ];
@@ -34,9 +35,9 @@ class SongForm extends Form
         $this->song_id = $this->songModel->id;
         $this->song_name = $this->songModel->song_name;
         $this->ecd = $this->songModel->ecd;
-        $this->user_id = Auth::Id();
+        $this->user_id = $this->songModel->user_id ?? Auth::Id();
         $this->description = $this->songModel->description;
-        $this->group_type = 0;
+        $this->group_type = $this->songModel->group_type ?? 0;
 
     }
 

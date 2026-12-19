@@ -23,13 +23,18 @@ class Show extends Component
     {
         $groupuser = GroupUser::where('group_id', '=', $this->group)
             ->where('user_id', '=', Auth::id())
+            ->where('tentative', '<>', true)
             ->first();
 
-        if (!$groupuser) {
+        if (! $groupuser) {
             return redirect('/dashboard');
         }
 
-        $selectGroups = Group::where('owner_user_id', '=', Auth::id())->get();
+        $activeGroupIds = GroupUser::where('user_id', '=', Auth::id())
+            ->where('tentative', '<>', true)
+            ->pluck('group_id');
+
+        $selectGroups = Group::whereIn('id', $activeGroupIds)->get();
         $schedules = Schedule::where('group_id', '=', $this->group)->get()->toArray();
 
         return view('livewire.schedule.index', compact('groupuser', 'selectGroups', 'schedules'));

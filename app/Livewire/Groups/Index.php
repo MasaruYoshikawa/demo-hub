@@ -26,7 +26,7 @@ class Index extends Component
 
         $groupIDs = array_merge($groupIDs, $ownerGroupIDs);
 
-        $groups = Group::whereIn('id', $groupIDs)->paginate();
+        $groups = Group::with(['owner_user', 'group_types', 'users'])->whereIn('id', $groupIDs)->paginate();
 
         return view('livewire.group.index', compact('groups'))
             ->with('i', $this->getPage() * $groups->perPage());
@@ -34,6 +34,8 @@ class Index extends Component
 
     public function delete(Group $group)
     {
+        abort_unless($group->isOwnedBy(Auth::id()), 403);
+
         $group->delete();
 
         return $this->redirectRoute('groups.index', navigate: true);

@@ -5,33 +5,31 @@ namespace App\Livewire\Inquiry;
 use Livewire\Component;
 use App\Mail\SendToGroup;
 use Illuminate\View\View;
-use Illuminate\Http\Request;
-use Livewire\WithPagination;
 use Illuminate\Support\Facades\Mail;
 
 class Index extends Component
 {
-    use WithPagination;
-
-    public $email;
-    public $subject;
-    public $body;
+    public $email = '';
+    public $subject = '';
+    public $body = '';
 
     public function render(): View
     {
-
         return view('livewire.inquiry.index');
     }
 
-    public function sendInquiry()
+    public function sendInquiry(): void
     {
+        $validated = $this->validate([
+            'email' => ['required', 'email', 'max:255'],
+            'subject' => ['required', 'string', 'max:255'],
+            'body' => ['required', 'string', 'max:5000'],
+        ]);
 
-        $email = $this->email;
-        $subject = $this->subject;
-        $body = $this->body;
+        Mail::to(config('app.admin_email'))
+            ->queue(new SendToGroup($validated['body'] . ' mail address:' . $validated['email'], $validated['subject']));
 
-        Mail::to(config('app.admin_email'))->queue(new SendToGroup($body . ' mail address:' . $email, $subject));
-        return 'sent successfully';
-
+        $this->reset(['email', 'subject', 'body']);
+        session()->flash('message', '送信が完了しました。');
     }
 }

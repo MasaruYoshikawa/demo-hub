@@ -14,7 +14,7 @@ class TnsController extends Controller
     public function index(Request $request)
     {
        if(Auth::user()->tnsConsented){
-           return redirect('dashboard');
+           return redirect()->intended(route('dashboard'));
        }else{
            return view('livewire.tns', ['showConsent' => true]);
        }
@@ -32,7 +32,7 @@ class TnsController extends Controller
        $user->tnsConsented = true;
        $user->save();
 
-       return redirect('dashboard');
+       return redirect()->intended(route('dashboard'));
     }
 
 }

@@ -6,6 +6,7 @@ use App\Models\Group;
 use Livewire\Component;
 use App\Mail\SendToGroup;
 use App\Livewire\Forms\GroupForm;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
 class Show extends Component
@@ -31,21 +32,27 @@ class Show extends Component
     }
 
 
-    public function sendmail()
+    public function sendmail(): void
     {
+        abort_unless($this->form->groupModel->isAccessibleBy(Auth::id()), 403);
 
-        $group = Group::find($this->form->groupModel->id);
+        $this->validate([
+            'form.mailbody' => ['required', 'string', 'max:5000'],
+        ]);
 
-        $users = $group->users;
+        $group = $this->form->groupModel;
+        $users = $group->users()->wherePivot('tentative', '<>', true)->get();
 
-        $subject = $this->form->groupModel->group_name . 'への連絡';
-        $body = $this->form->mailbody;
+        if ($users->isEmpty()) {
+            session()->flash('error', '送信対象のグループメンバーがいません。');
+            return;
+        }
 
-        Mail::to($users->email)->send(new SendToGroup($body, $subject));
-        return 'sent successfully';
+        $subject = $group->group_name . 'への連絡';
+        Mail::to($users)->queue(new SendToGroup($this->form->mailbody, $subject));
 
-        // Notification::send($users, new SendToGroup());
-
+        $this->form->mailbody = '';
+        session()->flash('message', '送信が完了しました。');
     }
 
 }

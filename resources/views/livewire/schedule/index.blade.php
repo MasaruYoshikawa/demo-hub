@@ -29,9 +29,9 @@
                                 <select required wire:model="selectedGroupID" name="selectedGroupID" id="selectedGroupID"
                                     class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
                                     @if ($groupuser)
-                                        <option value="">{{ $groupuser->groups->group_name }}</option>>
+                                        <option value="">{{ $groupuser->groups?->group_name }}</option>
                                         @foreach ($selectGroups as $selectGroup)
-                                            @if($groupuser->groups->group_name != $selectGroup->group_name)
+                                            @if($groupuser->groups?->id !== $selectGroup->id)
                                                 <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
                                             @endif
                                         @endforeach
@@ -73,8 +73,7 @@
                                 </div>
 
                                 <div class="btn-group mb-3" role="group" aria-label="Calendar Actions">
-                                    <form name="schedule-add" id="schedule-add" method="post" action="{{ route('schedule.create') }}">
-                                        @csrf
+                                    <form name="schedule-add" id="schedule-add" method="get" action="{{ route('schedule.create') }}">
                                         <div class="col-md-6">
                                             <div class="btn-group mb-3">
                                                 <input hidden type="text" name="group_id" value="{{ $groupuser->group_id }}">
@@ -236,18 +235,16 @@
 
                 eventDrop: function(info) {
                     var eventId = info.event.id;
-                    var newStartDate = info.event.start;
-                    var newEndDate = info.event.end || newStartDate;
-                    var newStartDateUTC = newStartDate.toISOString().slice(0, 10);
-                    var newEndDateUTC = newEndDate.toISOString().slice(0, 10);
+                    var newStartDate = info.event.startStr;
+                    var newEndDate = info.event.endStr || '';
 
                     $.ajax({
                         method: 'post',
                         url: `/schedule/${eventId}`,
                         data: {
                             '_token': "{{ csrf_token() }}",
-                            start_date: newStartDateUTC,
-                            end_date: newEndDateUTC,
+                            start_date: newStartDate,
+                            end_date: newEndDate,
                         },
                         success: function() {
                             console.log('Event moved successfully.');
@@ -261,8 +258,7 @@
                 // Event Resizing
                 eventResize: function(info) {
                     var eventId = info.event.id;
-                    var newEndDate = info.event.end;
-                    var newEndDateUTC = newEndDate.toISOString().slice(0, 10);
+                    var newEndDate = info.event.endStr;
 
                     $.ajax({
                         method: 'post',
@@ -272,7 +268,7 @@
                         },
                         data: {
                             '_token': "{{ csrf_token() }}",
-                            end_date: newEndDateUTC
+                            end_date: newEndDate
                         },
                         success: function() {
                             console.log('Event resized successfully.');
@@ -305,7 +301,7 @@
                 var eventId = document.getElementById('editScheduleId').value;
                 if (confirm("削除してもよろしいですか?")) {
                     $.ajax({
-                        method: 'get',
+                        method: 'DELETE',
                         url: '/schedule/delete/' + eventId,
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -373,7 +369,7 @@
             function filterAndDisplayEvents(searchKeywords) {
                 $.ajax({
                     method: 'GET',
-                    url: `/events/search?title=${searchKeywords}`,
+                    url: `/events/search?title=${encodeURIComponent(searchKeywords)}`,
                     success: function(response) {
                         calendar.removeAllEvents();
                         calendar.addEventSource(response);

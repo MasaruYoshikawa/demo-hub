@@ -30,6 +30,7 @@
                         <li><a href="#step3" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">グループの追加</a></li>
                         <li><a href="#step4" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">デモの共有</a></li>
                         <li><a href="#step5" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">グループへの参加（他メンバー）</a></li>
+                        <li><a href="#step6" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">楽曲・アカウントの削除に関するご注意</a></li>
                     </ol>
                 </li>
             </ul>
@@ -184,6 +185,16 @@
             <div class="col-span-3">
                 <img src="{{ asset('storage/ss51.png')}}" alt="screenshot" class="w-[48rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[50rem] md:-ml-4 lg:-ml-0" width="800" height="500">
             </div>
+        </div>
+
+        <hr class="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700">
+
+        <p id="step6" class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-base py-8">楽曲・アカウントの削除に関するご注意</p>
+
+        <div class="pb-10 space-y-4 text-lg/8 text-gray-600">
+            <p class="first-letter:font-bold first-letter:text-green-600">1. 楽曲を削除した場合：その楽曲に登録されているすべてのデモ音源およびコメントもあわせて削除されます（他のグループメンバーが追加したデモやコメントも含まれます）。</p>
+            <p class="first-letter:font-bold first-letter:text-green-600">2. アカウント（ユーザー）を削除した場合：ご自身が作成した楽曲・グループ、およびそれらに含まれるすべてのデモ音源・コメント（他のメンバーが追加したものを含む）に加えて、他のメンバーの楽曲にご自身がアップロードしたデモ音源・コメントも削除されます。</p>
+            <p class="text-base text-gray-500">※削除された楽曲・デモ音源・コメントは復元できません。グループ内で共有している楽曲がある場合は、削除前に必要に応じてメンバーへご確認ください。</p>
         </div>
         {{-- <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-4 py-4">
 

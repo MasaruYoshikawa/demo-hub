@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Livewire\DashBoard;
+namespace App\Livewire\Dashboard;
 
 use App\Models\Demo;
 use App\Models\Group;
+use App\Models\Song;
 use Livewire\Component;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
@@ -41,36 +42,37 @@ class Index extends Component
             ->get();
         }
 
-        //Latest Demo
+        //Latest Demo (active groups + songs owned by the user)
         $BelongingGroupID = DB::table('group_user')
-        ->where('user_id','=', Auth::Id())
-        ->pluck('group_id');
+            ->where('user_id', '=', Auth::Id())
+            ->where('tentative', '<>', true)
+            ->pluck('group_id');
 
-        //Accessable SongsID
-        if (is_null($BelongingGroupID) == false)
-            {
+        $groupSongIds = DB::table('group_song')
+            ->whereIn('group_id', $BelongingGroupID)
+            ->pluck('song_id');
 
-                $AccessiableSongsID = DB::table('group_song')
-                ->whereIn('group_id', $BelongingGroupID)
-                ->pluck('song_id');
-            }
+        $ownedSongIds = Song::where('user_id', '=', Auth::Id())->pluck('id');
 
-        $LatestDemo = Demo::whereIn('song_id', $AccessiableSongsID)->orderByDesc('created_at')->limit(3)->get();
+        $accessibleSongIds = $groupSongIds->merge($ownedSongIds)->unique();
+
+        $LatestDemo = Demo::with('song')
+            ->whereIn('song_id', $accessibleSongIds)
+            ->orderByDesc('created_at')
+            ->limit(3)
+            ->get();
 
         return view('livewire.dashboard.index', compact('InformationFromAdmin', 'InvitingGroups', 'LatestDemo'));
 
     }
 
-    public function joinGroup($GroupID, $UserID)
+    public function joinGroup(int $groupId): void
     {
-
         DB::table('group_user')
-        ->where('group_id', $GroupID)
-        ->where('user_id', $UserID)
-        ->update(['tentative' => false]);
-
-        $this->render();
-
+            ->where('group_id', $groupId)
+            ->where('user_id', Auth::id())
+            ->where('tentative', true)
+            ->update(['tentative' => false]);
     }
 
 }

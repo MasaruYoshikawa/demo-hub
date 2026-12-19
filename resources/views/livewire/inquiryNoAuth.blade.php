@@ -25,7 +25,7 @@
                 {{ __('inquiry.note') }}
             </p>
 
-            <form name="sendmail" id="sendmail" method="get" action="{{ route('inquiryNoAuth.sendmail') }}">
+            <form name="sendmail" id="sendmail" method="post" action="{{ route('inquiryNoAuth.sendmail') }}">
             @csrf
                 <section class="bg-white dark:bg-gray-900">
                 <div class="px-4 mx-auto max-w-screen-md">
@@ -55,10 +55,20 @@
 
                     <div class="flex items-center gap-4">
                         <flux:button variant="primary" type="submit">{{ __('inquiry.send') }}</flux:button>
-                        <flux:button variant="primary" :href="route('home')">{{ __('inquiry.back') }}</flux:butt>
+                        <flux:button variant="primary" :href="route('home')">{{ __('inquiry.back') }}</flux:button>
                     </div>
 
                     <div>
+                        @if ($errors->any())
+                            <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+                                <ul class="list-disc pl-5">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         @if (session()->has('message'))
                             <div class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert">
                                 <span class="font-medium"> {{ session('message') }}</span>

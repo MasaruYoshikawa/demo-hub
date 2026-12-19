@@ -19,18 +19,16 @@ class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
 
-        if (Session::has('applocale')){
+        if (Session::has('applocale')) {
             App::setLocale(Session::get('applocale'));
-        }else{
-            if ($position = Location::get()) {
-                if($position->countryName != 'Japan' and $position->countryName != 'New Zealand'){
-                    App::setLocale('en');
-                }else{
-                    App::setLocale('ja');
-                };
-            } else {
-                App::setLocale('ja');
-            }
+        } else {
+            $position = Location::get();
+            $locale = ($position && $position->countryName != 'Japan' && $position->countryName != 'New Zealand')
+                ? 'en'
+                : 'ja';
+
+            Session::put('applocale', $locale);
+            App::setLocale($locale);
         }
 
         return $next($request);

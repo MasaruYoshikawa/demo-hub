@@ -13,7 +13,7 @@
                     {{-- <div class="sm:flex sm:items-center">
                         <div class="sm:flex-auto"></div>
                         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                            <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('Back') }}</flux:butt>
+                            <flux:button variant="primary"  :href="route('songs.edit', $songid)">{{ __('Back') }}</flux:button>
                         </div>
                     </div> --}}
 

@@ -21,21 +21,9 @@ class SongAccessible
     public function handle(Request $request, Closure $next): Response
     {
 
-        $songID = $request->route()->parameter('song')->id;
+        $song = $request->route()->parameter('song');
 
-        //Get GroupIDs belong to User
-        $groupIDs = GroupUser::where('user_id', '=', Auth::Id())->pluck('group_id');
-
-        //Get Only Artist Group
-        $groupIDs = Group::whereIn('id', $groupIDs)->where('group_type', '=', 1)->pluck('id')->toarray();
-
-        //Get Song belong to GroupIDs
-        $SongBelonging = GroupSong::whereIn('group_id', $groupIDs)->where('song_id', '=', $songID)->count();
-
-        //Owning songs ID
-        $Owning = Song::where('id', '=', $songID)->where('user_id', '=', Auth::Id())->count();
-
-        if ($SongBelonging + $Owning === 0){
+        if (! $song instanceof Song || ! $song->isEditableBy(Auth::id())) {
             return redirect('/dashboard');
         }
 

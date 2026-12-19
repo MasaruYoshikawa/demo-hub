@@ -14,7 +14,7 @@
                         <div class="sm:flex sm:items-center">
                             <div class="sm:flex-auto"></div>
                             <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                                <flux:button variant="primary"  :href="route('songs.create')">{{ __('song.addsong') }}</flux:butt>
+                                <flux:button variant="primary"  :href="route('songs.create')">{{ __('song.addsong') }}</flux:button>
                             </div>
                         </div>
                     @endif
@@ -48,7 +48,7 @@
                                                 @endif
 
                                             </td>
-                                            <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ $song->user->name }}</td>
+                                            <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ $song->user?->name }}</td>
 
                                             @if(!$listner)
                                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ $song->ecd }}</td>

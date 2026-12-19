@@ -44,7 +44,7 @@
                         {{-- <label for="cars">参加グループ選択:</label> --}}
                         <select required wire:model="selectedGroupID" name="selectedGroupID" id="selectedGroupID"
                         class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                            <option value=""></option>>
+                            <option value=""></option>
                             @foreach ($selectGroups as $selectGroup)
                             <option value="{{ $selectGroup->id }}">{{$selectGroup->group_name}}</option>
                             @endforeach
@@ -92,7 +92,7 @@
                                 </td>
 
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                    {{ $group->group_types->type_name }}
+                                    {{ $group->group_types?->type_name }}
                                 </td>
 
                                 @if($songOwner)
@@ -147,10 +147,10 @@
                             </td>
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->description }}</td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user->name }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user?->name }}</td>
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <a href="{{ Storage::url($demo->file_name) }}"
+                                <a href="{{ route('demos.play', $demo->id) }}"
                                     class="text-blue-600 font-bold hover:text-gray-900 mr-2"
                                     target="_blank">Play Demo
                                 </a>
@@ -188,6 +188,12 @@
         </div>
     </div>
 
+    @if (! empty($maxDemosReached))
+        <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+            <span class="font-medium">現在のプランではデモは最大{{ Auth::user()->maxDemos }}個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。</span>
+        </div>
+    @endif
+
     @if (session()->has('message'))
         <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
         <span class="font-medium"> {{ session('message') }}</span>
@@ -200,6 +206,6 @@
             {{ __('song.adddemo') }}
     </a>
 
-    <flux:button variant="filled"  :href="route('songs.index')">{{ __('song.back') }}</flux:butt>
+    <flux:button variant="filled"  :href="route('songs.index')">{{ __('song.back') }}</flux:button>
 
 </section>

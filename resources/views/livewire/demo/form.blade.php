@@ -13,6 +13,6 @@
 
     <div class="flex items-center gap-4">
         <flux:button variant="primary" type="submit">{{ __('demo.add') }}</flux:button>
-        <flux:button variant="primary"  :href="route('songs.edit', 1)">{{ __('demo.back') }}</flux:butt>
+        <flux:button variant="primary"  :href="route('songs.edit', $form->song_id)">{{ __('demo.back') }}</flux:button>
     </div>
 </div>

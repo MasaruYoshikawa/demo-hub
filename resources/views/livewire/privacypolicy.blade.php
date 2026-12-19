@@ -129,7 +129,7 @@
         <div class="prose text-gray-600">
         <p class="">本ポリシーに関するお問い合わせは，下記の窓口までお願いいたします。</p>
 
-        <form name="sendmail" id="sendmail" method="get" action="{{ route('privacypolicy.sendmail') }}">
+        <form name="sendmail" id="sendmail" method="post" action="{{ route('privacypolicy.sendmail') }}">
             @csrf
                 <section class="bg-white dark:bg-gray-900">
                 <div class="px-4 mx-auto max-w-screen-md">
@@ -148,13 +148,28 @@
                     <div class="sm:col-span-2 py-2">
                         <label for="body" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">内容</label>
                         <textarea required id="body" name="body" rows="6"
-                            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>
-                        </textarea>
+                            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>{{ old('body') }}</textarea>
                     </div>
 
                     <div class="flex items-center gap-4">
                         <flux:button variant="primary" type="submit">{{ __('送信') }}</flux:button>
                     </div>
+
+                    @if ($errors->any())
+                        <div class="p-4 mt-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+                            <ul class="list-disc pl-5">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    @if (session()->has('message'))
+                        <div class="p-4 mt-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert">
+                            <span class="font-medium">{{ session('message') }}</span>
+                        </div>
+                    @endif
 
                 </div>
             </section>
