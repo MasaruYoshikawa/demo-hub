@@ -40,14 +40,21 @@
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->song?->song_name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                                 <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
+                                                @if($demo->is_pinned)
+                                                    <span class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                                                        {{ __('song.pinned') }}
+                                                    </span>
+                                                @endif
                                             </td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->description }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user?->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                                <a href="{{ route('demos.play', $demo->id) }}"
-                                                    class="text-blue-600 font-bold hover:text-gray-900 mr-2"
-                                                    target="_blank">Play Demo
-                                                </a>
+                                                <audio
+                                                    controls
+                                                    preload="none"
+                                                    class="h-9 w-56 max-w-full"
+                                                    src="{{ route('demos.play', $demo->id) }}"
+                                                ></audio>
                                             </td>
 
                                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">

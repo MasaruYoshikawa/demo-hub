@@ -2,14 +2,16 @@
 
 namespace App\Livewire\Demos;
 
+use App\Livewire\Concerns\HandlesDemoComments;
 use App\Livewire\Forms\DemoForm;
-use App\Models\Comment;
 use App\Models\Demo;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Show extends Component
 {
+    use HandlesDemoComments;
+
     public DemoForm $form;
 
     public function mount(Demo $demo)
@@ -26,33 +28,12 @@ class Show extends Component
         $canView = $demo && ($demo->user_id === Auth::id() || ($demo->song && $demo->song->isAccessibleBy(Auth::id())));
         abort_unless($canView, 403);
 
-        $this->validate([
-            'form.comment' => ['required', 'string', 'max:255'],
-        ]);
-
-        Comment::create([
-            'comment' => $this->form->comment,
-            'demo_id' => $demo->id,
-            'user_id' => Auth::id(),
-        ]);
-
-        $this->form->comment = '';
-    }
-
-    public function commentDelete($commentId): void
-    {
-        Comment::where('id', '=', $commentId)
-            ->where('demo_id', '=', $this->form->demoModel->id)
-            ->where('user_id', '=', Auth::id())
-            ->delete();
+        $this->storeCommentForDemo($demo);
     }
 
     public function render()
     {
-        $comments = Comment::with('user')
-            ->where('demo_id', '=', $this->form->demoModel->id)
-            ->orderByDesc('created_at')
-            ->get();
+        $comments = $this->fetchDemoComments();
 
         $backRoute = $this->form->song_id
             ? route('songs.show', $this->form->song_id)

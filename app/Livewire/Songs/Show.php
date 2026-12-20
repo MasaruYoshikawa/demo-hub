@@ -27,7 +27,10 @@ class Show extends Component
     {
 
         $song = Song::find($this->form->songModel->id);
-        $demos = Demo::where('song_id', '=', $this->form->songModel->id)->get();
+        $demos = Demo::where('song_id', '=', $this->form->songModel->id)
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('created_at')
+            ->get();
 
         return view('livewire.song.show', compact('song', 'demos'));
 

@@ -44,4 +44,14 @@ return [
     //form
     'add' => '追加',
 
+    //audio & compare
+    'pinned' => 'メインデモ',
+    'pin' => 'メインに設定',
+    'unpin' => 'メイン解除',
+    'compare_title' => 'ミックス比較 (A/B)',
+    'track_a' => 'トラック A',
+    'track_b' => 'トラック B',
+    'switch_ab' => 'A ↔ B 切替',
+    'sync_position' => '再生位置を同期する',
+
 ];

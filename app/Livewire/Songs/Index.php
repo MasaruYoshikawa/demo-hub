@@ -48,8 +48,8 @@ class Index extends Component
         $demos = Demo::where('song_id', '=', $song->id)->get();
 
         foreach ($demos as $demo) {
-            Storage::disk('local')->delete($demo->file_name);
-            Demo::where('id', '=', $demo->id)->delete();
+            $demo->deleteStoredFiles();
+            $demo->delete();
        }
 
         $song->delete();

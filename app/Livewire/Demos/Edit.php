@@ -2,14 +2,16 @@
 
 namespace App\Livewire\Demos;
 
-use App\Models\Demo;
-use App\Models\Comment;
-use Livewire\Component;
+use App\Livewire\Concerns\HandlesDemoComments;
 use App\Livewire\Forms\DemoForm;
+use App\Models\Demo;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
 
 class Edit extends Component
 {
+    use HandlesDemoComments;
+
     public DemoForm $form;
 
     public function mount(Demo $demo)
@@ -20,43 +22,19 @@ class Edit extends Component
         $this->form->setDemoModel($demo, $demo->song_id);
     }
 
-    // public function save()
-    // {
-
-    //     $this->form->update();
-
-    //     return $this->redirectRoute('demos.index', navigate: true);
-    // }
-
-    public function addComment()
+    public function addComment(): void
     {
         $demo = $this->form->demoModel;
         $canEdit = $demo && ($demo->user_id === Auth::id() || ($demo->song && $demo->song->isEditableBy(Auth::id())));
         abort_unless($canEdit, 403);
 
-        $this->validate([
-            'form.comment' => ['required', 'string', 'max:255'],
-        ]);
-
-        $comment = $this->form->comment;
-        Comment::create(['comment' => $comment, 'demo_id' => $demo->id, 'user_id' => Auth::Id()]);
-        $this->form->comment = '';
-    }
-
-    public function commentDelete($commentId)
-    {
-        Comment::where('id', '=', $commentId)
-            ->where('demo_id', '=', $this->form->demoModel->id)
-            ->where('user_id', '=', Auth::Id())
-            ->delete();
+        $this->storeCommentForDemo($demo);
     }
 
     public function render()
     {
+        $comments = $this->fetchDemoComments();
 
-        $comments = Comment::with('user')->where('demo_id', '=', $this->form->demoModel->id)->orderByDesc('created_at')->get();
         return view('livewire.demo.edit', compact('comments'));
     }
-
-
 }

@@ -96,3 +96,40 @@ test('schedule controller returns json for empty or multi-group users and preser
     expect((string) $eventB->fresh()->start)->toBe('2026-12-21 15:00:00');
     expect($eventB->fresh()->end)->toBeNull();
 });
+
+test('schedule create renders yyyy/mm/dd input in Japanese and normalizes slash dates on save', function () {
+    $owner = User::factory()->create();
+    $group = Group::create([
+        'group_name' => 'JA Schedule Group',
+        'owner_user_id' => $owner->id,
+        'group_type' => 1,
+    ]);
+    GroupUser::create(['group_id' => $group->id, 'user_id' => $owner->id, 'tentative' => false]);
+
+    app()->setLocale('ja');
+
+    $this->actingAs($owner)
+        ->withSession(['applocale' => 'ja'])
+        ->get(route('schedule.create', ['group_id' => $group->id]))
+        ->assertOk()
+        ->assertSee('placeholder="yyyy/mm/dd"', false);
+
+    $this->actingAs($owner)
+        ->withSession(['applocale' => 'ja'])
+        ->get(route('schedule.index'))
+        ->assertOk()
+        ->assertSee('placeholder="yyyy/mm/dd"', false);
+
+    Livewire::actingAs($owner)
+        ->test(ScheduleCreate::class, ['group_id' => $group->id])
+        ->set('title', 'JA Rehearsal')
+        ->set('start', '2026/12/28')
+        ->set('end', '2026/12/29')
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $schedule = Schedule::where('title', 'JA Rehearsal')->first();
+    expect($schedule)->not->toBeNull();
+    expect((string) $schedule->start)->toBe('2026-12-28 00:00:00');
+    expect((string) $schedule->end)->toBe('2026-12-29 00:00:00');
+});

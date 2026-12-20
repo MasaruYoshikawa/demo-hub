@@ -26,8 +26,9 @@ class DeleteUserForm extends Component
         $ownedSongIds = Song::where('user_id', $user->id)->pluck('id');
         $demoFiles = Demo::where('user_id', $user->id)
             ->orWhereIn('song_id', $ownedSongIds)
-            ->pluck('file_name')
-            ->filter()
+            ->get()
+            ->flatMap(fn (Demo $demo) => $demo->storedFilePaths())
+            ->unique()
             ->all();
 
         tap($user, $logout(...))->delete();

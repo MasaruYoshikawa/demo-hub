@@ -40,6 +40,9 @@ return [
     'addcomment' => 'Add Comment',
     'member' => 'Member',
     'deletecommentconfirm' => 'Are you sure you want to delete this comment?',
+    'pin_time' => 'Pin current time',
+    'clear_time' => 'Clear timestamp',
+    'open_audio' => 'Open audio in new tab',
 
 
 ];

@@ -87,16 +87,37 @@ class DemoController extends Controller
     }
 
     /**
-     * Stream a private demo audio file to an authorized user.
+     * Stream a private demo audio file (or browser-safe preview) with Range support.
      */
-    public function play(Demo $demo)
+    public function play(Request $request, Demo $demo)
     {
         $userId = Auth::id();
         $canPlay = $demo->user_id === $userId || ($demo->song && $demo->song->isAccessibleBy($userId));
 
         abort_unless($canPlay, 403);
-        abort_unless($demo->file_name && Storage::disk('local')->exists($demo->file_name), 404);
 
-        return response()->file(Storage::disk('local')->path($demo->file_name));
+        $path = $demo->playbackPath($request->boolean('original'));
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        $fullPath = Storage::disk('local')->path($path);
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        $mimeTypes = [
+            'mp3' => 'audio/mpeg',
+            'm4a' => 'audio/mp4',
+            'mp4' => 'audio/mp4',
+            'aac' => 'audio/aac',
+            'flac' => 'audio/flac',
+            'wav' => 'audio/wav',
+            'ogg' => 'audio/ogg',
+            'aiff' => 'audio/aiff',
+            'aif' => 'audio/aiff',
+            'wma' => 'audio/x-ms-wma',
+        ];
+        $mimeType = $mimeTypes[$ext] ?? (Storage::disk('local')->mimeType($path) ?: 'application/octet-stream');
+
+        return response()->file($fullPath, [
+            'Content-Type' => $mimeType,
+            'Accept-Ranges' => 'bytes',
+        ]);
     }
 }

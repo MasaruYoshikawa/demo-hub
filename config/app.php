@@ -107,6 +107,8 @@ return [
 
     'admin_email' => env('ADMIN_EMAIL', 'demohub.composer@gmail.com'),
 
+    'ffmpeg_binary' => env('FFMPEG_BINARY', 'ffmpeg'),
+
     /*
     |--------------------------------------------------------------------------
     | Maintenance Mode Driver

@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\App;
 
 
 class Song extends Model
@@ -64,6 +65,23 @@ class Song extends Model
     public function user()
     {
         return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
+    }
+
+    /**
+     * Format the estimated completion date according to the active locale.
+     */
+    public function formattedEcd(?string $locale = null): ?string
+    {
+        if (! $this->ecd) {
+            return null;
+        }
+
+        $locale ??= App::getLocale();
+        $date = Carbon::parse($this->ecd);
+
+        return $locale === 'ja'
+            ? $date->format('Y/m/d')
+            : $date->format('d/m/Y');
     }
 
     /**

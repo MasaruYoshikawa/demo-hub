@@ -21,7 +21,7 @@ class Index extends Component
     public function sendInquiry(): void
     {
         $validated = $this->validate([
-            'email' => ['required', 'email', 'max:255'],
+            'email' => ['required', 'email', 'max:50'],
             'subject' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string', 'max:5000'],
         ]);

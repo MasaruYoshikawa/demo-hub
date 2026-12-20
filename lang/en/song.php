@@ -42,4 +42,14 @@ return [
     //form
     'add' => 'Add',
 
+    //audio & compare
+    'pinned' => 'Main Mix',
+    'pin' => 'Pin',
+    'unpin' => 'Unpin',
+    'compare_title' => 'A/B Mix Compare',
+    'track_a' => 'Track A',
+    'track_b' => 'Track B',
+    'switch_ab' => 'Switch A ↔ B',
+    'sync_position' => 'Sync playback position',
+
 ];

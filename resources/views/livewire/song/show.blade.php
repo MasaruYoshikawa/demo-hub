@@ -37,12 +37,19 @@
                         <tr class="even:bg-gray-50" wire:key="{{ $demo->id }}">
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <a wire:navigate href="{{ route('demos.listener.show', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
+                                @if($demo->is_pinned)
+                                    <span class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                                        {{ __('song.pinned') }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <a href="{{ route('demos.play', $demo->id) }}"
-                                    class="text-blue-600 font-bold hover:text-gray-900 mr-2"
-                                    target="_blank">Play Demo
-                                </a>
+                                <audio
+                                    controls
+                                    preload="none"
+                                    class="h-9 w-64 max-w-full"
+                                    src="{{ route('demos.play', $demo->id) }}"
+                                ></audio>
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->updated_at->diffForHumans() }}</td>
 
@@ -53,7 +60,9 @@
                 </tbody>
                 </table>
 
-                <div class="mt-4 sm:mt-0 sm:flex-none">
+                @include('livewire.song.partials.mix-compare', ['demos' => $demos])
+
+                <div class="mt-4 sm:flex-none">
                     <flux:button variant="primary"  :href="route('songs.listener.index')">{{ __('song.back') }}</flux:button>
                 </div>
 

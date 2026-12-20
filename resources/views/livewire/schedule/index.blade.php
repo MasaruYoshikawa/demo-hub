@@ -117,7 +117,9 @@
                                 <div class="grid grid-cols-2 gap-4">
                                     <div>
                                         <label for="editStartDate" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">開始日</label>
-                                        <input type="date" id="editStartDate" required class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                        <div class="mt-1">
+                                            <x-locale-date-input id="editStartDate" name="editStartDate" :required="true" label="開始日" />
+                                        </div>
                                     </div>
                                     <div>
                                         <label for="editStartTime" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">開始時間</label>
@@ -127,7 +129,9 @@
                                 <div class="grid grid-cols-2 gap-4">
                                     <div>
                                         <label for="editEndDate" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">終了日</label>
-                                        <input type="date" id="editEndDate" required class="w-full mt-1 p-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 text-zinc-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                        <div class="mt-1">
+                                            <x-locale-date-input id="editEndDate" name="editEndDate" :required="true" label="終了日" />
+                                        </div>
                                     </div>
                                     <div>
                                         <label for="editEndTime" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">終了時間</label>
@@ -215,15 +219,21 @@
 
                     if (event.start) {
                         var startLocal = new Date(event.start.getTime() - event.start.getTimezoneOffset() * 60000);
-                        document.getElementById('editStartDate').value = startLocal.toISOString().slice(0, 10);
+                        var startDateStr = startLocal.toISOString().slice(0, 10);
+                        document.getElementById('editStartDate').value = startDateStr;
+                        window.dispatchEvent(new CustomEvent('set-locale-date', { detail: { id: 'editStartDate', value: startDateStr } }));
                         document.getElementById('editStartTime').value = event.allDay ? '' : startLocal.toISOString().slice(11, 16);
                     }
                     if (event.end) {
                         var endLocal = new Date(event.end.getTime() - event.end.getTimezoneOffset() * 60000);
-                        document.getElementById('editEndDate').value = endLocal.toISOString().slice(0, 10);
+                        var endDateStr = endLocal.toISOString().slice(0, 10);
+                        document.getElementById('editEndDate').value = endDateStr;
+                        window.dispatchEvent(new CustomEvent('set-locale-date', { detail: { id: 'editEndDate', value: endDateStr } }));
                         document.getElementById('editEndTime').value = event.allDay ? '' : endLocal.toISOString().slice(11, 16);
                     } else {
-                        document.getElementById('editEndDate').value = document.getElementById('editStartDate').value;
+                        var fallbackEndStr = document.getElementById('editStartDate').value;
+                        document.getElementById('editEndDate').value = fallbackEndStr;
+                        window.dispatchEvent(new CustomEvent('set-locale-date', { detail: { id: 'editEndDate', value: fallbackEndStr } }));
                         document.getElementById('editEndTime').value = '';
                     }
 

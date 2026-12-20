@@ -62,6 +62,9 @@ class Create extends Component
             abort(403, 'Unauthorized action.');
         }
 
+        $this->start = $this->normalizeDate($this->start);
+        $this->end = $this->normalizeDate($this->end);
+
         $this->validate([
             'title' => ['required', 'string', 'max:255'],
             'start' => ['required', 'date'],
@@ -90,6 +93,13 @@ class Create extends Component
         $item->save();
 
         session()->flash('schedule_added', 'スケジュールを追加しました。');
+    }
+
+    private function normalizeDate(?string $value): ?string
+    {
+        $trimmed = trim((string) ($value ?? ''));
+
+        return $trimmed === '' ? null : str_replace('/', '-', $trimmed);
     }
 
 }

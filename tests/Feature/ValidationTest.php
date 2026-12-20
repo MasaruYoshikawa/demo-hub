@@ -76,3 +76,45 @@ test('inquiry validates inputs, queues mail, and resets fields', function () {
 
     Mail::assertQueued(SendToGroup::class);
 });
+
+test('song ecd formats as yyyy/mm/dd in Japanese and dd/mm/yyyy otherwise and normalizes slashes on save', function () {
+    $owner = User::factory()->create();
+    $song = Song::create([
+        'song_name' => 'Date Format Song',
+        'ecd' => '2026-12-25',
+        'user_id' => $owner->id,
+        'group_type' => 1,
+    ]);
+
+    expect($song->formattedEcd('ja'))->toBe('2026/12/25');
+    expect($song->formattedEcd('en'))->toBe('25/12/2026');
+
+    app()->setLocale('ja');
+    $this->actingAs($owner)
+        ->withSession(['applocale' => 'ja'])
+        ->get(route('songs.index'))
+        ->assertOk()
+        ->assertSee('2026/12/25');
+
+    $this->actingAs($owner)
+        ->withSession(['applocale' => 'ja'])
+        ->get(route('songs.edit', $song))
+        ->assertOk()
+        ->assertSee('placeholder="yyyy/mm/dd"', false);
+
+    Livewire::actingAs($owner)
+        ->test(SongsEdit::class, ['song' => $song])
+        ->set('form.ecd', '2027/01/05')
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect($song->fresh()->ecd)->toBe('2027-01-05');
+
+    Livewire::actingAs($owner)
+        ->test(SongsEdit::class, ['song' => $song])
+        ->set('form.ecd', '')
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect($song->fresh()->ecd)->toBeNull();
+});

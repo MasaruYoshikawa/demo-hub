@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Demos;
 
+use App\Jobs\GenerateDemoAudioPreview;
 use App\Models\Demo;
 use App\Models\Song;
 use Livewire\Component;
@@ -77,6 +78,7 @@ class Create extends Component
         try {
             $demo_id = $this->form->store();
             Demo::where('id', '=', $demo_id)->update(['file_name' => $path]);
+            GenerateDemoAudioPreview::dispatch($demo_id);
         } catch (\Throwable $th) {
             Storage::disk('local')->delete($path);
             throw $th;

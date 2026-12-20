@@ -51,7 +51,7 @@
                                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ $song->user?->name }}</td>
 
                                             @if(!$listner)
-                                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ $song->ecd }}</td>
+                                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ $song->formattedEcd() }}</td>
                                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900">{{ Str::limit($song->groups->implode('group_name', ', '), 20, '...') }}</td>
                                                 @if($song->user_id === Auth::Id())
                                                     <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">

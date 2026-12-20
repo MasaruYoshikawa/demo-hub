@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -21,7 +22,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-            VerifyEmail::toMailUsing(function (object $notifiable, string $url) {
+        Vite::usePreloadTagAttributes(function (string $src): array|false {
+            return str_ends_with($src, '.css') ? false : [];
+        });
+
+        VerifyEmail::toMailUsing(function (object $notifiable, string $url) {
         return (new MailMessage)
             ->subject('デモハブ  メールアドレス確認')
             ->line('下記のボタンをクリックして、メールアドレス確認を完了させてください。')

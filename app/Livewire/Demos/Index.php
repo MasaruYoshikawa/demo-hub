@@ -50,9 +50,7 @@ class Index extends Component
     {
         abort_unless($demo->user_id === Auth::id(), 403);
 
-        if ($demo->file_name) {
-            Storage::disk('local')->delete($demo->file_name);
-        }
+        $demo->deleteStoredFiles();
         $demo->delete();
 
         return $this->redirectRoute('demos.index', navigate: true);

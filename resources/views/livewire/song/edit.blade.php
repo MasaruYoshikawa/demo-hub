@@ -24,8 +24,9 @@
                                         </div>
                                         <div class="space-x-2 flex items-center relative mt-6">
                                             <label for="ecd" class="w-30 block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{__('song.ecd')}}</label>
-                                            <flux:input wire:model="form.ecd" type='date' id="ecd" name='ecd' class=' text-gray-900 text-sm rounded-lg'>
-                                            </flux:input>
+                                            <div class="w-44">
+                                                <x-locale-date-input id="ecd" name="ecd" wire-model="form.ecd" :label="__('song.ecd')" />
+                                            </div>
                                         </div>
                                         <div>
                                             <flux:button variant="primary" type="submit">{{ __('song.changesongname') }}</flux:button>
@@ -134,6 +135,7 @@
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Play</th>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.download') }}</th>
                         <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('song.updatedate') }}</th>
+                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"></th>
 
                     </tr>
                     </thead>
@@ -144,16 +146,23 @@
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <a wire:navigate href="{{ route('demos.edit', $demo->id) }}" class="text-indigo-600 font-bold hover:text-indigo-900  mr-2">{{ $demo->demo_name }}</a>
+                                @if($demo->is_pinned)
+                                    <span class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                                        {{ __('song.pinned') }}
+                                    </span>
+                                @endif
                             </td>
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->description }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->user?->name }}</td>
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <a href="{{ route('demos.play', $demo->id) }}"
-                                    class="text-blue-600 font-bold hover:text-gray-900 mr-2"
-                                    target="_blank">Play Demo
-                                </a>
+                                <audio
+                                    controls
+                                    preload="none"
+                                    class="h-9 w-64 max-w-full"
+                                    src="{{ route('demos.play', $demo->id) }}"
+                                ></audio>
                             </td>
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
@@ -167,7 +176,14 @@
                             </td>
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $demo->updated_at->diffForHumans() }}</td>
-                            <td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm space-x-3">
+                                <button
+                                    class="text-amber-600 font-bold hover:text-amber-900"
+                                    type="button"
+                                    wire:click="togglePin({{ $demo->id }})"
+                                >
+                                    {{ $demo->is_pinned ? __('song.unpin') : __('song.pin') }}
+                                </button>
                                 <button
                                     class="text-red-600 font-bold hover:text-red-900"
                                     type="button"
@@ -187,6 +203,8 @@
             </div>
         </div>
     </div>
+
+    @include('livewire.song.partials.mix-compare', ['demos' => $demos])
 
     @if (! empty($maxDemosReached))
         <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">

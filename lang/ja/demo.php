@@ -41,5 +41,8 @@ return [
     'addcomment' => 'コメント追加',
     'member' => 'メンバー',
     'deletecommentconfirm' => 'コメントを削除してもよろしいですか？',
+    'pin_time' => '現在の再生位置を添付',
+    'clear_time' => '再生位置を解除',
+    'open_audio' => '別タブで開く',
 
 ];

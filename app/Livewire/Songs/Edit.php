@@ -26,12 +26,6 @@ class Edit extends Component
     {
         abort_unless($this->form->songModel->user_id === Auth::id(), 403);
 
-        if($this->form->ecd == ''){
-            $this->form->ecd = null;
-            $update['ecd'] = null;
-            Song::where('id', '=', $this->form->song_id)->update($update);
-        };
-
         $this->form->update();
 
         return $this->redirectRoute('songs.index', navigate: true);
@@ -69,7 +63,11 @@ class Edit extends Component
     public function render()
     {
         $song = Song::find($this->form->songModel->id);
-        $demos = Demo::with('user')->where('song_id', '=', $this->form->songModel->id)->orderByDesc('created_at')->get();
+        $demos = Demo::with('user')
+            ->where('song_id', '=', $this->form->songModel->id)
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('created_at')
+            ->get();
         $groups = $song->groups()->with('group_types')->get();
         $alreadyAddedGroups = GroupSong::where('song_id', '=', $this->form->songModel->id)->pluck('group_id');
         $selectGroups = Group::Where('owner_user_id', '=' , Auth::Id())
@@ -98,6 +96,22 @@ class Edit extends Component
         return Storage::disk('local')->download($demo->file_name, $demo->demo_name);
     }
 
+    public function togglePin(Demo $demo): void
+    {
+        abort_unless(
+            $demo->song_id === $this->form->songModel->id && $this->form->songModel->isEditableBy(Auth::id()),
+            403
+        );
+
+        $shouldPin = ! $demo->is_pinned;
+
+        Demo::where('song_id', '=', $this->form->songModel->id)->update(['is_pinned' => false]);
+
+        if ($shouldPin) {
+            $demo->update(['is_pinned' => true]);
+        }
+    }
+
     public function delete(Demo $demo)
     {
         abort_unless(
@@ -106,9 +120,7 @@ class Edit extends Component
             403
         );
 
-        if ($demo->file_name) {
-            Storage::disk('local')->delete([$demo->file_name]);
-        }
+        $demo->deleteStoredFiles();
         $demo->delete();
         $this->render();
     }
